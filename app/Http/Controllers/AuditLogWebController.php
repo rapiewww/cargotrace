@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -21,7 +22,8 @@ class AuditLogWebController extends Controller
 
         $logs = $query->orderByDesc('created_at')->paginate(20)->withQueryString();
         $actions = AuditLog::select('action')->distinct()->pluck('action');
+        $users = User::orderBy('name')->get(['id', 'name', 'role']);
 
-        return view('audit-logs.index', compact('logs', 'actions'));
+        return view('audit-logs.index', compact('logs', 'actions', 'users'));
     }
 }

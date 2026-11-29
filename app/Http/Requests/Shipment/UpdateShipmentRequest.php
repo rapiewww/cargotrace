@@ -25,6 +25,7 @@ class UpdateShipmentRequest extends FormRequest
             'carrier_id' => ['nullable', 'exists:carriers,id'],
             'origin_location_id' => ['nullable', 'exists:locations,id'],
             'destination_location_id' => ['nullable', 'exists:locations,id'],
+            'current_location_id' => ['nullable', 'exists:locations,id'],
             'status' => ['nullable', 'string', 'in:CREATED,BOOKED,PICKED_UP,IN_TRANSIT,DELIVERED'],
             'location_id' => ['nullable', 'exists:locations,id'],
             'estimated_arrival_at' => ['nullable', 'date'],

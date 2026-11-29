@@ -14,7 +14,7 @@
                 </span>
             </div>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1">
-                {{ __('Manage customs holds, weather delays, and port congestion reports across all ocean routes.') }}
+                {{ __('Manage customs holds, weather delays, and operational incident reports across all sea, air, and road corridors.') }}
             </p>
         </div>
 
@@ -38,8 +38,8 @@
     <x-card>
         <form method="GET" action="{{ route('operations.exceptions') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Status') }}</label>
-                <select name="status" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-status" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Status') }}</label>
+                <select id="exc-filter-status" name="status" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="OPEN" {{ request('status') === 'OPEN' ? 'selected' : '' }}>OPEN</option>
                     <option value="INVESTIGATING" {{ request('status') === 'INVESTIGATING' ? 'selected' : '' }}>INVESTIGATING</option>
@@ -47,8 +47,8 @@
                 </select>
             </div>
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Severity') }}</label>
-                <select name="severity" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-severity" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Severity') }}</label>
+                <select id="exc-filter-severity" name="severity" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
                     <option value="">{{ __('All Severities') }}</option>
                     <option value="LOW" {{ request('severity') === 'LOW' ? 'selected' : '' }}>LOW</option>
                     <option value="MEDIUM" {{ request('severity') === 'MEDIUM' ? 'selected' : '' }}>MEDIUM</option>
@@ -57,14 +57,18 @@
                 </select>
             </div>
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Exception Code') }}</label>
-                <select name="code" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Exception Code') }}</label>
+                <select id="exc-filter-code" name="code" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
                     <option value="">{{ __('All Codes') }}</option>
                     <option value="CUSTOMS_HOLD" {{ request('code') === 'CUSTOMS_HOLD' ? 'selected' : '' }}>CUSTOMS_HOLD</option>
                     <option value="WEATHER_DELAY" {{ request('code') === 'WEATHER_DELAY' ? 'selected' : '' }}>WEATHER_DELAY</option>
                     <option value="PORT_CONGESTION" {{ request('code') === 'PORT_CONGESTION' ? 'selected' : '' }}>PORT_CONGESTION</option>
                     <option value="DAMAGED" {{ request('code') === 'DAMAGED' ? 'selected' : '' }}>DAMAGED</option>
                     <option value="MISROUTED" {{ request('code') === 'MISROUTED' ? 'selected' : '' }}>MISROUTED</option>
+                    <option value="DOCUMENTATION_ISSUE" {{ request('code') === 'DOCUMENTATION_ISSUE' ? 'selected' : '' }}>DOCUMENTATION_ISSUE</option>
+                    <option value="FLIGHT_OFFLOAD" {{ request('code') === 'FLIGHT_OFFLOAD' ? 'selected' : '' }}>FLIGHT_OFFLOAD</option>
+                    <option value="BORDER_QUEUE" {{ request('code') === 'BORDER_QUEUE' ? 'selected' : '' }}>BORDER_QUEUE</option>
+                    <option value="VEHICLE_BREAKDOWN" {{ request('code') === 'VEHICLE_BREAKDOWN' ? 'selected' : '' }}>VEHICLE_BREAKDOWN</option>
                 </select>
             </div>
             <div class="flex items-end space-x-2">

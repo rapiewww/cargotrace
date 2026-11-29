@@ -93,7 +93,7 @@
             <!-- Interactive Leaflet Route Map -->
             <x-card :padded="false" class="overflow-hidden relative">
                 <div id="shipment-route-map" class="w-full h-80 sm:h-96 z-10 theme-page"></div>
-                <div class="absolute top-3 left-3 z-20 px-3 py-1.5 rounded-xl theme-card-elevated border theme-border text-xs theme-heading font-mono shadow-md">
+                <div class="absolute bottom-3 left-3 z-20 px-3 py-1.5 rounded-xl theme-card-elevated border theme-border text-xs theme-heading font-mono shadow-md max-w-[calc(100%-5.5rem)] truncate">
                     {{ $shipment->originLocation->short_name ?? __('Origin') }} ({{ $shipment->originLocation->display_code ?? 'ORIG' }}) &rarr; {{ $shipment->destinationLocation->short_name ?? __('Destination') }} ({{ $shipment->destinationLocation->display_code ?? 'DEST' }}) &bull; {{ $shipment->cargo_type }}
                 </div>
             </x-card>

@@ -151,15 +151,18 @@
         </div>
 
         <!-- KPI 4: Exceptions Raised & Resolution -->
+        @php
+            $unresolvedExceptions = ($summary['open_exceptions'] ?? 0) + ($summary['investigating_exceptions'] ?? 0);
+        @endphp
         <div class="p-5 rounded-2xl theme-card border theme-border flex flex-col justify-between">
             <span class="text-xs font-medium theme-text-secondary">{{ __('Exceptions logged') }}</span>
             <div class="flex items-baseline justify-between mt-2">
                 <div class="text-3xl font-extrabold theme-heading font-mono">
                     {{ number_format($summary['total_exceptions']) }}
                 </div>
-                @if($summary['open_exceptions'] > 0)
+                @if($unresolvedExceptions > 0)
                     <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25">
-                        {{ __(':count open / investigating', ['count' => $summary['open_exceptions']]) }}
+                        {{ __(':count open / investigating', ['count' => $unresolvedExceptions]) }}
                     </span>
                 @else
                     <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">

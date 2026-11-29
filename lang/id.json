@@ -990,5 +990,14 @@
     "on schedule": "sesuai jadwal",
     "or drag and drop here": "atau seret dan lepas di sini",
     "pkgs": "koli",
-    "to": "hingga"
+    "to": "hingga",
+    "All Users": "Semua Pengguna",
+    "No carriers available for this mode": "Tidak ada pengangkut tersedia untuk moda ini",
+    "No locations available for this mode": "Tidak ada lokasi tersedia untuk moda ini",
+    "Optional: 4 letters (owner code + U/J/Z) + 6 digits + 1 check digit": "Opsional: 4 huruf (kode pemilik + U/J/Z) + 6 digit + 1 digit periksa",
+    "Manage customs holds, weather delays, and operational incident reports across all sea, air, and road corridors.": "Kelola penahanan bea cukai, keterlambatan cuaca, dan laporan insiden operasional di seluruh koridor laut, udara, dan darat.",
+    "Dismiss notification": "Tutup notifikasi",
+    "Dismiss alert": "Tutup peringatan",
+    "Country": "Negara",
+    "Code (2L)": "Kode (2H)"
 }

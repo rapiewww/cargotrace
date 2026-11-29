@@ -25,6 +25,17 @@
         @endif
     </div>
 
+    @if($errors->any())
+        <div role="alert" class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
+            <div class="font-bold">{{ __('Please correct the following:') }}</div>
+            <ul class="list-disc list-inside">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- Locations Grid Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         @foreach($locations as $loc)
@@ -52,7 +63,7 @@
                         </div>
                         <div class="flex items-center justify-between text-[11px] pt-1.5 border-t theme-border font-mono">
                             <span class="theme-text-muted">GPS: {{ number_format($loc->latitude, 2) }}, {{ number_format($loc->longitude, 2) }}</span>
-                            <a href="{{ route('welcome') }}#network" class="text-cyan-700 dark:text-cyan-400 hover:underline">{{ __('View Map') }}</a>
+                            <a href="{{ route('dashboard') }}" class="text-cyan-700 dark:text-cyan-400 hover:underline">{{ __('View Map') }}</a>
                         </div>
                     </div>
                 </div>
@@ -67,69 +78,73 @@
 </div>
 
 <!-- Add Location Modal -->
-<div id="add-location-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+<div id="add-location-modal" role="dialog" aria-modal="true" aria-labelledby="add-location-modal-title" class="hidden fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="theme-card border theme-border rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
         <div class="flex items-center justify-between border-b theme-border pb-3">
-            <h3 class="text-base font-bold theme-heading tracking-tight">{{ __('Register Location') }}</h3>
-            <button onclick="document.getElementById('add-location-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
+            <h3 id="add-location-modal-title" class="text-base font-bold theme-heading tracking-tight">{{ __('Register Location') }}</h3>
+            <button type="button" onclick="document.getElementById('add-location-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
         </div>
 
         <form action="{{ route('operations.locations.store') }}" method="POST" class="space-y-4 text-xs">
             @csrf
             <div class="grid grid-cols-2 gap-3">
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Code') }} *</label>
-                    <input type="text" name="unlocode" required placeholder="IDJKT / CGK / DEP-MES" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-unlocode" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Code') }} *</label>
+                    <input id="loc-unlocode" type="text" name="unlocode" value="{{ old('unlocode') }}" required placeholder="IDJKT / CGK / DEP-MES" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
                 </div>
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Type') }} *</label>
-                    <select name="type" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 font-mono">
-                        <option value="PORT" selected>{{ __('PORT (Seaport)') }}</option>
-                        <option value="AIRPORT">{{ __('AIRPORT') }}</option>
-                        <option value="DEPOT">{{ __('DEPOT') }}</option>
-                        <option value="WAREHOUSE">{{ __('WAREHOUSE') }}</option>
-                        <option value="BORDER">{{ __('BORDER') }}</option>
-                        <option value="HUB">{{ __('HUB (Distribution)') }}</option>
-                        <option value="CUSTOMS">{{ __('CUSTOMS') }}</option>
+                    <label for="loc-type" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Type') }} *</label>
+                    <select id="loc-type" name="type" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 font-mono">
+                        <option value="PORT" {{ old('type', 'PORT') === 'PORT' ? 'selected' : '' }}>{{ __('PORT (Seaport)') }}</option>
+                        <option value="AIRPORT" {{ old('type') === 'AIRPORT' ? 'selected' : '' }}>{{ __('AIRPORT') }}</option>
+                        <option value="DEPOT" {{ old('type') === 'DEPOT' ? 'selected' : '' }}>{{ __('DEPOT') }}</option>
+                        <option value="WAREHOUSE" {{ old('type') === 'WAREHOUSE' ? 'selected' : '' }}>{{ __('WAREHOUSE') }}</option>
+                        <option value="BORDER" {{ old('type') === 'BORDER' ? 'selected' : '' }}>{{ __('BORDER') }}</option>
+                        <option value="HUB" {{ old('type') === 'HUB' ? 'selected' : '' }}>{{ __('HUB (Distribution)') }}</option>
+                        <option value="CUSTOMS" {{ old('type') === 'CUSTOMS' ? 'selected' : '' }}>{{ __('CUSTOMS') }}</option>
                     </select>
                 </div>
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Name') }} *</label>
-                <input type="text" name="name" required placeholder="Port of Tanjung Priok / Kualanamu Airport / Medan Depot" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="loc-name" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Location Name') }} *</label>
+                <input id="loc-name" type="text" name="name" value="{{ old('name') }}" required placeholder="Port of Tanjung Priok / Kualanamu Airport / Medan Depot" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-3">
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('City') }} *</label>
-                    <input type="text" name="city" required placeholder="Jakarta" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-city" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('City') }} *</label>
+                    <input id="loc-city" type="text" name="city" value="{{ old('city') }}" required placeholder="Jakarta" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
                 </div>
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Country (2 letters)') }} *</label>
-                    <input type="text" name="country" required maxlength="2" placeholder="ID" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Latitude') }} *</label>
-                    <input type="number" step="0.000001" name="latitude" required placeholder="-6.1018" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-country" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Country') }} *</label>
+                    <input id="loc-country" type="text" name="country" value="{{ old('country') }}" required placeholder="Indonesia" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
                 </div>
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Longitude') }} *</label>
-                    <input type="number" step="0.000001" name="longitude" required placeholder="106.8833" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-country-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Code (2L)') }} *</label>
+                    <input id="loc-country-code" type="text" name="country_code" value="{{ old('country_code') }}" required maxlength="2" minlength="2" placeholder="ID" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
                 </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Timezone') }}</label>
-                    <input type="text" name="timezone" placeholder="Asia/Jakarta" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-latitude" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Latitude') }} *</label>
+                    <input id="loc-latitude" type="number" step="0.000001" name="latitude" value="{{ old('latitude') }}" required placeholder="-6.1018" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
                 </div>
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Currency Code') }}</label>
-                    <input type="text" name="currency_code" maxlength="3" placeholder="IDR" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
+                    <label for="loc-longitude" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Longitude') }} *</label>
+                    <input id="loc-longitude" type="number" step="0.000001" name="longitude" value="{{ old('longitude') }}" required placeholder="106.8833" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1.5">
+                    <label for="loc-timezone" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Timezone') }}</label>
+                    <input id="loc-timezone" type="text" name="timezone" value="{{ old('timezone') }}" placeholder="Asia/Jakarta" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="loc-currency-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Currency Code') }} *</label>
+                    <input id="loc-currency-code" type="text" name="currency_code" value="{{ old('currency_code', 'USD') }}" required maxlength="3" minlength="3" placeholder="IDR" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
                 </div>
             </div>
 
@@ -145,3 +160,13 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            document.getElementById('add-location-modal')?.classList.add('hidden');
+        }
+    });
+</script>
+@endpush

@@ -990,5 +990,14 @@
     "on schedule": "on schedule",
     "or drag and drop here": "or drag and drop here",
     "pkgs": "pkgs",
-    "to": "to"
+    "to": "to",
+    "All Users": "All Users",
+    "No carriers available for this mode": "No carriers available for this mode",
+    "No locations available for this mode": "No locations available for this mode",
+    "Optional: 4 letters (owner code + U/J/Z) + 6 digits + 1 check digit": "Optional: 4 letters (owner code + U/J/Z) + 6 digits + 1 check digit",
+    "Manage customs holds, weather delays, and operational incident reports across all sea, air, and road corridors.": "Manage customs holds, weather delays, and operational incident reports across all sea, air, and road corridors.",
+    "Dismiss notification": "Dismiss notification",
+    "Dismiss alert": "Dismiss alert",
+    "Country": "Country",
+    "Code (2L)": "Code (2L)"
 }

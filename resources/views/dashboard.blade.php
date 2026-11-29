@@ -28,7 +28,7 @@
                 </div>
                 <span class="text-[10px] theme-text-muted block">{{ __('Solid bezier maritime arcs') }}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-blue-500/15 text-blue-600 dark:text-cyan-400 border border-blue-500/25 group-hover:scale-105 transition-transform">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-blue-500/15 text-blue-600 dark:text-cyan-400 border border-blue-500/25 group-hover:scale-105 transition-transform whitespace-nowrap shrink-0">
                 {{ __('Sea') }} &rarr;
             </span>
         </a>
@@ -45,7 +45,7 @@
                 </div>
                 <span class="text-[10px] theme-text-muted block">{{ __('Dashed high-altitude flight curves') }}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25 group-hover:scale-105 transition-transform">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/25 group-hover:scale-105 transition-transform whitespace-nowrap shrink-0">
                 {{ __('Air') }} &rarr;
             </span>
         </a>
@@ -62,7 +62,7 @@
                 </div>
                 <span class="text-[10px] theme-text-muted block">{{ __('Direct overland haul lines') }}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 group-hover:scale-105 transition-transform">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 group-hover:scale-105 transition-transform whitespace-nowrap shrink-0">
                 {{ __('Road') }} &rarr;
             </span>
         </a>
@@ -79,7 +79,7 @@
                 <div class="text-2xl font-extrabold theme-heading font-mono tabular-nums">
                     {{ number_format($totalShipments) }}
                 </div>
-                <p class="text-[11px] theme-text-muted truncate">
+                <p class="text-[11px] theme-text-muted leading-snug">
                     {{ $totalShipments > 0 ? __(':count active across all modes', ['count' => $activeShipmentsCount]) : __('No consignments recorded yet') }}
                 </p>
             </a>
@@ -92,7 +92,7 @@
                 <div class="text-2xl font-extrabold theme-heading font-mono tabular-nums">
                     {{ number_format($inTransit) }}
                 </div>
-                <p class="text-[11px] theme-text-muted truncate">
+                <p class="text-[11px] theme-text-muted leading-snug">
                     {{ __('Shipments currently moving on route') }}
                 </p>
             </a>
@@ -105,7 +105,7 @@
                 <div class="text-2xl font-extrabold theme-heading font-mono tabular-nums">
                     {{ number_format($delivered) }}
                 </div>
-                <p class="text-[11px] theme-text-muted truncate">
+                <p class="text-[11px] theme-text-muted leading-snug">
                     {{ $delivered > 0 ? __(':rate% delivered on schedule', ['rate' => number_format($onTimeRate, 1)]) : __('Completed consignments') }}
                 </p>
             </a>
@@ -121,7 +121,7 @@
                 <div class="text-2xl font-extrabold theme-heading font-mono tabular-nums">
                     {{ number_format($delayed) }}
                 </div>
-                <p class="text-[11px] theme-text-muted truncate">
+                <p class="text-[11px] theme-text-muted leading-snug">
                     {{ __('Delay rate: :rate% of :active active', ['rate' => number_format($delayRate, 1), 'active' => $activeShipmentsCount]) }}
                 </p>
             </a>
@@ -137,7 +137,7 @@
                 <div class="text-2xl font-extrabold theme-heading font-mono tabular-nums">
                     {{ number_format($openExceptions) }}
                 </div>
-                <p class="text-[11px] theme-text-muted truncate">
+                <p class="text-[11px] theme-text-muted leading-snug">
                     {{ __('Exception rate: :rate% of :active active', ['rate' => number_format($exceptionRate, 1), 'active' => $activeShipmentsCount]) }}
                 </p>
             </a>
@@ -147,11 +147,11 @@
     <!-- TOP SECTION: Global View (3D Earth Globe / 2D Map) + Main Statistics -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <!-- LEFT 9 COLS: "Global View" Canvas Container -->
-        <div id="dashboard-map-shell" data-map-data-url="{{ route('dashboard.map-data') }}" class="xl:col-span-9 relative rounded-3xl theme-card border overflow-hidden flex flex-col justify-between min-h-[520px]">
-            <!-- Top Controls Overlay: Title, Status, Delay Popover, Coordinates -->
-            <div class="relative z-20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-start justify-between gap-6 pointer-events-none">
+        <div id="dashboard-map-shell" data-map-data-url="{{ route('dashboard.map-data') }}" class="xl:col-span-9 relative rounded-3xl theme-card border overflow-hidden flex flex-col justify-between min-h-[540px]">
+            <!-- Top Controls Overlay: Title, Status, Delay Popover, Coordinates + Filter Tabs & Legend -->
+            <div class="relative z-20 p-5 sm:p-6 flex flex-col xl:flex-row xl:items-start justify-between gap-4 pointer-events-none">
                 <!-- Left Title & Compact Delay Popover (Globe is the single focal point) -->
-                <div class="space-y-2 max-w-sm pointer-events-auto font-sans">
+                <div class="space-y-2 max-w-sm shrink-0 pointer-events-auto font-sans bg-white/85 dark:bg-[#050B14]/75 backdrop-blur-sm rounded-2xl p-3 xl:bg-transparent xl:dark:bg-transparent xl:backdrop-blur-none xl:p-0">
                     <div>
                         <div class="flex items-center gap-3">
                             <h1 class="text-3xl sm:text-4xl font-extrabold theme-heading tracking-tight font-sans">
@@ -162,7 +162,7 @@
                             </span>
                         </div>
                         <p class="text-xs theme-text-secondary mt-1">{{ __('Global route map • Operator-recorded checkpoints') }}</p>
-                        <div class="flex items-center gap-3 mt-2">
+                        <div class="flex flex-wrap items-center gap-3 mt-2">
                             <div class="flex items-center gap-1.5">
                                 <span class="relative flex h-2 w-2">
                                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -215,6 +215,110 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Map Mode & Filter Tabs + Legend (In-flow right side so it never overlaps title) -->
+                <div class="pointer-events-auto flex flex-col items-start xl:items-end gap-2 max-w-full xl:max-w-[58%]">
+                    <!-- Mode & Filter Tabs -->
+                    <div class="flex items-center p-1 rounded-2xl theme-card-elevated border theme-border shadow-xl backdrop-blur-md overflow-x-auto max-w-full text-xs">
+                        <button
+                            type="button"
+                            onclick="setMapFilter('ALL')"
+                            id="tab-filter-all"
+                            aria-pressed="true"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab bg-blue-600 text-white cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <span>{{ __('All') }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMapFilter('SEA')"
+                            id="tab-filter-sea"
+                            aria-pressed="false"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <x-mode-icon mode="SEA" class="w-3.5 h-3.5" />
+                            <span>{{ __('Sea') }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMapFilter('AIR')"
+                            id="tab-filter-air"
+                            aria-pressed="false"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <x-mode-icon mode="AIR" class="w-3.5 h-3.5" />
+                            <span>{{ __('Air') }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMapFilter('ROAD')"
+                            id="tab-filter-road"
+                            aria-pressed="false"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <x-mode-icon mode="ROAD" class="w-3.5 h-3.5" />
+                            <span>{{ __('Road') }}</span>
+                        </button>
+                        <span class="w-px h-3.5 bg-slate-300 dark:bg-slate-700 mx-1 shrink-0"></span>
+                        <button
+                            type="button"
+                            onclick="setMapFilter('DELAYED')"
+                            id="tab-filter-delayed"
+                            aria-pressed="false"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:text-amber-500 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <span>{{ __('Delayed') }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="setMapFilter('EXCEPTIONS')"
+                            id="tab-filter-exceptions"
+                            aria-pressed="false"
+                            class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:text-rose-500 cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                            <span>{{ __('Exceptions') }}</span>
+                        </button>
+                    </div>
+
+                    <!-- Legend Pill (Mode geometry + Delay severity + Markers) -->
+                    <div class="px-3 py-1.5 rounded-xl theme-card-elevated border theme-border shadow-lg backdrop-blur-md text-[10px] flex flex-wrap items-center justify-start xl:justify-end gap-x-3 gap-y-1 max-w-full">
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-3 h-0.5 bg-blue-500 rounded inline-block"></span>
+                            <x-mode-icon mode="SEA" class="w-3 h-3 text-blue-500" />
+                            <span>{{ __('Sea (Solid arc)') }}</span>
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-3 h-0.5 border-b-2 border-dashed border-sky-400 inline-block"></span>
+                            <x-mode-icon mode="AIR" class="w-3 h-3 text-sky-400" />
+                            <span>{{ __('Air (Dashed high arc)') }}</span>
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-3 h-0.5 bg-emerald-500 rounded inline-block"></span>
+                            <x-mode-icon mode="ROAD" class="w-3 h-3 text-emerald-500" />
+                            <span>{{ __('Road (Straight line)') }}</span>
+                        </span>
+                        <span class="w-px h-3 bg-slate-300 dark:bg-slate-700 hidden sm:inline-block"></span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> {{ __('On time') }}
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> {{ __('Low') }}
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> {{ __('Medium') }}
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> {{ __('High / Exception') }}
+                        </span>
+                        <span class="w-px h-3 bg-slate-300 dark:bg-slate-700 hidden sm:inline-block"></span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span> {{ __('Origin') }}
+                        </span>
+                        <span class="flex items-center gap-1 theme-text-secondary">
+                            <span class="w-2 h-2 rounded-full bg-cyan-600 inline-block"></span> {{ __('Destination') }}
+                        </span>
+                    </div>
+                </div>
             </div>
 
             <!-- 3D Earth Globe Canvas (Default) -->
@@ -240,110 +344,6 @@
             <div id="map-error-state" role="alert" class="hidden absolute bottom-20 right-6 z-20 pointer-events-none">
                 <div class="px-3 py-1.5 rounded-xl theme-card-elevated border border-rose-500/40 shadow-lg backdrop-blur-md text-[11px] font-medium text-rose-500">
                     {{ __('Could not refresh live map routes. Showing cached routes.') }}
-                </div>
-            </div>
-
-            <!-- Map Mode & Filter Tabs Overlay (Top Right of Map) -->
-            <div class="absolute top-6 right-6 z-20 pointer-events-auto flex flex-col items-end gap-2 max-w-[calc(100%-3rem)]">
-                <!-- Mode & Filter Tabs -->
-                <div class="flex items-center p-1 rounded-2xl theme-card-elevated border theme-border shadow-xl backdrop-blur-md overflow-x-auto max-w-full text-xs">
-                    <button
-                        type="button"
-                        onclick="setMapFilter('ALL')"
-                        id="tab-filter-all"
-                        aria-pressed="true"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab bg-blue-600 text-white cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <span>{{ __('All') }}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="setMapFilter('SEA')"
-                        id="tab-filter-sea"
-                        aria-pressed="false"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <x-mode-icon mode="SEA" class="w-3.5 h-3.5" />
-                        <span>{{ __('Sea') }}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="setMapFilter('AIR')"
-                        id="tab-filter-air"
-                        aria-pressed="false"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <x-mode-icon mode="AIR" class="w-3.5 h-3.5" />
-                        <span>{{ __('Air') }}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="setMapFilter('ROAD')"
-                        id="tab-filter-road"
-                        aria-pressed="false"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <x-mode-icon mode="ROAD" class="w-3.5 h-3.5" />
-                        <span>{{ __('Road') }}</span>
-                    </button>
-                    <span class="w-px h-3.5 bg-slate-300 dark:bg-slate-700 mx-1"></span>
-                    <button
-                        type="button"
-                        onclick="setMapFilter('DELAYED')"
-                        id="tab-filter-delayed"
-                        aria-pressed="false"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:text-amber-500 cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <span>{{ __('Delayed') }}</span>
-                    </button>
-                    <button
-                        type="button"
-                        onclick="setMapFilter('EXCEPTIONS')"
-                        id="tab-filter-exceptions"
-                        aria-pressed="false"
-                        class="px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:text-rose-500 cursor-pointer inline-flex items-center gap-1"
-                    >
-                        <span>{{ __('Exceptions') }}</span>
-                    </button>
-                </div>
-
-                <!-- Legend Pill (Mode geometry + Delay severity + Markers) -->
-                <div class="px-3 py-1.5 rounded-xl theme-card-elevated border theme-border shadow-lg backdrop-blur-md text-[10px] flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-3 h-0.5 bg-blue-500 rounded inline-block"></span>
-                        <x-mode-icon mode="SEA" class="w-3 h-3 text-blue-500" />
-                        <span>{{ __('Sea (Solid arc)') }}</span>
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-3 h-0.5 border-b-2 border-dashed border-sky-400 inline-block"></span>
-                        <x-mode-icon mode="AIR" class="w-3 h-3 text-sky-400" />
-                        <span>{{ __('Air (Dashed high arc)') }}</span>
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-3 h-0.5 bg-emerald-500 rounded inline-block"></span>
-                        <x-mode-icon mode="ROAD" class="w-3 h-3 text-emerald-500" />
-                        <span>{{ __('Road (Straight line)') }}</span>
-                    </span>
-                    <span class="w-px h-3 bg-slate-300 dark:bg-slate-700 hidden sm:inline-block"></span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> {{ __('On time') }}
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> {{ __('Low') }}
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> {{ __('Medium') }}
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> {{ __('High / Exception') }}
-                    </span>
-                    <span class="w-px h-3 bg-slate-300 dark:bg-slate-700 hidden sm:inline-block"></span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span> {{ __('Origin') }}
-                    </span>
-                    <span class="flex items-center gap-1 theme-text-secondary">
-                        <span class="w-2 h-2 rounded-full bg-cyan-600 inline-block"></span> {{ __('Destination') }}
-                    </span>
                 </div>
             </div>
 
@@ -1001,7 +1001,7 @@
             <div class="p-3 rounded-2xl theme-card-elevated border theme-border flex items-center justify-between font-sans">
                 <span class="text-xs theme-text-secondary">{{ __('Converted amount:') }}</span>
                 <span id="two-way-result" class="text-sm font-bold font-mono text-cyan-600 dark:text-cyan-400">
-                    Rp 15,873,000 IDR
+                    {{ $currencyData['formatted_result'] ?? 'N/A' }}
                 </span>
             </div>
         </div>

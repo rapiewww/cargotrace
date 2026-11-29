@@ -195,40 +195,40 @@
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
                     <tr class="theme-card-elevated border-b theme-border theme-text-muted font-mono uppercase text-[10px] tracking-wider">
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Tracking no.') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Mode') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Reference') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Carrier') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Origin') }} &rarr; {{ __('Destination') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Lifecycle Status') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap">{{ __('Schedule Variance') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap text-right">{{ __('Value') }}</th>
-                        <th class="py-3.5 px-4 font-semibold whitespace-nowrap text-right">{{ __('Action') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Tracking no.') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Mode') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Reference') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Carrier') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Origin') }} &rarr; {{ __('Destination') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Lifecycle Status') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap">{{ __('Schedule Variance') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap text-right">{{ __('Value') }}</th>
+                        <th class="py-3.5 px-3 font-semibold whitespace-nowrap text-right">{{ __('Action') }}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y theme-border">
                     @forelse($shipments as $s)
                         <tr class="hover:bg-blue-600/5 transition-colors group">
                             <!-- Tracking / Reference -->
-                            <td class="py-4 px-4 whitespace-nowrap tabular-nums">
-                                <a href="{{ route('shipments.show', $s) }}" class="font-mono font-bold theme-heading group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors block text-sm whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 whitespace-nowrap tabular-nums">
+                                <a href="{{ route('shipments.show', $s) }}" class="font-mono font-bold theme-heading group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors block text-xs sm:text-sm whitespace-nowrap tabular-nums">
                                     {{ $s->tracking_number }}
                                 </a>
                                 @if($s->reference_number)
                                     <span class="text-[10px] font-mono theme-text-muted block whitespace-nowrap tabular-nums">{{ __('Ref:') }} {{ $s->reference_number }}</span>
                                 @endif
                                 @if(auth()->user()->role !== 'customer' && $s->customer)
-                                    <span class="text-[10px] theme-text-secondary block truncate max-w-[180px]">{{ $s->customer->company_name ?? $s->customer->name }}</span>
+                                    <span class="text-[10px] theme-text-secondary block truncate max-w-[140px]">{{ $s->customer->company_name ?? $s->customer->name }}</span>
                                 @endif
                             </td>
 
                             <!-- Mode Column -->
-                            <td class="py-4 px-4 whitespace-nowrap">
+                            <td class="py-3.5 px-3 whitespace-nowrap">
                                 <x-mode-badge :mode="$s->transport_mode ?? 'SEA'" size="xs" />
                             </td>
 
                             <!-- Reference Column (Mode's main reference) -->
-                            <td class="py-4 px-4 font-mono text-xs whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 font-mono text-xs whitespace-nowrap tabular-nums">
                                 @if(($s->transport_mode ?? 'SEA') === 'SEA')
                                     <span class="text-blue-600 dark:text-cyan-400 font-semibold block whitespace-nowrap tabular-nums">
                                         <span class="theme-text-muted font-normal">{{ __('Container:') }}</span> {{ $s->formatted_container_number ?? $s->container_number ?? __('Not assigned') }}
@@ -252,44 +252,44 @@
                             </td>
 
                             <!-- Carrier -->
-                            <td class="py-4 px-4 whitespace-nowrap">
+                            <td class="py-3.5 px-3 whitespace-nowrap">
                                 <div class="flex items-center space-x-2">
                                     <span class="px-2 py-0.5 rounded theme-card-elevated border theme-border text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400 whitespace-nowrap">
                                         {{ $s->carrier->code }}
                                     </span>
                                     <div>
-                                        <span class="font-semibold theme-heading block text-xs truncate max-w-[140px]">{{ $s->carrier->name }}</span>
+                                        <span class="font-semibold theme-heading block text-xs truncate max-w-[110px]">{{ $s->carrier->name }}</span>
                                         <span class="text-[10px] theme-text-muted font-mono">{{ $s->carrier->mode }}</span>
                                     </div>
                                 </div>
                             </td>
 
                             <!-- Route -->
-                            <td class="py-4 px-4 font-mono text-xs whitespace-nowrap">
-                                <div class="flex items-center space-x-2 theme-text-primary whitespace-nowrap">
+                            <td class="py-3.5 px-3 font-mono text-xs whitespace-nowrap">
+                                <div class="flex items-center space-x-1.5 theme-text-primary whitespace-nowrap">
                                     <span class="font-bold theme-heading">{{ $s->originLocation->display_code }}</span>
                                     <span class="text-cyan-500">&rarr;</span>
                                     <span class="font-bold theme-heading">{{ $s->destinationLocation->display_code }}</span>
                                 </div>
-                                <span class="text-[10px] theme-text-muted block truncate max-w-[200px] font-sans">
+                                <span class="text-[10px] theme-text-muted block truncate max-w-[155px] font-sans">
                                     {{ $s->originLocation->short_name }} {{ __('to') }} {{ $s->destinationLocation->short_name }}
                                 </span>
                             </td>
 
                             <!-- Lifecycle Status with Stepper -->
-                            <td class="py-4 px-4 min-w-[200px]">
+                            <td class="py-3.5 px-3 whitespace-nowrap">
                                 <x-status-stepper :status="$s->status" :mode="$s->transport_mode ?? 'SEA'" :compact="true" />
                             </td>
 
                             <!-- Delay Status -->
-                            <td class="py-4 px-4 whitespace-nowrap tabular-nums">
+                            <td class="py-3.5 px-3 whitespace-nowrap tabular-nums">
                                 @if($s->is_delayed)
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono whitespace-nowrap tabular-nums">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono whitespace-nowrap tabular-nums">
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                                         +{{ (int)$s->delay_hours }}h ({{ $s->delay_severity }})
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                         {{ __('On Schedule') }}
                                     </span>
@@ -300,7 +300,7 @@
                             </td>
 
                             <!-- Cargo Value -->
-                            <td class="py-4 px-4 font-mono whitespace-nowrap tabular-nums text-right">
+                            <td class="py-3.5 px-3 font-mono whitespace-nowrap tabular-nums text-right">
                                 <span class="font-bold theme-heading block whitespace-nowrap tabular-nums">
                                     ${{ number_format($s->converted_value_usd, 0) }}
                                 </span>
@@ -310,8 +310,8 @@
                             </td>
 
                             <!-- Action -->
-                            <td class="py-4 px-4 text-right whitespace-nowrap">
-                                <a href="{{ route('shipments.show', $s) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-cyan-400 border border-blue-500/30 text-xs font-semibold transition whitespace-nowrap">
+                            <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                <a href="{{ route('shipments.show', $s) }}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-cyan-400 border border-blue-500/30 text-xs font-semibold transition whitespace-nowrap">
                                     {{ __('Details') }} &rarr;
                                 </a>
                             </td>

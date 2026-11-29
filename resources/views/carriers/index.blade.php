@@ -25,6 +25,17 @@
         @endif
     </div>
 
+    @if($errors->any())
+        <div role="alert" class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
+            <div class="font-bold">{{ __('Please correct the following:') }}</div>
+            <ul class="list-disc list-inside">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- Carriers Grid Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($carriers as $c)
@@ -68,49 +79,49 @@
 </div>
 
 <!-- Add Carrier Modal -->
-<div id="add-carrier-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+<div id="add-carrier-modal" role="dialog" aria-modal="true" aria-labelledby="add-carrier-modal-title" class="hidden fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="theme-card border theme-border rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
         <div class="flex items-center justify-between border-b theme-border pb-3">
-            <h3 class="text-base font-bold theme-heading tracking-tight">{{ __('Register Carrier Partner') }}</h3>
-            <button onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
+            <h3 id="add-carrier-modal-title" class="text-base font-bold theme-heading tracking-tight">{{ __('Register Carrier Partner') }}</h3>
+            <button type="button" onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
         </div>
 
         <form action="{{ route('operations.carriers.store') }}" method="POST" class="space-y-4 text-xs">
             @csrf
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Code (e.g. MAEU)') }} *</label>
-                <input type="text" name="code" required placeholder="MAEU" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Code (e.g. MAEU)') }} *</label>
+                <input id="carrier-code" type="text" name="code" value="{{ old('code') }}" required placeholder="MAEU" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Company Name') }} *</label>
-                <input type="text" name="name" required placeholder="A.P. Moller - Maersk" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-name" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Company Name') }} *</label>
+                <input id="carrier-name" type="text" name="name" value="{{ old('name') }}" required placeholder="A.P. Moller - Maersk" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Transport Mode') }} *</label>
-                <select name="mode" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 font-mono">
-                    <option value="SEA" selected>{{ __('SEA (Ocean Shipping)') }}</option>
-                    <option value="AIR">{{ __('AIR (Air Cargo Freight)') }}</option>
-                    <option value="ROAD">{{ __('ROAD (Road Haulage)') }}</option>
-                    <option value="LAND">{{ __('LAND (Rail / Intermodal)') }}</option>
-                    <option value="MULTIMODAL">MULTIMODAL</option>
+                <label for="carrier-mode" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Transport Mode') }} *</label>
+                <select id="carrier-mode" name="mode" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 font-mono">
+                    <option value="SEA" {{ old('mode', 'SEA') === 'SEA' ? 'selected' : '' }}>{{ __('SEA (Ocean Shipping)') }}</option>
+                    <option value="AIR" {{ old('mode') === 'AIR' ? 'selected' : '' }}>{{ __('AIR (Air Cargo Freight)') }}</option>
+                    <option value="ROAD" {{ old('mode') === 'ROAD' ? 'selected' : '' }}>{{ __('ROAD (Road Haulage)') }}</option>
+                    <option value="LAND" {{ old('mode') === 'LAND' ? 'selected' : '' }}>{{ __('LAND (Rail / Intermodal)') }}</option>
+                    <option value="MULTIMODAL" {{ old('mode') === 'MULTIMODAL' ? 'selected' : '' }}>MULTIMODAL</option>
                 </select>
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Headquarters Country') }}</label>
-                <input type="text" name="headquarters_country" placeholder="Denmark" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-hq" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Headquarters Country') }}</label>
+                <input id="carrier-hq" type="text" name="headquarters_country" value="{{ old('headquarters_country') }}" placeholder="Denmark" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Contact Email') }}</label>
-                <input type="email" name="contact_email" placeholder="operations@maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-email" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Contact Email') }}</label>
+                <input id="carrier-email" type="email" name="contact_email" value="{{ old('contact_email') }}" placeholder="operations@maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
             </div>
 
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Website URL') }}</label>
-                <input type="url" name="website" placeholder="https://www.maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-website" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Website URL') }}</label>
+                <input id="carrier-website" type="url" name="website" value="{{ old('website') }}" placeholder="https://www.maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
             </div>
 
             <div class="pt-2 flex justify-end space-x-3">
@@ -125,3 +136,13 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            document.getElementById('add-carrier-modal')?.classList.add('hidden');
+        }
+    });
+</script>
+@endpush

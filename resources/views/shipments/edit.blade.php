@@ -127,8 +127,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                     <!-- Carrier -->
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Carrier Line') }} *</label>
-                        <select name="carrier_id" id="carrier_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="carrier_id" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Carrier Line') }} *</label>
+                        <select name="carrier_id" id="carrier_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('carrier_id')
@@ -138,8 +138,8 @@
 
                     <!-- Customer -->
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Consignee Customer') }}</label>
-                        <select name="customer_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="customer_id" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Consignee Customer') }}</label>
+                        <select name="customer_id" id="customer_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             @foreach($customers as $cust)
                                 <option value="{{ $cust->id }}" {{ old('customer_id', $shipment->customer_id) == $cust->id ? 'selected' : '' }}>
                                     {{ $cust->company_name ?? $cust->name }} ({{ $cust->email }})
@@ -150,8 +150,8 @@
 
                     <!-- Origin -->
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Origin Location') }} *</label>
-                        <select name="origin_location_id" id="origin_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="origin_location_id" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Origin Location') }} *</label>
+                        <select name="origin_location_id" id="origin_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('origin_location_id')
@@ -161,8 +161,8 @@
 
                     <!-- Destination -->
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Destination Location') }} *</label>
-                        <select name="destination_location_id" id="destination_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="destination_location_id" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Destination Location') }} *</label>
+                        <select name="destination_location_id" id="destination_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('destination_location_id')
@@ -179,8 +179,8 @@
                 </span>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Lifecycle Status') }}</label>
-                        <select name="status" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="status" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Lifecycle Status') }}</label>
+                        <select name="status" id="status" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             @foreach(['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED'] as $st)
                                 <option value="{{ $st }}" {{ old('status', $shipment->status) === $st ? 'selected' : '' }}>
                                     {{ \App\Models\Shipment::statusDisplayLabel($st, $shipment->transport_mode ?? 'SEA') }} ({{ $st }})
@@ -190,8 +190,8 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Current Checkpoint Location') }}</label>
-                        <select name="current_location_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="current_location_id" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Current Checkpoint Location') }}</label>
+                        <select name="current_location_id" id="current_location_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             <option value="">{{ __('No Checkpoint Selected') }}</option>
                             @foreach($locations as $loc)
                                 <option value="{{ $loc->id }}" {{ old('current_location_id', $shipment->current_location_id) == $loc->id ? 'selected' : '' }}>
@@ -202,8 +202,8 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Cargo Type') }} *</label>
-                        <select name="cargo_type" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="cargo_type" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Cargo Type') }} *</label>
+                        <select name="cargo_type" id="cargo_type" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
                             @foreach(['SPICES_BULK', 'ESSENTIAL_OILS', 'FCL', 'LCL', 'AIR_FREIGHT', 'REEFER', 'BULK'] as $ct)
                                 <option value="{{ $ct }}" {{ old('cargo_type', $shipment->cargo_type) === $ct ? 'selected' : '' }}>{{ $ct }}</option>
                             @endforeach
@@ -219,30 +219,30 @@
                 </span>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Expected Departure') }} *</label>
-                        <input type="datetime-local" name="expected_departure_at" required value="{{ old('expected_departure_at', $shipment->expected_departure_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="expected_departure_at" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Expected Departure') }} *</label>
+                        <input type="datetime-local" name="expected_departure_at" id="expected_departure_at" required value="{{ old('expected_departure_at', $shipment->expected_departure_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Expected Arrival Window') }} *</label>
-                        <input type="datetime-local" name="expected_arrival_at" required value="{{ old('expected_arrival_at', $shipment->expected_arrival_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="expected_arrival_at" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Expected Arrival Window') }} *</label>
+                        <input type="datetime-local" name="expected_arrival_at" id="expected_arrival_at" required value="{{ old('expected_arrival_at', $shipment->expected_arrival_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Estimated Arrival (ETA)') }}</label>
-                        <input type="datetime-local" name="estimated_arrival_at" value="{{ old('estimated_arrival_at', $shipment->estimated_arrival_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="estimated_arrival_at" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Estimated Arrival (ETA)') }}</label>
+                        <input type="datetime-local" name="estimated_arrival_at" id="estimated_arrival_at" value="{{ old('estimated_arrival_at', $shipment->estimated_arrival_at?->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Declared Cargo Value') }}</label>
-                        <input type="number" step="0.01" name="declared_value" value="{{ old('declared_value', $shipment->declared_value) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="declared_value" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Declared Cargo Value') }}</label>
+                        <input type="number" step="0.01" name="declared_value" id="declared_value" value="{{ old('declared_value', $shipment->declared_value) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Currency Code') }}</label>
-                        <select name="currency_code" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="currency_code" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Currency Code') }}</label>
+                        <select name="currency_code" id="currency_code" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                             @foreach(['USD', 'EUR', 'INR', 'IDR', 'SGD', 'AED', 'GBP'] as $cur)
                                 <option value="{{ $cur }}" {{ old('currency_code', $shipment->currency_code) === $cur ? 'selected' : '' }}>{{ $cur }}</option>
                             @endforeach
@@ -250,19 +250,19 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Shipping Cost') }}</label>
-                        <input type="number" step="0.01" name="shipping_cost" value="{{ old('shipping_cost', $shipment->shipping_cost) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="shipping_cost" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Shipping Cost') }}</label>
+                        <input type="number" step="0.01" name="shipping_cost" id="shipping_cost" value="{{ old('shipping_cost', $shipment->shipping_cost) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Customer Reference') }}</label>
-                        <input type="text" name="reference_number" value="{{ old('reference_number', $shipment->reference_number) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
+                        <label for="reference_number" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Customer Reference') }}</label>
+                        <input type="text" name="reference_number" id="reference_number" value="{{ old('reference_number', $shipment->reference_number) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500">
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
-                    <label class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Operational Notes') }}</label>
-                    <textarea name="notes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs focus:ring-1 focus:ring-blue-500">{{ old('notes', $shipment->notes) }}</textarea>
+                    <label for="notes" class="uppercase text-[10px] tracking-wider theme-text-secondary font-semibold block">{{ __('Operational Notes') }}</label>
+                    <textarea name="notes" id="notes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs focus:ring-1 focus:ring-blue-500">{{ old('notes', $shipment->notes) }}</textarea>
                 </div>
             </div>
 
@@ -300,58 +300,93 @@
         return true;
     }
 
+    function setGroupEnabled(groupId, enabled) {
+        const groupEl = document.getElementById(groupId);
+        if (!groupEl) return;
+        groupEl.classList.toggle('hidden', !enabled);
+        groupEl.querySelectorAll('input, select, textarea').forEach(el => {
+            el.disabled = !enabled;
+        });
+    }
+
     function updateModeUI() {
         const mode = document.getElementById('transport_mode').value;
 
-        // Toggle reference field visibility
-        document.querySelectorAll('.mode-field-group').forEach(el => el.classList.add('hidden'));
-        if (mode === 'SEA') {
-            document.getElementById('fields-sea')?.classList.remove('hidden');
-        } else if (mode === 'AIR') {
-            document.getElementById('fields-air')?.classList.remove('hidden');
-        } else if (mode === 'ROAD') {
-            document.getElementById('fields-road')?.classList.remove('hidden');
-        }
+        // Toggle reference field visibility and disable inactive groups
+        setGroupEnabled('fields-sea', mode === 'SEA');
+        setGroupEnabled('fields-air', mode === 'AIR');
+        setGroupEnabled('fields-road', mode === 'ROAD');
 
         // Filter Carriers
         const carrierSelect = document.getElementById('carrier_id');
         const currentCarrier = carrierSelect.value || initialCarrierId;
         carrierSelect.innerHTML = '';
         const matchingCarriers = carriersData.filter(c => (c.mode || '').toUpperCase() === mode);
-        matchingCarriers.forEach(c => {
-            const opt = document.createElement('option');
-            opt.value = c.id;
-            opt.textContent = `${c.name} (${c.code})`;
-            if (String(c.id) === String(currentCarrier)) {
-                opt.selected = true;
-            }
-            carrierSelect.appendChild(opt);
-        });
+
+        if (matchingCarriers.length === 0) {
+            const emptyOpt = document.createElement('option');
+            emptyOpt.value = '';
+            emptyOpt.disabled = true;
+            emptyOpt.selected = true;
+            emptyOpt.textContent = @json(__('No carriers available for this mode'));
+            carrierSelect.appendChild(emptyOpt);
+        } else {
+            const carrierMatches = matchingCarriers.some(c => String(c.id) === String(currentCarrier));
+            matchingCarriers.forEach((c, idx) => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.name} (${c.code})`;
+                if ((carrierMatches && String(c.id) === String(currentCarrier)) || (!carrierMatches && idx === 0)) {
+                    opt.selected = true;
+                }
+                carrierSelect.appendChild(opt);
+            });
+        }
 
         // Filter Locations
         const matchingLocs = locationsData.filter(l => isLocationValidForMode(l, mode));
-
         const originSelect = document.getElementById('origin_location_id');
+        const destSelect = document.getElementById('destination_location_id');
         const currentOrigin = originSelect.value || initialOriginId;
+        const currentDest = destSelect.value || initialDestId;
+
         originSelect.innerHTML = '';
-        matchingLocs.forEach(l => {
+        destSelect.innerHTML = '';
+
+        if (matchingLocs.length === 0) {
+            [originSelect, destSelect].forEach(sel => {
+                const emptyOpt = document.createElement('option');
+                emptyOpt.value = '';
+                emptyOpt.disabled = true;
+                emptyOpt.selected = true;
+                emptyOpt.textContent = @json(__('No locations available for this mode'));
+                sel.appendChild(emptyOpt);
+            });
+            return;
+        }
+
+        const originMatches = matchingLocs.some(l => String(l.id) === String(currentOrigin));
+        matchingLocs.forEach((l, idx) => {
             const opt = document.createElement('option');
             opt.value = l.id;
             opt.textContent = `${l.name} (${l.display_code || l.unlocode}) [${l.type}]`;
-            if (String(l.id) === String(currentOrigin)) {
+            if ((originMatches && String(l.id) === String(currentOrigin)) || (!originMatches && idx === 0)) {
                 opt.selected = true;
             }
             originSelect.appendChild(opt);
         });
 
-        const destSelect = document.getElementById('destination_location_id');
-        const currentDest = destSelect.value || initialDestId;
-        destSelect.innerHTML = '';
+        const selectedOriginId = originSelect.value;
+        const destMatches = matchingLocs.some(l => String(l.id) === String(currentDest))
+            && String(currentDest) !== String(selectedOriginId);
+        const fallbackDest = matchingLocs.find(l => String(l.id) !== String(selectedOriginId)) || matchingLocs[0];
+
         matchingLocs.forEach(l => {
             const opt = document.createElement('option');
             opt.value = l.id;
             opt.textContent = `${l.name} (${l.display_code || l.unlocode}) [${l.type}]`;
-            if (String(l.id) === String(currentDest)) {
+            if ((destMatches && String(l.id) === String(currentDest))
+                || (!destMatches && fallbackDest && String(l.id) === String(fallbackDest.id))) {
                 opt.selected = true;
             }
             destSelect.appendChild(opt);

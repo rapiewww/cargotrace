@@ -427,12 +427,21 @@ export function initShipmentRouteMap(containerId, shipment) {
         maxBounds: [[-82, -540], [82, 540]],
         maxBoundsViscosity: 0.7,
         worldCopyJump: true,
-        zoomControl: true,
+        zoomControl: false,
         attributionControl: true,
         scrollWheelZoom: false,
     });
 
     if (!map) return null;
+
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+    const popupOptions = {
+        maxWidth: 210,
+        autoPan: true,
+        autoPanPaddingTopLeft: [24, 56],
+        autoPanPaddingBottomRight: [24, 36],
+    };
 
     const orig = route.originMeta;
     const dest = route.destinationMeta;
@@ -440,6 +449,16 @@ export function initShipmentRouteMap(containerId, shipment) {
     const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
     const dashArray = route.mode === 'AIR' ? '7, 5' : null;
     const weight = route.mode === 'ROAD' ? 3.0 : 2.6;
+
+    const routeBounds = L.latLngBounds(geometry.points);
+    if (geometry.currentLatLng) {
+        routeBounds.extend(geometry.currentLatLng);
+    }
+    if (routeBounds.isValid()) {
+        map.fitBounds(routeBounds, { padding: [50, 50], maxZoom: 6 });
+    }
+
+    let primaryCurrentMarker = null;
 
     const drawSingleCopy = (coords, openCurrentPopup = false) => {
         try {
@@ -460,7 +479,7 @@ export function initShipmentRouteMap(containerId, shipment) {
                 color: '#059669',
                 weight: 2,
                 fillOpacity: 1,
-            }).addTo(map).bindPopup(`<b>Origin:</b> ${escapeHtml(orig.name || 'Origin')} (${escapeHtml(orig.code || orig.display_code || orig.unlocode || '')})`);
+            }).addTo(map).bindPopup(`<b>Origin:</b> ${escapeHtml(orig.name || 'Origin')} (${escapeHtml(orig.code || orig.display_code || orig.unlocode || '')})`, popupOptions);
         } catch (err) {
             console.error('[CargoTrace Map] Failed to render shipment origin marker:', err);
         }
@@ -472,7 +491,7 @@ export function initShipmentRouteMap(containerId, shipment) {
                 color: '#1D4ED8',
                 weight: 2,
                 fillOpacity: 1,
-            }).addTo(map).bindPopup(`<b>Destination:</b> ${escapeHtml(dest.name || 'Destination')} (${escapeHtml(dest.code || dest.display_code || dest.unlocode || '')})`);
+            }).addTo(map).bindPopup(`<b>Destination:</b> ${escapeHtml(dest.name || 'Destination')} (${escapeHtml(dest.code || dest.display_code || dest.unlocode || '')})`, popupOptions);
         } catch (err) {
             console.error('[CargoTrace Map] Failed to render shipment destination marker:', err);
         }
@@ -485,9 +504,9 @@ export function initShipmentRouteMap(containerId, shipment) {
                     color: '#B45309',
                     weight: 2,
                     fillOpacity: 1,
-                }).addTo(map).bindPopup(`<b>Current Location:</b> ${escapeHtml(curr.name || curr.location_name || 'Checkpoint')} (${escapeHtml(curr.code || curr.display_code || curr.unlocode || '')})`);
+                }).addTo(map).bindPopup(`<b>Current Location:</b> ${escapeHtml(curr.name || curr.location_name || 'Checkpoint')} (${escapeHtml(curr.code || curr.display_code || curr.unlocode || '')})`, popupOptions);
                 if (openCurrentPopup) {
-                    marker.openPopup();
+                    primaryCurrentMarker = marker;
                 }
             } catch (err) {
                 console.error('[CargoTrace Map] Failed to render shipment current marker:', err);
@@ -500,12 +519,11 @@ export function initShipmentRouteMap(containerId, shipment) {
         drawSingleCopy(geometry.mirrored, false);
     }
 
-    const routeBounds = L.latLngBounds(geometry.points);
-    if (geometry.currentLatLng) {
-        routeBounds.extend(geometry.currentLatLng);
-    }
-    if (routeBounds.isValid()) {
-        map.fitBounds(routeBounds, { padding: [50, 50], maxZoom: 6 });
+    if (primaryCurrentMarker) {
+        requestAnimationFrame(() => {
+            map.invalidateSize({ animate: false });
+            primaryCurrentMarker.openPopup();
+        });
     }
 
     attachContainerResizeObserver(el, map);

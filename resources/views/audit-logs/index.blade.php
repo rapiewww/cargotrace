@@ -22,8 +22,8 @@
     <x-card>
         <form method="GET" action="{{ route('operations.audit-logs') }}" class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Action Type') }}</label>
-                <select name="action" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="audit-filter-action" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Action Type') }}</label>
+                <select id="audit-filter-action" name="action" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
                     <option value="">{{ __('All Actions') }}</option>
                     @foreach($actions as $act)
                         <option value="{{ $act }}" {{ request('action') === $act ? 'selected' : '' }}>{{ $act }}</option>
@@ -31,8 +31,15 @@
                 </select>
             </div>
             <div class="space-y-1.5">
-                <label class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('User ID') }}</label>
-                <input type="number" name="user_id" value="{{ request('user_id') }}" placeholder="{{ __('Filter by User ID...') }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="audit-filter-user" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('User') }}</label>
+                <select id="audit-filter-user" name="user_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                    <option value="">{{ __('All Users') }}</option>
+                    @foreach($users as $u)
+                        <option value="{{ $u->id }}" {{ (string) request('user_id') === (string) $u->id ? 'selected' : '' }}>
+                            {{ $u->name }} ({{ __(ucfirst($u->role)) }})
+                        </option>
+                    @endforeach
+                </select>
             </div>
             <div class="flex items-end space-x-2">
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition cursor-pointer">

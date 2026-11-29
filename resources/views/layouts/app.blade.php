@@ -185,6 +185,34 @@
 
             <!-- 4. PAGE CONTENT -->
             <main class="flex-1">
+                @if(session('success'))
+                    <div id="flash-success-banner" role="status" class="px-4 sm:px-6 lg:px-8 pt-5 max-w-[1720px] mx-auto">
+                        <div class="p-3.5 rounded-2xl theme-card-elevated border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 text-xs flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true"></span>
+                                <span class="font-medium">{{ session('success') }}</span>
+                            </div>
+                            <button type="button" onclick="this.closest('#flash-success-banner').remove()" class="p-1.5 rounded-lg hover:bg-emerald-500/15 text-emerald-800 dark:text-emerald-200 transition cursor-pointer shrink-0" aria-label="{{ __('Dismiss notification') }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div id="flash-error-banner" role="alert" class="px-4 sm:px-6 lg:px-8 pt-5 max-w-[1720px] mx-auto">
+                        <div class="p-3.5 rounded-2xl theme-card-elevated border border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200 text-xs flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true"></span>
+                                <span class="font-medium">{{ session('error') }}</span>
+                            </div>
+                            <button type="button" onclick="this.closest('#flash-error-banner').remove()" class="p-1.5 rounded-lg hover:bg-rose-500/15 text-rose-800 dark:text-rose-200 transition cursor-pointer shrink-0" aria-label="{{ __('Dismiss alert') }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+
                 @yield('content')
             </main>
 
@@ -204,5 +232,7 @@
             </footer>
         </div>
     </div>
+
+    @stack('scripts')
 </body>
 </html>

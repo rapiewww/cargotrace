@@ -13,7 +13,7 @@
         'BOOKED' => ['label' => \App\Models\Shipment::statusDisplayLabel('BOOKED', $transportMode), 'icon' => '2'],
         'PICKED_UP' => ['label' => \App\Models\Shipment::statusDisplayLabel('PICKED_UP', $transportMode), 'icon' => '3'],
         'IN_TRANSIT' => ['label' => \App\Models\Shipment::statusDisplayLabel('IN_TRANSIT', $transportMode), 'icon' => '4'],
-        'DELIVERED' => ['label' => \App\Models\Shipment::statusDisplayLabel('DELIVERED', $transportMode), 'icon' => '✓'],
+        'DELIVERED' => ['label' => \App\Models\Shipment::statusDisplayLabel('DELIVERED', $transportMode), 'icon' => '5'],
     ];
 
     $order = array_keys($stages);
@@ -49,7 +49,7 @@
                 @endphp
                 <div class="flex flex-col items-center text-center relative z-10 space-y-2">
                     <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all duration-300 {{ $isCurrent ? 'bg-amber-500 text-slate-950 ring-4 ring-amber-500/20 shadow-lg shadow-amber-500/30' : ($isPassed ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400') }}">
-                        @if($isPassed)
+                        @if($isPassed || ($isCurrent && $st === 'DELIVERED'))
                             ✓
                         @else
                             {{ $stages[$st]['icon'] }}
