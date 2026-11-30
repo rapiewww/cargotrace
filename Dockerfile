@@ -8,7 +8,7 @@ COPY vite.config.js ./
 RUN npm run build
 
 # Stage 2: Application Runtime
-FROM php:8.3-cli-alpine
+FROM php:8.4-cli-alpine
 
 # Install system dependencies & PHP extensions
 RUN apk add --no-cache \
@@ -59,8 +59,8 @@ EXPOSE 8000
 
 # Container healthcheck targeting Laravel /up endpoint
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -f http://localhost:8000/up || exit 1
+    CMD sh -c 'curl -f http://localhost:${PORT:-8000}/up || exit 1'
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["sh", "-c", "php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
