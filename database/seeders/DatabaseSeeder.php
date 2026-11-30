@@ -17,7 +17,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         mt_srand(20261125);
-        fake()->seed(20261125);
+        if (function_exists('fake')) {
+            fake()->seed(20261125);
+        }
 
         $now = Carbon::now();
 
