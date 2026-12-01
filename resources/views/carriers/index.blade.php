@@ -4,11 +4,11 @@
 <div class="px-4 sm:px-6 lg:px-8 py-8 space-y-6 max-w-[1600px] mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <div class="flex items-center gap-3">
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight theme-heading font-sans">
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="font-display text-2xl sm:text-3xl font-normal tracking-[-0.02em] theme-heading">
                     {{ __('Freight Carriers') }}
                 </h1>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20 font-mono">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14 font-mono">
                     {{ __(':count Carriers', ['count' => count($carriers)]) }}
                 </span>
             </div>
@@ -18,16 +18,16 @@
         </div>
 
         @if(auth()->user()->role === 'admin')
-            <button type="button" onclick="document.getElementById('add-carrier-modal').classList.remove('hidden')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-amber-500/20 cursor-pointer">
-                <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            <button type="button" onclick="document.getElementById('add-carrier-modal').classList.remove('hidden')" class="px-4 py-2 rounded-full bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 {{ __('Register Carrier') }}
             </button>
         @endif
     </div>
 
     @if($errors->any())
-        <div role="alert" class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
-            <div class="font-bold">{{ __('Please correct the following:') }}</div>
+        <div role="alert" class="p-4 rounded-xl bg-[#FAF0F0] border border-[#9E3B3B]/25 text-[#9E3B3B] text-xs space-y-1">
+            <div class="font-medium">{{ __('Please correct the following:') }}</div>
             <ul class="list-disc list-inside">
                 @foreach($errors->all() as $err)
                     <li>{{ $err }}</li>
@@ -39,39 +39,39 @@
     <!-- Carriers Grid Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach($carriers as $c)
-            <x-card class="flex flex-col justify-between space-y-4 hover:border-cyan-500/40 transition-all duration-200 hover:scale-[1.01]">
+            <x-card class="flex flex-col justify-between space-y-4 hover:border-[#9A4E1C]/40 transition-colors">
                 <div class="space-y-3">
-                    <div class="flex items-start justify-between">
+                    <div class="flex items-start justify-between gap-3">
                         <div>
-                            <span class="text-xs font-mono font-bold text-amber-700 dark:text-amber-400 block">{{ $c->code }}</span>
-                            <h3 class="text-lg font-bold theme-heading tracking-tight">{{ $c->name }}</h3>
+                            <span class="text-xs font-mono font-medium text-[#9A4E1C] block">{{ $c->code }}</span>
+                            <h3 class="font-display text-lg font-normal theme-heading tracking-[-0.015em] mt-0.5">{{ $c->name }}</h3>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider font-mono bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-wider font-mono bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14 shrink-0">
                             {{ $c->mode }}
                         </span>
                     </div>
 
                     <div class="text-xs theme-text-primary space-y-1.5 pt-2 border-t theme-border">
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="theme-text-muted">{{ __('Headquarters:') }}</span>
-                            <span class="font-semibold theme-heading">{{ $c->headquarters_country ?? __('International') }}</span>
+                            <span class="font-medium theme-heading">{{ $c->headquarters_country ?? __('International') }}</span>
                         </div>
-                        <div class="flex justify-between">
+                        <div class="flex justify-between gap-2">
                             <span class="theme-text-muted">{{ __('Contact:') }}</span>
                             <span class="theme-text-secondary font-mono">{{ $c->contact_email ?? 'ops@carrier.com' }}</span>
                         </div>
                         @if($c->website)
-                            <div class="flex justify-between">
+                            <div class="flex justify-between gap-2">
                                 <span class="theme-text-muted">{{ __('Website:') }}</span>
-                                <a href="{{ $c->website }}" target="_blank" class="text-cyan-700 dark:text-cyan-400 hover:underline font-mono truncate max-w-[180px]">{{ $c->website }}</a>
+                                <a href="{{ $c->website }}" target="_blank" rel="noopener noreferrer" class="text-[#9A4E1C] hover:underline font-mono truncate max-w-[180px]">{{ $c->website }}</a>
                             </div>
                         @endif
                     </div>
                 </div>
 
                 <div class="pt-3 border-t theme-border flex items-center justify-between text-xs font-mono">
-                    <span class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold">{{ __('Active Manifests') }}</span>
-                    <span class="font-bold theme-heading text-sm">{{ __(':count Bookings', ['count' => $c->shipments_count ?? 0]) }}</span>
+                    <span class="text-[11px] font-sans theme-text-muted font-medium">{{ __('Active Manifests') }}</span>
+                    <span class="font-medium theme-heading text-sm">{{ __(':count Bookings', ['count' => $c->shipments_count ?? 0]) }}</span>
                 </div>
             </x-card>
         @endforeach
@@ -79,28 +79,28 @@
 </div>
 
 <!-- Add Carrier Modal -->
-<div id="add-carrier-modal" role="dialog" aria-modal="true" aria-labelledby="add-carrier-modal-title" class="hidden fixed inset-0 z-50 bg-slate-950/60 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="theme-card border theme-border rounded-2xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
+<div id="add-carrier-modal" role="dialog" aria-modal="true" aria-labelledby="add-carrier-modal-title" class="hidden fixed inset-0 z-50 bg-[#141413]/55 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="theme-card border theme-border rounded-xl max-w-md w-full p-6 shadow-[0_16px_40px_-12px_rgba(20,20,19,0.22)] relative space-y-4">
         <div class="flex items-center justify-between border-b theme-border pb-3">
-            <h3 id="add-carrier-modal-title" class="text-base font-bold theme-heading tracking-tight">{{ __('Register Carrier Partner') }}</h3>
-            <button type="button" onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
+            <h3 id="add-carrier-modal-title" class="font-display text-lg font-normal theme-heading tracking-[-0.015em]">{{ __('Register Carrier Partner') }}</h3>
+            <button type="button" onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="theme-text-muted hover:theme-heading text-xl leading-none p-1 rounded-lg hover:bg-[#EAE6DD] transition-colors cursor-pointer" aria-label="{{ __('Close modal') }}">&times;</button>
         </div>
 
         <form action="{{ route('operations.carriers.store') }}" method="POST" class="space-y-4 text-xs">
             @csrf
             <div class="space-y-1.5">
-                <label for="carrier-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Code (e.g. MAEU)') }} *</label>
-                <input id="carrier-code" type="text" name="code" value="{{ old('code') }}" required placeholder="MAEU" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono uppercase focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-code" class="text-xs theme-text-secondary font-medium block">{{ __('Carrier Code (e.g. MAEU)') }} <span class="text-[#9A4E1C]">*</span></label>
+                <input id="carrier-code" type="text" name="code" value="{{ old('code') }}" required placeholder="MAEU" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono uppercase focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="space-y-1.5">
-                <label for="carrier-name" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Company Name') }} *</label>
-                <input id="carrier-name" type="text" name="name" value="{{ old('name') }}" required placeholder="A.P. Moller - Maersk" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-name" class="text-xs theme-text-secondary font-medium block">{{ __('Carrier Company Name') }} <span class="text-[#9A4E1C]">*</span></label>
+                <input id="carrier-name" type="text" name="name" value="{{ old('name') }}" required placeholder="A.P. Moller - Maersk" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="space-y-1.5">
-                <label for="carrier-mode" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Transport Mode') }} *</label>
-                <select id="carrier-mode" name="mode" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500 font-mono">
+                <label for="carrier-mode" class="text-xs theme-text-secondary font-medium block">{{ __('Transport Mode') }} <span class="text-[#9A4E1C]">*</span></label>
+                <select id="carrier-mode" name="mode" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none font-mono">
                     <option value="SEA" {{ old('mode', 'SEA') === 'SEA' ? 'selected' : '' }}>{{ __('SEA (Ocean Shipping)') }}</option>
                     <option value="AIR" {{ old('mode') === 'AIR' ? 'selected' : '' }}>{{ __('AIR (Air Cargo Freight)') }}</option>
                     <option value="ROAD" {{ old('mode') === 'ROAD' ? 'selected' : '' }}>{{ __('ROAD (Road Haulage)') }}</option>
@@ -110,25 +110,25 @@
             </div>
 
             <div class="space-y-1.5">
-                <label for="carrier-hq" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Headquarters Country') }}</label>
-                <input id="carrier-hq" type="text" name="headquarters_country" value="{{ old('headquarters_country') }}" placeholder="Denmark" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-hq" class="text-xs theme-text-secondary font-medium block">{{ __('Headquarters Country') }}</label>
+                <input id="carrier-hq" type="text" name="headquarters_country" value="{{ old('headquarters_country') }}" placeholder="Denmark" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="space-y-1.5">
-                <label for="carrier-email" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Contact Email') }}</label>
-                <input id="carrier-email" type="email" name="contact_email" value="{{ old('contact_email') }}" placeholder="operations@maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-email" class="text-xs theme-text-secondary font-medium block">{{ __('Contact Email') }}</label>
+                <input id="carrier-email" type="email" name="contact_email" value="{{ old('contact_email') }}" placeholder="operations@maersk.com" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="space-y-1.5">
-                <label for="carrier-website" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Website URL') }}</label>
-                <input id="carrier-website" type="url" name="website" value="{{ old('website') }}" placeholder="https://www.maersk.com" class="w-full px-3.5 py-2.5 rounded-xl theme-input border focus:ring-1 focus:ring-cyan-500">
+                <label for="carrier-website" class="text-xs theme-text-secondary font-medium block">{{ __('Website URL') }}</label>
+                <input id="carrier-website" type="url" name="website" value="{{ old('website') }}" placeholder="https://www.maersk.com" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="pt-2 flex justify-end space-x-3">
-                <button type="button" onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl theme-text-muted hover:theme-heading border theme-border font-semibold cursor-pointer">
+                <button type="button" onclick="document.getElementById('add-carrier-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg theme-text-secondary hover:theme-heading hover:bg-[#EAE6DD] border theme-border font-medium transition-colors cursor-pointer">
                     {{ __('Cancel') }}
                 </button>
-                <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold transition cursor-pointer">
+                <button type="submit" class="px-5 py-2 rounded-lg bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium transition-colors cursor-pointer">
                     {{ __('Save Carrier') }}
                 </button>
             </div>

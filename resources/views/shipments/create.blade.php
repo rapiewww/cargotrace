@@ -5,11 +5,11 @@
     <!-- Breadcrumb & Header -->
     <div class="space-y-1.5">
         <div class="flex items-center space-x-2 text-xs theme-text-muted font-mono">
-            <a href="{{ route('shipments.index') }}" class="hover:text-blue-500 dark:hover:text-cyan-400 transition-colors">{{ __('Shipments') }}</a>
+            <a href="{{ route('shipments.index') }}" class="hover:text-[#9A4E1C] transition-colors">{{ __('Shipments') }}</a>
             <span>&rarr;</span>
-            <span class="text-blue-600 dark:text-cyan-400">{{ __('New Booking') }}</span>
+            <span class="text-[#9A4E1C]">{{ __('New Booking') }}</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight theme-heading font-sans">
+        <h1 class="font-display text-2xl sm:text-3xl font-normal tracking-[-0.02em] theme-heading">
             {{ __('Create Freight Consignment') }}
         </h1>
         <p class="text-xs sm:text-sm theme-text-secondary">
@@ -18,8 +18,8 @@
     </div>
 
     @if($errors->any())
-        <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1">
-            <div class="font-bold">{{ __('Please correct the following:') }}</div>
+        <div class="p-4 rounded-xl bg-[#FAF0F0] border border-[#9E3B3B]/25 text-[#9E3B3B] text-xs space-y-1">
+            <div class="font-medium">{{ __('Please correct the following:') }}</div>
             <ul class="list-disc list-inside">
                 @foreach($errors->all() as $err)
                     <li>{{ $err }}</li>
@@ -35,47 +35,47 @@
 
             <!-- Section 1: Mode Select First -->
             <div class="space-y-4">
-                <span class="uppercase text-xs tracking-wider theme-text-muted font-semibold block border-b theme-border pb-2">
+                <h2 class="font-display text-base font-normal theme-heading block border-b theme-border pb-2">
                     {{ __('1. Primary Transport Mode') }}
-                </span>
+                </h2>
                 <div class="max-w-xs space-y-1.5">
-                    <label for="transport_mode" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Select Mode') }} *</label>
-                    <select name="transport_mode" id="transport_mode" onchange="updateModeUI()" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-semibold text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                    <label for="transport_mode" class="text-xs theme-text-secondary font-medium block">{{ __('Select Mode') }} <span class="text-[#9A4E1C]">*</span></label>
+                    <select name="transport_mode" id="transport_mode" onchange="updateModeUI()" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-medium text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                         <option value="SEA" {{ old('transport_mode', 'SEA') === 'SEA' ? 'selected' : '' }}>{{ __('Ocean Freight (SEA)') }}</option>
                         <option value="AIR" {{ old('transport_mode') === 'AIR' ? 'selected' : '' }}>{{ __('Air Freight (AIR)') }}</option>
                         <option value="ROAD" {{ old('transport_mode') === 'ROAD' ? 'selected' : '' }}>{{ __('Road Freight (ROAD)') }}</option>
                     </select>
                     @error('transport_mode')
-                        <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                        <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
 
             <!-- Section 2: Mode-Dependent Reference Fields -->
             <div class="space-y-4">
-                <span class="uppercase text-xs tracking-wider theme-text-muted font-semibold block border-b theme-border pb-2">
+                <h2 class="font-display text-base font-normal theme-heading block border-b theme-border pb-2">
                     {{ __('2. Mode Consignment References') }}
-                </span>
+                </h2>
 
                 <!-- SEA Fields -->
                 <div id="fields-sea" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mode-field-group">
                     <div class="space-y-1.5">
-                        <label for="container_number" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">
+                        <label for="container_number" class="text-xs theme-text-secondary font-medium block">
                             {{ __('Container Number (ISO 6346)') }}
                         </label>
-                        <input type="text" name="container_number" id="container_number" value="{{ old('container_number', 'MSKU 123456 5') }}" placeholder="MSKU 123456 5" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
-                        <span class="text-[10px] theme-text-muted block">{{ __('Optional: 4 letters (owner code + U/J/Z) + 6 digits + 1 check digit') }}</span>
+                        <input type="text" name="container_number" id="container_number" value="{{ old('container_number', 'MSKU 123456 5') }}" placeholder="MSKU 123456 5" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
+                        <span class="text-[11px] theme-text-muted block">{{ __('Optional: 4 letters (owner code + U/J/Z) + 6 digits + 1 check digit') }}</span>
                         @error('container_number')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="space-y-1.5">
-                        <label for="bill_of_lading_number" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">
+                        <label for="bill_of_lading_number" class="text-xs theme-text-secondary font-medium block">
                             {{ __('Bill of Lading Number (B/L)') }}
                         </label>
-                        <input type="text" name="bill_of_lading_number" id="bill_of_lading_number" value="{{ old('bill_of_lading_number') }}" placeholder="B/L-MAEU-2026-99" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <input type="text" name="bill_of_lading_number" id="bill_of_lading_number" value="{{ old('bill_of_lading_number') }}" placeholder="B/L-MAEU-2026-99" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                         @error('bill_of_lading_number')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -83,13 +83,13 @@
                 <!-- AIR Fields -->
                 <div id="fields-air" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mode-field-group hidden">
                     <div class="space-y-1.5">
-                        <label for="awb_number" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">
-                            {{ __('Air Waybill Number (AWB)') }} *
+                        <label for="awb_number" class="text-xs theme-text-secondary font-medium block">
+                            {{ __('Air Waybill Number (AWB)') }} <span class="text-[#9A4E1C]">*</span>
                         </label>
-                        <input type="text" name="awb_number" id="awb_number" value="{{ old('awb_number') }}" placeholder="126-12345675" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
-                        <span class="text-[10px] theme-text-muted block">{{ __('11 digits (3-digit airline prefix + 7-digit serial + 1 check digit equal to serial mod 7)') }}</span>
+                        <input type="text" name="awb_number" id="awb_number" value="{{ old('awb_number') }}" placeholder="126-12345675" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
+                        <span class="text-[11px] theme-text-muted block">{{ __('11 digits (3-digit airline prefix + 7-digit serial + 1 check digit equal to serial mod 7)') }}</span>
                         @error('awb_number')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -97,21 +97,21 @@
                 <!-- ROAD Fields -->
                 <div id="fields-road" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mode-field-group hidden">
                     <div class="space-y-1.5">
-                        <label for="vehicle_plate" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">
-                            {{ __('Vehicle License Plate') }} *
+                        <label for="vehicle_plate" class="text-xs theme-text-secondary font-medium block">
+                            {{ __('Vehicle License Plate') }} <span class="text-[#9A4E1C]">*</span>
                         </label>
-                        <input type="text" name="vehicle_plate" id="vehicle_plate" value="{{ old('vehicle_plate') }}" placeholder="B 9876 TX" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <input type="text" name="vehicle_plate" id="vehicle_plate" value="{{ old('vehicle_plate') }}" placeholder="B 9876 TX" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                         @error('vehicle_plate')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                     <div class="space-y-1.5">
-                        <label for="cmr_number" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">
-                            {{ __('CMR / Consignment Note Number') }} *
+                        <label for="cmr_number" class="text-xs theme-text-secondary font-medium block">
+                            {{ __('CMR / Consignment Note Number') }} <span class="text-[#9A4E1C]">*</span>
                         </label>
-                        <input type="text" name="cmr_number" id="cmr_number" value="{{ old('cmr_number') }}" placeholder="CMR-2026-0089" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <input type="text" name="cmr_number" id="cmr_number" value="{{ old('cmr_number') }}" placeholder="CMR-2026-0089" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                         @error('cmr_number')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -119,25 +119,25 @@
 
             <!-- Section 3: Carrier & Route (Filtered by Mode) -->
             <div class="space-y-4">
-                <span class="uppercase text-xs tracking-wider theme-text-muted font-semibold block border-b theme-border pb-2">
+                <h2 class="font-display text-base font-normal theme-heading block border-b theme-border pb-2">
                     {{ __('3. Carrier, Customer & Route') }}
-                </span>
+                </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                     <!-- Carrier -->
                     <div class="space-y-1.5">
-                        <label for="carrier_id" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Carrier Line') }} *</label>
-                        <select name="carrier_id" id="carrier_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="carrier_id" class="text-xs theme-text-secondary font-medium block">{{ __('Carrier Line') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <select name="carrier_id" id="carrier_id" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('carrier_id')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <!-- Customer -->
                     <div class="space-y-1.5">
-                        <label for="customer_id" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Consignee Customer') }}</label>
-                        <select name="customer_id" id="customer_id" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="customer_id" class="text-xs theme-text-secondary font-medium block">{{ __('Consignee Customer') }}</label>
+                        <select name="customer_id" id="customer_id" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             @foreach($customers as $cust)
                                 <option value="{{ $cust->id }}" {{ old('customer_id') == $cust->id ? 'selected' : '' }}>
                                     {{ $cust->company_name ?? $cust->name }} ({{ $cust->email }})
@@ -148,23 +148,23 @@
 
                     <!-- Origin -->
                     <div class="space-y-1.5">
-                        <label for="origin_location_id" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Origin Location') }} *</label>
-                        <select name="origin_location_id" id="origin_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="origin_location_id" class="text-xs theme-text-secondary font-medium block">{{ __('Origin Location') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <select name="origin_location_id" id="origin_location_id" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('origin_location_id')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <!-- Destination -->
                     <div class="space-y-1.5">
-                        <label for="destination_location_id" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Destination Location') }} *</label>
-                        <select name="destination_location_id" id="destination_location_id" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="destination_location_id" class="text-xs theme-text-secondary font-medium block">{{ __('Destination Location') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <select name="destination_location_id" id="destination_location_id" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             <!-- Populated dynamically via JS -->
                         </select>
                         @error('destination_location_id')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
                 </div>
@@ -172,13 +172,13 @@
 
             <!-- Section 4: Cargo Specifications & Valuation -->
             <div class="space-y-4">
-                <span class="uppercase text-xs tracking-wider theme-text-muted font-semibold block border-b theme-border pb-2">
+                <h2 class="font-display text-base font-normal theme-heading block border-b theme-border pb-2">
                     {{ __('4. Cargo Specifications, Valuation & Schedule') }}
-                </span>
+                </h2>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
                     <div class="space-y-1.5">
-                        <label for="cargo_type" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Cargo Type') }} *</label>
-                        <select name="cargo_type" id="cargo_type" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border text-xs truncate focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="cargo_type" class="text-xs theme-text-secondary font-medium block">{{ __('Cargo Type') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <select name="cargo_type" id="cargo_type" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             @php $oldCargoType = old('cargo_type', 'SPICES_BULK'); @endphp
                             <option value="SPICES_BULK" {{ $oldCargoType === 'SPICES_BULK' ? 'selected' : '' }}>{{ __('Spices (Bulk / Dry Cargo)') }}</option>
                             <option value="ESSENTIAL_OILS" {{ $oldCargoType === 'ESSENTIAL_OILS' ? 'selected' : '' }}>{{ __('Essential Oils (Fragrance Grade)') }}</option>
@@ -190,13 +190,13 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="declared_value" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Declared Cargo Value') }} *</label>
-                        <input type="number" step="0.01" name="declared_value" id="declared_value" value="{{ old('declared_value', 50000) }}" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="declared_value" class="text-xs theme-text-secondary font-medium block">{{ __('Declared Cargo Value') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <input type="number" step="0.01" name="declared_value" id="declared_value" value="{{ old('declared_value', 50000) }}" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="currency_code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Currency Code') }} *</label>
-                        <select name="currency_code" id="currency_code" required class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="currency_code" class="text-xs theme-text-secondary font-medium block">{{ __('Currency Code') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <select name="currency_code" id="currency_code" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                             @php $oldCurrency = old('currency_code', 'USD'); @endphp
                             <option value="USD" {{ $oldCurrency === 'USD' ? 'selected' : '' }}>USD - US Dollar</option>
                             <option value="EUR" {{ $oldCurrency === 'EUR' ? 'selected' : '' }}>EUR - Euro</option>
@@ -209,31 +209,31 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="shipping_cost" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Shipping Cost') }}</label>
-                        <input type="number" step="0.01" name="shipping_cost" id="shipping_cost" value="{{ old('shipping_cost', 2500) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="shipping_cost" class="text-xs theme-text-secondary font-medium block">{{ __('Shipping Cost') }}</label>
+                        <input type="number" step="0.01" name="shipping_cost" id="shipping_cost" value="{{ old('shipping_cost', 2500) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div class="space-y-1.5">
-                        <label for="expected_departure_at" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Expected Departure') }} *</label>
-                        <input type="datetime-local" name="expected_departure_at" id="expected_departure_at" required value="{{ old('expected_departure_at', now()->addDay()->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border focus:ring-1 focus:ring-blue-500 focus:outline-none transition font-mono text-xs">
+                        <label for="expected_departure_at" class="text-xs theme-text-secondary font-medium block">{{ __('Expected Departure') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <input type="datetime-local" name="expected_departure_at" id="expected_departure_at" required value="{{ old('expected_departure_at', now()->addDay()->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors font-mono text-xs">
                         @error('expected_departure_at')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="expected_arrival_at" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Expected Arrival (ETA)') }} *</label>
-                        <input type="datetime-local" name="expected_arrival_at" id="expected_arrival_at" required value="{{ old('expected_arrival_at', now()->addDays(10)->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border focus:ring-1 focus:ring-blue-500 focus:outline-none transition font-mono text-xs">
+                        <label for="expected_arrival_at" class="text-xs theme-text-secondary font-medium block">{{ __('Expected Arrival (ETA)') }} <span class="text-[#9A4E1C]">*</span></label>
+                        <input type="datetime-local" name="expected_arrival_at" id="expected_arrival_at" required value="{{ old('expected_arrival_at', now()->addDays(10)->format('Y-m-d\TH:i')) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors font-mono text-xs">
                         @error('expected_arrival_at')
-                            <span class="text-[11px] text-rose-700 dark:text-rose-400 block">{{ $message }}</span>
+                            <span class="text-[11px] text-[#9E3B3B] block">{{ $message }}</span>
                         @enderror
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="reference_number" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('PO / Customer Ref') }}</label>
-                        <input type="text" name="reference_number" id="reference_number" value="{{ old('reference_number') }}" placeholder="PO-2026-XYZ" class="w-full px-3.5 py-2.5 rounded-xl theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none transition">
+                        <label for="reference_number" class="text-xs theme-text-secondary font-medium block">{{ __('PO / Customer Ref') }}</label>
+                        <input type="text" name="reference_number" id="reference_number" value="{{ old('reference_number') }}" placeholder="PO-2026-XYZ" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     </div>
                 </div>
             </div>
@@ -241,10 +241,10 @@
             <!-- Section 5: Cargo Line Items -->
             <div class="space-y-4">
                 <div class="flex items-center justify-between border-b theme-border pb-2">
-                    <span class="uppercase text-xs tracking-wider theme-text-muted font-semibold block">
+                    <h2 class="font-display text-base font-normal theme-heading block">
                         {{ __('5. Cargo Line Items (Manifest)') }}
-                    </span>
-                    <button type="button" id="add-item-row-btn" onclick="addItemRow()" class="px-3 py-1.5 rounded-xl bg-blue-600/15 text-blue-600 dark:text-cyan-400 text-xs font-semibold hover:bg-blue-600/25 border border-blue-500/30 transition cursor-pointer">
+                    </h2>
+                    <button type="button" id="add-item-row-btn" onclick="addItemRow()" class="px-3 py-1.5 rounded-lg theme-card-elevated hover:bg-[#EAE6DD] theme-heading text-xs font-medium border theme-border transition-colors cursor-pointer">
                         + {{ __('Add Item Row') }}
                     </button>
                 </div>
@@ -273,28 +273,28 @@
                     @foreach($oldItems as $idx => $item)
                         <div class="p-4 rounded-xl theme-card-elevated border theme-border grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs item-row">
                             <div class="sm:col-span-2 space-y-1">
-                                <label for="item-{{ $idx }}-description" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Description') }} *</label>
-                                <input id="item-{{ $idx }}-description" type="text" name="items[{{ $idx }}][description]" value="{{ $item['description'] ?? '' }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                <label for="item-{{ $idx }}-description" class="text-[11px] theme-text-secondary font-medium block">{{ __('Description') }} <span class="text-[#9A4E1C]">*</span></label>
+                                <input id="item-{{ $idx }}-description" type="text" name="items[{{ $idx }}][description]" value="{{ $item['description'] ?? '' }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                             </div>
                             <div class="space-y-1">
-                                <label for="item-{{ $idx }}-sku" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('HS Code / SKU') }}</label>
-                                <input id="item-{{ $idx }}-sku" type="text" name="items[{{ $idx }}][sku]" value="{{ $item['sku'] ?? '' }}" placeholder="3301.29" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                <label for="item-{{ $idx }}-sku" class="text-[11px] theme-text-secondary font-medium block">{{ __('HS Code / SKU') }}</label>
+                                <input id="item-{{ $idx }}-sku" type="text" name="items[{{ $idx }}][sku]" value="{{ $item['sku'] ?? '' }}" placeholder="3301.29" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                             </div>
                             <div class="space-y-1">
-                                <label for="item-{{ $idx }}-quantity" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Qty') }} *</label>
-                                <input id="item-{{ $idx }}-quantity" type="number" min="1" name="items[{{ $idx }}][quantity]" value="{{ $item['quantity'] ?? 1 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                <label for="item-{{ $idx }}-quantity" class="text-[11px] theme-text-secondary font-medium block">{{ __('Qty') }} <span class="text-[#9A4E1C]">*</span></label>
+                                <input id="item-{{ $idx }}-quantity" type="number" min="1" name="items[{{ $idx }}][quantity]" value="{{ $item['quantity'] ?? 1 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                             </div>
                             <div class="space-y-1">
-                                <label for="item-{{ $idx }}-weight" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Weight (kg)') }} *</label>
-                                <input id="item-{{ $idx }}-weight" type="number" step="0.01" min="0" name="items[{{ $idx }}][weight_kg]" value="{{ $item['weight_kg'] ?? 100 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                <label for="item-{{ $idx }}-weight" class="text-[11px] theme-text-secondary font-medium block">{{ __('Weight (kg)') }} <span class="text-[#9A4E1C]">*</span></label>
+                                <input id="item-{{ $idx }}-weight" type="number" step="0.01" min="0" name="items[{{ $idx }}][weight_kg]" value="{{ $item['weight_kg'] ?? 100 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                             </div>
                             <div class="space-y-1 flex items-end">
                                 <div class="w-full space-y-1">
-                                    <label for="item-{{ $idx }}-volume" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Volume (CBM)') }} *</label>
-                                    <input id="item-{{ $idx }}-volume" type="number" step="0.01" min="0" name="items[{{ $idx }}][volume_cbm]" value="{{ $item['volume_cbm'] ?? 0.5 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                                    <label for="item-{{ $idx }}-volume" class="text-[11px] theme-text-secondary font-medium block">{{ __('Volume (CBM)') }} <span class="text-[#9A4E1C]">*</span></label>
+                                    <input id="item-{{ $idx }}-volume" type="number" step="0.01" min="0" name="items[{{ $idx }}][volume_cbm]" value="{{ $item['volume_cbm'] ?? 0.5 }}" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                                 </div>
                                 @if($idx > 0)
-                                    <button type="button" onclick="this.closest('.item-row').remove()" class="ml-2 mb-1 px-2 py-1 rounded text-rose-700 dark:text-rose-400 hover:bg-rose-500/10 font-bold cursor-pointer" aria-label="{{ __('Remove item') }}">&times;</button>
+                                    <button type="button" onclick="this.closest('.item-row').remove()" class="ml-2 mb-1 px-2 py-1 rounded text-[#9E3B3B] hover:bg-[#FAF0F0] font-semibold cursor-pointer" aria-label="{{ __('Remove item') }}">&times;</button>
                                 @endif
                             </div>
                         </div>
@@ -304,9 +304,9 @@
 
             <!-- Submit / Actions -->
             <div class="pt-4 border-t theme-border flex items-center justify-between">
-                <a href="{{ route('shipments.index') }}" class="text-xs theme-text-secondary hover:theme-heading transition">{{ __('Cancel') }}</a>
-                <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition shadow-lg shadow-blue-500/25 cursor-pointer">
-                    {{ __('Save & Initialize Milestones') }} &rarr;
+                <a href="{{ route('shipments.index') }}" class="text-xs theme-text-secondary hover:theme-heading transition-colors">{{ __('Cancel') }}</a>
+                <button type="submit" class="px-6 py-2.5 rounded-full bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs transition-colors cursor-pointer">
+                    {{ __('Save & Initialize Milestones') }}
                 </button>
             </div>
         </form>
@@ -446,27 +446,27 @@
         row.className = "p-4 rounded-xl theme-card-elevated border theme-border grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs item-row";
         row.innerHTML = `
             <div class="sm:col-span-2 space-y-1">
-                <label for="item-${idx}-description" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Description') }} *</label>
-                <input id="item-${idx}-description" type="text" name="items[${idx}][description]" required placeholder="{{ __('Cargo Item Name') }}" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                <label for="item-${idx}-description" class="text-[11px] theme-text-secondary font-medium block">{{ __('Description') }} <span class="text-[#9A4E1C]">*</span></label>
+                <input id="item-${idx}-description" type="text" name="items[${idx}][description]" required placeholder="{{ __('Cargo Item Name') }}" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
             <div class="space-y-1">
-                <label for="item-${idx}-sku" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('HS Code / SKU') }}</label>
-                <input id="item-${idx}-sku" type="text" name="items[${idx}][sku]" placeholder="0908.11" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                <label for="item-${idx}-sku" class="text-[11px] theme-text-secondary font-medium block">{{ __('HS Code / SKU') }}</label>
+                <input id="item-${idx}-sku" type="text" name="items[${idx}][sku]" placeholder="0908.11" class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
             <div class="space-y-1">
-                <label for="item-${idx}-quantity" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Qty') }} *</label>
-                <input id="item-${idx}-quantity" type="number" min="1" name="items[${idx}][quantity]" value="1" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                <label for="item-${idx}-quantity" class="text-[11px] theme-text-secondary font-medium block">{{ __('Qty') }} <span class="text-[#9A4E1C]">*</span></label>
+                <input id="item-${idx}-quantity" type="number" min="1" name="items[${idx}][quantity]" value="1" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
             <div class="space-y-1">
-                <label for="item-${idx}-weight" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Weight (kg)') }} *</label>
-                <input id="item-${idx}-weight" type="number" step="0.01" min="0" name="items[${idx}][weight_kg]" value="100" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                <label for="item-${idx}-weight" class="text-[11px] theme-text-secondary font-medium block">{{ __('Weight (kg)') }} <span class="text-[#9A4E1C]">*</span></label>
+                <input id="item-${idx}-weight" type="number" step="0.01" min="0" name="items[${idx}][weight_kg]" value="100" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
             <div class="space-y-1 flex items-end">
                 <div class="w-full space-y-1">
-                    <label for="item-${idx}-volume" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Volume (CBM)') }}</label>
-                    <input id="item-${idx}-volume" type="number" step="0.01" min="0" name="items[${idx}][volume_cbm]" value="0.5" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    <label for="item-${idx}-volume" class="text-[11px] theme-text-secondary font-medium block">{{ __('Volume (CBM)') }}</label>
+                    <input id="item-${idx}-volume" type="number" step="0.01" min="0" name="items[${idx}][volume_cbm]" value="0.5" required class="w-full px-3 py-1.5 rounded-lg theme-input border theme-border font-mono text-xs focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                 </div>
-                <button type="button" onclick="this.closest('.item-row').remove()" class="ml-2 mb-1 px-2 py-1 rounded text-rose-700 dark:text-rose-400 hover:bg-rose-500/10 font-bold cursor-pointer" aria-label="{{ __('Remove item') }}">&times;</button>
+                <button type="button" onclick="this.closest('.item-row').remove()" class="ml-2 mb-1 px-2 py-1 rounded text-[#9E3B3B] hover:bg-[#FAF0F0] font-semibold cursor-pointer" aria-label="{{ __('Remove item') }}">&times;</button>
             </div>
         `;
         container.appendChild(row);

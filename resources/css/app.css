@@ -328,33 +328,38 @@ html.light .leaflet-control-attribution a {
     background-color: var(--bg-surface) !important;
 }
 
-/* Curated Editorial Obsidian Leaflet Maps (Landing, 2D Dashboard Map, Public Tracking Map) */
+/* Curated Editorial Obsidian Leaflet Maps (Landing, 2D Dashboard Map, Public Tracking Map, Shipment Route Map) */
 #landing-world-map.leaflet-container,
 #globe-2d-canvas.leaflet-container,
-#public-tracking-map.leaflet-container {
+#public-tracking-map.leaflet-container,
+#shipment-route-map.leaflet-container {
     background: #141413 !important;
     font-family: var(--font-sans) !important;
 }
 #landing-world-map .leaflet-tile-pane,
 #globe-2d-canvas .leaflet-tile-pane,
-#public-tracking-map .leaflet-tile-pane {
+#public-tracking-map .leaflet-tile-pane,
+#shipment-route-map .leaflet-tile-pane {
     filter: grayscale(100%) invert(100%) brightness(0.82) contrast(1.08) sepia(12%) !important;
 }
 #landing-world-map .leaflet-control-attribution,
 #globe-2d-canvas .leaflet-control-attribution,
-#public-tracking-map .leaflet-control-attribution {
+#public-tracking-map .leaflet-control-attribution,
+#shipment-route-map .leaflet-control-attribution {
     background: rgba(20, 20, 19, 0.85) !important;
     color: #8E897F !important;
     font-size: 10px !important;
 }
 #landing-world-map .leaflet-control-attribution a,
 #globe-2d-canvas .leaflet-control-attribution a,
-#public-tracking-map .leaflet-control-attribution a {
+#public-tracking-map .leaflet-control-attribution a,
+#shipment-route-map .leaflet-control-attribution a {
     color: #B5B0A6 !important;
 }
 #landing-world-map .leaflet-popup-content-wrapper,
 #globe-2d-canvas .leaflet-popup-content-wrapper,
-#public-tracking-map .leaflet-popup-content-wrapper {
+#public-tracking-map .leaflet-popup-content-wrapper,
+#shipment-route-map .leaflet-popup-content-wrapper {
     background-color: #1C1B19 !important;
     color: #F3F1EC !important;
     border: 1px solid rgba(243, 241, 236, 0.14) !important;
@@ -363,7 +368,8 @@ html.light .leaflet-control-attribution a {
 }
 #landing-world-map .leaflet-popup-tip,
 #globe-2d-canvas .leaflet-popup-tip,
-#public-tracking-map .leaflet-popup-tip {
+#public-tracking-map .leaflet-popup-tip,
+#shipment-route-map .leaflet-popup-tip {
     background-color: #1C1B19 !important;
 }
 

@@ -7,19 +7,19 @@
         <div>
             <div class="flex flex-wrap items-center gap-2.5 mb-2">
                 @if($isCustomer)
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25">
+                    <span class="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#EAE6DD]/80 text-[#9A4E1C] border border-[#9A4E1C]/20">
                         {{ __('Customer consignments scope') }}
                     </span>
                 @else
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-600/15 text-blue-600 dark:text-cyan-400 border border-blue-500/25">
+                    <span class="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#EAE6DD]/80 text-[#9A4E1C] border border-[#9A4E1C]/20">
                         {{ __('Fleet-wide operations scope') }}
                     </span>
                 @endif
-                <span class="text-xs theme-text-muted">
+                <span class="text-xs theme-text-muted font-mono">
                     {{ __('Window: :from to :to', ['from' => $from->format('M d, Y'), 'to' => $to->format('M d, Y')]) }}
                 </span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold theme-heading tracking-tight">
+            <h1 class="font-display text-2xl sm:text-3xl font-normal theme-heading tracking-[-0.02em]">
                 @if($isCustomer)
                     {{ __('Consignment analytics summary') }}
                 @else
@@ -36,7 +36,7 @@
         </div>
 
         <!-- Date Range Filter Form -->
-        <form method="GET" action="{{ route('analytics.index') }}" class="flex flex-wrap items-center gap-3 p-3 rounded-2xl theme-card border theme-border">
+        <form method="GET" action="{{ route('analytics.index') }}" class="flex flex-wrap items-center gap-3 p-3 rounded-xl theme-card border theme-border">
             <div class="flex items-center gap-2">
                 <label for="filter-from" class="text-xs font-medium theme-text-secondary">{{ __('From') }}</label>
                 <input
@@ -44,7 +44,7 @@
                     id="filter-from"
                     name="from"
                     value="{{ $from->toDateString() }}"
-                    class="px-2.5 py-1.5 rounded-xl theme-input border theme-border text-xs font-mono focus:outline-none focus:border-cyan-500"
+                    class="px-2.5 py-1.5 rounded-lg theme-input border theme-border text-xs font-mono focus:outline-none focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30"
                 />
             </div>
 
@@ -55,21 +55,21 @@
                     id="filter-to"
                     name="to"
                     value="{{ $to->toDateString() }}"
-                    class="px-2.5 py-1.5 rounded-xl theme-input border theme-border text-xs font-mono focus:outline-none focus:border-cyan-500"
+                    class="px-2.5 py-1.5 rounded-lg theme-input border theme-border text-xs font-mono focus:outline-none focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30"
                 />
             </div>
 
             <div class="flex items-center gap-2">
                 <button
                     type="submit"
-                    class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/40 cursor-pointer"
+                    class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-[#9A4E1C]/40 cursor-pointer"
                 >
                     {{ __('Apply filter') }}
                 </button>
                 <a
                     href="{{ route('analytics.index') }}"
                     title="{{ __('Reset to default 90 days') }}"
-                    class="px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors duration-150"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading hover:bg-[#EAE6DD] transition-colors duration-150"
                 >
                     {{ __('Reset') }}
                 </a>
@@ -87,22 +87,22 @@
             $d180 = \Carbon\Carbon::now()->subDays(180)->toDateString();
             $ytd = \Carbon\Carbon::now()->startOfYear()->toDateString();
         @endphp
-        <a href="{{ route('analytics.index', ['from' => $d30, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading transition-colors">{{ __('Last 30 days') }}</a>
-        <a href="{{ route('analytics.index', ['from' => $d90, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading transition-colors">{{ __('Last 90 days') }}</a>
-        <a href="{{ route('analytics.index', ['from' => $d180, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading transition-colors">{{ __('Last 180 days') }}</a>
-        <a href="{{ route('analytics.index', ['from' => $ytd, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading transition-colors">{{ __('Year to date') }}</a>
+        <a href="{{ route('analytics.index', ['from' => $d30, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading hover:border-[#141413]/30 transition-colors">{{ __('Last 30 days') }}</a>
+        <a href="{{ route('analytics.index', ['from' => $d90, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading hover:border-[#141413]/30 transition-colors">{{ __('Last 90 days') }}</a>
+        <a href="{{ route('analytics.index', ['from' => $d180, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading hover:border-[#141413]/30 transition-colors">{{ __('Last 180 days') }}</a>
+        <a href="{{ route('analytics.index', ['from' => $ytd, 'to' => $today]) }}" class="px-2.5 py-1 rounded-lg theme-card border theme-border hover:theme-heading hover:border-[#141413]/30 transition-colors">{{ __('Year to date') }}</a>
     </div>
 
     <!-- 2. High-Level KPI Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- KPI 1: Total Shipments & On-Time Rate -->
-        <div class="p-5 rounded-2xl theme-card border theme-border flex flex-col justify-between">
+        <div class="p-5 rounded-xl theme-card border theme-border flex flex-col justify-between">
             <span class="text-xs font-medium theme-text-secondary">{{ __('Total shipments') }}</span>
             <div class="flex items-baseline justify-between mt-2">
-                <div class="text-3xl font-extrabold theme-heading font-mono">
+                <div class="font-display text-3xl font-normal tracking-[-0.02em] theme-heading tabular-nums">
                     {{ number_format($summary['total_shipments']) }}
                 </div>
-                <div class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $summary['on_time_rate'] >= 80 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25' }}">
+                <div class="text-xs font-medium font-mono px-2 py-0.5 rounded-full {{ $summary['on_time_rate'] >= 80 ? 'bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20' : 'bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25' }}">
                     {{ __(':rate% on-time', ['rate' => $summary['on_time_rate']]) }}
                 </div>
             </div>
@@ -113,18 +113,18 @@
         </div>
 
         <!-- KPI 2: Average Delay Hours -->
-        <div class="p-5 rounded-2xl theme-card border theme-border flex flex-col justify-between">
+        <div class="p-5 rounded-xl theme-card border theme-border flex flex-col justify-between">
             <span class="text-xs font-medium theme-text-secondary">{{ __('Average delay (delayed cargo)') }}</span>
             <div class="flex items-baseline justify-between mt-2">
-                <div class="text-3xl font-extrabold theme-heading font-mono">
+                <div class="font-display text-3xl font-normal tracking-[-0.02em] theme-heading tabular-nums">
                     {{ $summary['avg_delay_hours'] }}<span class="text-sm font-normal theme-text-muted font-sans ml-1">{{ __('hours') }}</span>
                 </div>
                 @if($summary['delayed_count'] > 0)
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">
+                    <span class="text-[11px] font-medium font-mono px-2 py-0.5 rounded-full bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25">
                         {{ __(':count delayed consignments', ['count' => $summary['delayed_count']]) }}
                     </span>
                 @else
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                    <span class="text-[11px] font-medium font-mono px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20">
                         {{ __('Zero delays') }}
                     </span>
                 @endif
@@ -135,13 +135,13 @@
         </div>
 
         <!-- KPI 3: Cargo Valuation & Volume -->
-        <div class="p-5 rounded-2xl theme-card border theme-border flex flex-col justify-between">
+        <div class="p-5 rounded-xl theme-card border theme-border flex flex-col justify-between">
             <span class="text-xs font-medium theme-text-secondary">{{ __('Total cargo valuation') }}</span>
             <div class="flex items-baseline justify-between mt-2">
-                <div class="text-3xl font-extrabold theme-heading font-mono">
+                <div class="font-display text-3xl font-normal tracking-[-0.02em] theme-heading tabular-nums">
                     ${{ number_format($summary['total_value_usd'] / 1000, 0) }}k <span class="text-xs font-normal theme-text-muted font-sans">USD</span>
                 </div>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25">
+                <span class="text-xs font-medium font-mono px-2 py-0.5 rounded-full bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14">
                     {{ number_format($summary['total_volume_cbm'], 0) }} CBM
                 </span>
             </div>
@@ -154,18 +154,18 @@
         @php
             $unresolvedExceptions = ($summary['open_exceptions'] ?? 0) + ($summary['investigating_exceptions'] ?? 0);
         @endphp
-        <div class="p-5 rounded-2xl theme-card border theme-border flex flex-col justify-between">
+        <div class="p-5 rounded-xl theme-card border theme-border flex flex-col justify-between">
             <span class="text-xs font-medium theme-text-secondary">{{ __('Exceptions logged') }}</span>
             <div class="flex items-baseline justify-between mt-2">
-                <div class="text-3xl font-extrabold theme-heading font-mono">
+                <div class="font-display text-3xl font-normal tracking-[-0.02em] theme-heading tabular-nums">
                     {{ number_format($summary['total_exceptions']) }}
                 </div>
                 @if($unresolvedExceptions > 0)
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/25">
+                    <span class="text-xs font-medium font-mono px-2 py-0.5 rounded-full bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25">
                         {{ __(':count open / investigating', ['count' => $unresolvedExceptions]) }}
                     </span>
                 @else
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                    <span class="text-xs font-medium font-mono px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20">
                         {{ __('All resolved') }}
                     </span>
                 @endif
@@ -179,20 +179,20 @@
 
     @if(!$summary['has_data'])
         <!-- Empty State When No Data in Range -->
-        <div class="p-12 rounded-3xl theme-card border theme-border text-center flex flex-col items-center justify-center my-8">
-            <div class="w-14 h-14 rounded-2xl bg-slate-500/10 border theme-border flex items-center justify-center theme-text-muted mb-4">
+        <div class="p-12 rounded-xl theme-card border theme-border text-center flex flex-col items-center justify-center my-8">
+            <div class="w-14 h-14 rounded-xl theme-card-elevated border theme-border flex items-center justify-center theme-text-muted mb-4">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                 </svg>
             </div>
-            <h3 class="text-lg font-bold theme-heading">{{ __('No shipment activity found in selected date range') }}</h3>
+            <h3 class="font-display text-xl font-normal theme-heading">{{ __('No shipment activity found in selected date range') }}</h3>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1.5 max-w-md">
                 {{ __('There are no consignments or exception events recorded between :from and :to. Try widening the filter or resetting to the last 90 days.', ['from' => $from->format('M d, Y'), 'to' => $to->format('M d, Y')]) }}
             </p>
             <div class="mt-5">
                 <a
                     href="{{ route('analytics.index', ['from' => $d90, 'to' => $today]) }}"
-                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                    class="inline-flex items-center px-5 py-2 rounded-full text-xs font-medium bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] transition-colors"
                 >
                     {{ __('Reset to last 90 days') }}
                 </a>
@@ -200,19 +200,19 @@
         </div>
     @else
         <!-- 3. Section 1: Carrier On-Time Performance (Chart + Accessible Table) -->
-        <div class="p-6 rounded-3xl theme-card border theme-border space-y-6">
+        <div class="p-6 rounded-xl theme-card border theme-border space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b theme-border">
                 <div>
-                    <h2 class="text-lg font-bold theme-heading">{{ __('Carrier reliability and on-time performance') }}</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-normal tracking-[-0.015em] theme-heading">{{ __('Carrier reliability and on-time performance') }}</h2>
                     <p class="text-xs theme-text-secondary mt-0.5">
                         {{ __('Performance aggregates by sea, air, and road carriers operating across active corridors.') }}
                     </p>
                 </div>
                 <a
                     href="{{ route('analytics.export', ['table' => 'carriers', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors self-start sm:self-auto"
                 >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>{{ __('Export CSV') }}</span>
                 </a>
             </div>
@@ -223,8 +223,8 @@
                     <div class="h-64 sm:h-72 w-full">
                         <canvas id="analyticsCarrierChart"></canvas>
                     </div>
-                    <p class="text-[11px] theme-text-muted text-center italic">
-                        {{ __('Color indicator: green for 85%+ on-time, cyan for 70%-84%, amber under 70%.') }}
+                    <p class="text-[11px] theme-text-muted text-center">
+                        {{ __('Color indicator: sage for 85%+ on-time, charcoal for 70%-84%, ochre under 70%.') }}
                     </p>
                 </div>
 
@@ -244,24 +244,24 @@
                         </thead>
                         <tbody class="divide-y theme-border">
                             @forelse($carrierPerformance as $carrier)
-                                <tr class="hover:bg-slate-500/5 transition-colors">
-                                    <td class="py-2.5 px-3 font-mono font-bold text-cyan-600 dark:text-cyan-400">
+                                <tr class="hover:bg-[#FAF8F4] transition-colors">
+                                    <td class="py-2.5 px-3 font-mono font-medium text-[#9A4E1C]">
                                         {{ $carrier->carrier_code }}
                                     </td>
                                     <th scope="row" class="py-2.5 px-3 font-medium theme-heading">
                                         {{ $carrier->carrier_name }}
                                     </th>
-                                    <td class="py-2.5 px-3 text-right font-mono theme-heading">
+                                    <td class="py-2.5 px-3 text-right font-mono theme-heading tabular-nums">
                                         {{ number_format($carrier->total_shipments) }}
                                     </td>
-                                    <td class="py-2.5 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+                                    <td class="py-2.5 px-3 text-right font-mono text-[#3D6B52] font-medium tabular-nums">
                                         {{ number_format($carrier->on_time_count) }}
                                     </td>
-                                    <td class="py-2.5 px-3 text-right font-mono {{ $carrier->delayed_count > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'theme-text-muted' }}">
+                                    <td class="py-2.5 px-3 text-right font-mono tabular-nums {{ $carrier->delayed_count > 0 ? 'text-[#9A4E1C] font-medium' : 'theme-text-muted' }}">
                                         {{ number_format($carrier->delayed_count) }}
                                     </td>
                                     <td class="py-2.5 px-3 text-right">
-                                        <span class="inline-block px-2 py-0.5 rounded-full font-mono font-bold text-[10px] {{ $carrier->on_time_rate >= 85 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25' : ($carrier->on_time_rate >= 70 ? 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25') }}">
+                                        <span class="inline-block px-2 py-0.5 rounded-full font-mono font-medium text-[10px] tabular-nums {{ $carrier->on_time_rate >= 85 ? 'bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20' : ($carrier->on_time_rate >= 70 ? 'bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14' : 'bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25') }}">
                                             {{ $carrier->on_time_rate }}%
                                         </span>
                                     </td>
@@ -278,19 +278,19 @@
         </div>
 
         <!-- 4. Section 2: 12-Week Shipment Throughput & Transit Reliability (Chart + Table) -->
-        <div class="p-6 rounded-3xl theme-card border theme-border space-y-6">
+        <div class="p-6 rounded-xl theme-card border theme-border space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b theme-border">
                 <div>
-                    <h2 class="text-lg font-bold theme-heading">{{ __('12-week throughput and performance trend') }}</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-normal tracking-[-0.015em] theme-heading">{{ __('12-week throughput and performance trend') }}</h2>
                     <p class="text-xs theme-text-secondary mt-0.5">
                         {{ __('Weekly consignment creations comparing on-time arrivals against transit delays.') }}
                     </p>
                 </div>
                 <a
                     href="{{ route('analytics.export', ['table' => 'weekly', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors self-start sm:self-auto"
                 >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                     <span>{{ __('Export CSV') }}</span>
                 </a>
             </div>
@@ -301,8 +301,8 @@
                     <div class="h-64 sm:h-72 w-full">
                         <canvas id="analyticsWeeklyChart"></canvas>
                     </div>
-                    <p class="text-[11px] theme-text-muted text-center italic">
-                        {{ __('Stacked columns represent total weekly consignment creations (green: on-time, amber: delayed).') }}
+                    <p class="text-[11px] theme-text-muted text-center">
+                        {{ __('Stacked columns represent total weekly consignment creations (sage: on-time, ochre: delayed).') }}
                     </p>
                 </div>
 
@@ -319,23 +319,23 @@
                                 <th scope="col" class="py-2.5 px-3 font-semibold text-right">{{ __('Rate') }}</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y theme-border font-mono">
+                        <tbody class="divide-y theme-border font-mono tabular-nums">
                             @foreach($weeklyTrend as $week)
-                                <tr class="hover:bg-slate-500/5 transition-colors">
+                                <tr class="hover:bg-[#FAF8F4] transition-colors">
                                     <th scope="row" class="py-2 px-3 font-sans font-medium theme-heading">
                                         {{ $week['week'] }}
                                     </th>
-                                    <td class="py-2 px-3 text-right theme-heading font-bold">
+                                    <td class="py-2 px-3 text-right theme-heading font-semibold">
                                         {{ number_format($week['total']) }}
                                     </td>
-                                    <td class="py-2 px-3 text-right text-emerald-600 dark:text-emerald-400">
+                                    <td class="py-2 px-3 text-right text-[#3D6B52]">
                                         {{ number_format($week['on_time']) }}
                                     </td>
-                                    <td class="py-2 px-3 text-right {{ $week['delayed'] > 0 ? 'text-amber-600 dark:text-amber-400' : 'theme-text-muted' }}">
+                                    <td class="py-2 px-3 text-right {{ $week['delayed'] > 0 ? 'text-[#9A4E1C]' : 'theme-text-muted' }}">
                                         {{ number_format($week['delayed']) }}
                                     </td>
                                     <td class="py-2 px-3 text-right font-sans">
-                                        <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold {{ $week['total'] == 0 ? 'theme-text-muted' : ($week['on_time_rate'] >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400') }}">
+                                        <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-mono font-medium {{ $week['total'] == 0 ? 'theme-text-muted' : ($week['on_time_rate'] >= 80 ? 'text-[#3D6B52]' : 'text-[#9A4E1C]') }}">
                                             {{ $week['total'] > 0 ? $week['on_time_rate'].'%' : '-' }}
                                         </span>
                                     </td>
@@ -350,19 +350,19 @@
         <!-- 5. Section 3: Exceptions Distribution & Resolution Velocity -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <!-- Exceptions by Category (col-span-7) -->
-            <div class="lg:col-span-7 p-6 rounded-3xl theme-card border theme-border space-y-6">
+            <div class="lg:col-span-7 p-6 rounded-xl theme-card border theme-border space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b theme-border">
                     <div>
-                        <h2 class="text-lg font-bold theme-heading">{{ __('Exceptions by operational category') }}</h2>
+                        <h2 class="font-display text-lg sm:text-xl font-normal tracking-[-0.015em] theme-heading">{{ __('Exceptions by operational category') }}</h2>
                         <p class="text-xs theme-text-secondary mt-0.5">
                             {{ __('Frequency and severity classifications logged across customs, weather, and terminal points.') }}
                         </p>
                     </div>
                     <a
                         href="{{ route('analytics.export', ['table' => 'exceptions', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors self-start sm:self-auto"
                     >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                         <span>{{ __('Export CSV') }}</span>
                     </a>
                 </div>
@@ -385,27 +385,27 @@
                             </thead>
                             <tbody class="divide-y theme-border">
                                 @forelse($exceptionsByType as $ex)
-                                    <tr class="hover:bg-slate-500/5 transition-colors">
+                                    <tr class="hover:bg-[#FAF8F4] transition-colors">
                                         <th scope="row" class="py-2 px-2.5 font-medium theme-heading">
                                             {{ __($ex->label) }}
                                         </th>
-                                        <td class="py-2 px-2.5 text-right font-mono font-bold theme-heading">
+                                        <td class="py-2 px-2.5 text-right font-mono font-semibold theme-heading tabular-nums">
                                             {{ $ex->count }}
                                         </td>
                                         <td class="py-2 px-2.5 text-center">
                                             <span class="inline-flex gap-1 text-[10px] font-mono">
-                                                @if($ex->low_count > 0)<span class="px-1 rounded bg-slate-500/20 theme-text-secondary" title="{{ __('Low severity') }}">{{ $ex->low_count }}L</span>@endif
-                                                @if($ex->medium_count > 0)<span class="px-1 rounded bg-amber-500/20 text-amber-700 dark:text-amber-400 font-semibold" title="{{ __('Medium severity') }}">{{ $ex->medium_count }}M</span>@endif
-                                                @if($ex->high_count > 0)<span class="px-1 rounded bg-rose-500/20 text-rose-700 dark:text-rose-400 font-bold" title="{{ __('High severity') }}">{{ $ex->high_count }}H</span>@endif
+                                                @if($ex->low_count > 0)<span class="px-1.5 py-0.5 rounded bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14" title="{{ __('Low severity') }}">{{ $ex->low_count }}L</span>@endif
+                                                @if($ex->medium_count > 0)<span class="px-1.5 py-0.5 rounded bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25 font-medium" title="{{ __('Medium severity') }}">{{ $ex->medium_count }}M</span>@endif
+                                                @if($ex->high_count > 0)<span class="px-1.5 py-0.5 rounded bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25 font-medium" title="{{ __('High severity') }}">{{ $ex->high_count }}H</span>@endif
                                             </span>
                                         </td>
                                         <td class="py-2 px-2.5 text-right font-mono text-[11px]">
                                             @if($ex->open_count > 0)
-                                                <span class="text-rose-700 dark:text-rose-400 font-semibold">{{ __(':count open', ['count' => $ex->open_count]) }}</span>
+                                                <span class="text-[#9E3B3B] font-medium">{{ __(':count open', ['count' => $ex->open_count]) }}</span>
                                             @elseif($ex->investigating_count > 0)
-                                                <span class="text-amber-700 dark:text-amber-400 font-semibold">{{ __(':count inv.', ['count' => $ex->investigating_count]) }}</span>
+                                                <span class="text-[#9A4E1C] font-medium">{{ __(':count inv.', ['count' => $ex->investigating_count]) }}</span>
                                             @else
-                                                <span class="text-emerald-700 dark:text-emerald-400">{{ __('all resolved') }}</span>
+                                                <span class="text-[#3D6B52]">{{ __('all resolved') }}</span>
                                             @endif
                                         </td>
                                     </tr>
@@ -421,32 +421,32 @@
             </div>
 
             <!-- Average Resolution Velocity (col-span-5) -->
-            <div class="lg:col-span-5 p-6 rounded-3xl theme-card border theme-border flex flex-col justify-between space-y-6">
+            <div class="lg:col-span-5 p-6 rounded-xl theme-card border theme-border flex flex-col justify-between space-y-6">
                 <div>
                     <div class="flex items-center justify-between pb-4 border-b theme-border">
                         <div>
-                            <h2 class="text-lg font-bold theme-heading">{{ __('Resolution velocity') }}</h2>
+                            <h2 class="font-display text-lg sm:text-xl font-normal tracking-[-0.015em] theme-heading">{{ __('Resolution velocity') }}</h2>
                             <p class="text-xs theme-text-secondary mt-0.5">
                                 {{ __('Mean duration to clear and resolve incident tickets.') }}
                             </p>
                         </div>
                         <a
                             href="{{ route('analytics.export', ['table' => 'resolution', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors"
                         >
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                             <span>CSV</span>
                         </a>
                     </div>
 
-                    <div class="mt-4 p-4 rounded-2xl theme-card-elevated border theme-border flex items-center justify-between">
+                    <div class="mt-4 p-4 rounded-xl theme-card-elevated border theme-border flex items-center justify-between">
                         <div>
-                            <span class="text-[11px] theme-text-secondary font-medium">{{ __('Mean resolution time') }}</span>
-                            <div class="text-2xl font-black font-mono theme-heading mt-0.5">
+                            <span class="text-xs theme-text-secondary font-medium">{{ __('Mean resolution time') }}</span>
+                            <div class="font-display text-2xl font-normal tracking-[-0.02em] theme-heading tabular-nums mt-0.5">
                                 {{ $resolutionTime['overall_avg_hours'] !== null ? __(':hours hours', ['hours' => $resolutionTime['overall_avg_hours']]) : __('No resolved items') }}
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20">
                             {{ __(':count resolved', ['count' => $resolutionTime['resolved_total']]) }}
                         </span>
                     </div>
@@ -462,16 +462,16 @@
                                     <th scope="col" class="py-2 px-2.5 font-semibold text-right">{{ __('Max (h)') }}</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y theme-border font-mono">
+                            <tbody class="divide-y theme-border font-mono tabular-nums">
                                 @forelse($resolutionTime['by_type'] as $row)
-                                    <tr class="hover:bg-slate-500/5 transition-colors">
+                                    <tr class="hover:bg-[#FAF8F4] transition-colors">
                                         <th scope="row" class="py-2 px-2.5 font-sans font-medium theme-heading">
                                             {{ __($row->label) }}
                                         </th>
-                                        <td class="py-2 px-2.5 text-right text-emerald-600 dark:text-emerald-400">
+                                        <td class="py-2 px-2.5 text-right text-[#3D6B52]">
                                             {{ $row->resolved_count }}
                                         </td>
-                                        <td class="py-2 px-2.5 text-right font-bold theme-heading">
+                                        <td class="py-2 px-2.5 text-right font-semibold theme-heading">
                                             {{ $row->avg_hours }}h
                                         </td>
                                         <td class="py-2 px-2.5 text-right theme-text-muted">
@@ -488,34 +488,34 @@
                     </div>
                 </div>
 
-                <div class="text-[11px] theme-text-muted italic border-t theme-border pt-3">
+                <div class="text-[11px] theme-text-muted border-t theme-border pt-3">
                     {{ __('Calculated from initial timestamp of detection to formal resolver sign-off.') }}
                 </div>
             </div>
         </div>
 
         <!-- 6. Section 4: Shipping Lanes & Transit Delay Performance (Chart + Table) -->
-        <div class="p-6 rounded-3xl theme-card border theme-border space-y-6">
+        <div class="p-6 rounded-xl theme-card border theme-border space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b theme-border">
                 <div>
-                    <h2 class="text-lg font-bold theme-heading">{{ __('Freight lanes and delay variance') }}</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-normal tracking-[-0.015em] theme-heading">{{ __('Freight lanes and delay variance') }}</h2>
                     <p class="text-xs theme-text-secondary mt-0.5">
                         {{ __('Corridor routing metrics comparing scheduled arrivals to actual hub arrivals across sea, air, and road lanes.') }}
                     </p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <a
                         href="{{ route('analytics.export', ['table' => 'top_delayed', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors"
                     >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                         <span>{{ __('Export top delayed') }}</span>
                     </a>
                     <a
                         href="{{ route('analytics.export', ['table' => 'lanes', 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}"
-                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium theme-card-elevated border theme-border theme-text-secondary hover:theme-heading transition-colors"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium theme-card-elevated border theme-border theme-heading hover:bg-[#EAE6DD] transition-colors"
                     >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <svg class="w-3.5 h-3.5 text-[#9A4E1C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                         <span>{{ __('Export all lanes') }}</span>
                     </a>
                 </div>
@@ -525,13 +525,13 @@
                 <!-- Top 5 Delayed Lanes Chart (Left col-span-5) -->
                 <div class="lg:col-span-5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold theme-heading">{{ __('Top 5 delayed corridors') }}</span>
-                        <span class="text-[10px] theme-text-muted">{{ __('Average delay hours') }}</span>
+                        <span class="text-xs font-medium theme-heading">{{ __('Top 5 delayed corridors') }}</span>
+                        <span class="text-[11px] theme-text-muted">{{ __('Average delay hours') }}</span>
                     </div>
                     <div class="h-64 sm:h-72 w-full">
                         <canvas id="analyticsLaneChart"></canvas>
                     </div>
-                    <p class="text-[11px] theme-text-muted text-center italic">
+                    <p class="text-[11px] theme-text-muted text-center">
                         {{ __('Corridors identified with highest mean delay hours.') }}
                     </p>
                 </div>
@@ -552,25 +552,25 @@
                         </thead>
                         <tbody class="divide-y theme-border">
                             @forelse($laneDelays as $lane)
-                                <tr class="hover:bg-slate-500/5 transition-colors">
-                                    <td class="py-2.5 px-3 font-mono font-bold text-cyan-600 dark:text-cyan-400 whitespace-nowrap">
+                                <tr class="hover:bg-[#FAF8F4] transition-colors">
+                                    <td class="py-2.5 px-3 font-mono font-medium text-[#9A4E1C] whitespace-nowrap">
                                         {{ $lane->lane_label }}
                                     </td>
                                     <th scope="row" class="py-2.5 px-3 font-medium theme-heading text-[11px] whitespace-nowrap">
-                                        {{ $lane->origin_name }} → {{ $lane->destination_name }}
+                                        {{ $lane->origin_name }} &rarr; {{ $lane->destination_name }}
                                     </th>
-                                    <td class="py-2.5 px-3 text-right font-mono theme-heading font-bold">
+                                    <td class="py-2.5 px-3 text-right font-mono theme-heading font-semibold tabular-nums">
                                         {{ number_format($lane->total_shipments) }}
                                     </td>
-                                    <td class="py-2.5 px-3 text-right font-mono">
-                                        <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold {{ $lane->on_time_rate >= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
+                                    <td class="py-2.5 px-3 text-right font-mono tabular-nums">
+                                        <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-medium {{ $lane->on_time_rate >= 80 ? 'text-[#3D6B52]' : 'text-[#9A4E1C]' }}">
                                             {{ $lane->on_time_rate }}%
                                         </span>
                                     </td>
-                                    <td class="py-2.5 px-3 text-right font-mono {{ $lane->avg_delay_hours > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'theme-text-muted' }}">
+                                    <td class="py-2.5 px-3 text-right font-mono tabular-nums {{ $lane->avg_delay_hours > 0 ? 'text-[#9A4E1C] font-medium' : 'theme-text-muted' }}">
                                         {{ $lane->avg_delay_hours }}h
                                     </td>
-                                    <td class="py-2.5 px-3 text-right font-mono theme-text-muted">
+                                    <td class="py-2.5 px-3 text-right font-mono theme-text-muted tabular-nums">
                                         {{ $lane->max_delay_hours }}h
                                     </td>
                                 </tr>
@@ -597,4 +597,3 @@
     };
 </script>
 @endsection
-

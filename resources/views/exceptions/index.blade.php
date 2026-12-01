@@ -5,11 +5,11 @@
     <!-- Header & Summary Cards -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-            <div class="flex items-center gap-3">
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight theme-heading font-sans">
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="font-display text-2xl sm:text-3xl font-normal tracking-[-0.02em] theme-heading">
                     {{ __('Operational Exceptions') }}
                 </h1>
-                <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-mono">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25 font-mono font-medium">
                     {{ __('Incident Command') }}
                 </span>
             </div>
@@ -18,17 +18,17 @@
             </p>
         </div>
 
-        <div class="flex items-center space-x-2.5 text-xs font-mono">
-            <span class="px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-700 dark:text-rose-400 font-bold inline-flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+            <span class="px-3 py-1.5 rounded-full bg-[#FAF0F0] border border-[#9E3B3B]/25 text-[#9E3B3B] font-medium inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#9E3B3B]"></span>
                 {{ __(':count Open', ['count' => $counts['open']]) }}
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-400 font-bold inline-flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="px-3 py-1.5 rounded-full bg-[#FBF4EC] border border-[#B06A2B]/25 text-[#9A4E1C] font-medium inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#B06A2B]"></span>
                 {{ __(':count Investigating', ['count' => $counts['investigating']]) }}
             </span>
-            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-bold inline-flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="px-3 py-1.5 rounded-full bg-[#EEF4F0] border border-[#3D6B52]/20 text-[#3D6B52] font-medium inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#3D6B52]"></span>
                 {{ __(':count Resolved', ['count' => $counts['resolved']]) }}
             </span>
         </div>
@@ -38,8 +38,8 @@
     <x-card>
         <form method="GET" action="{{ route('operations.exceptions') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
             <div class="space-y-1.5">
-                <label for="exc-filter-status" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Status') }}</label>
-                <select id="exc-filter-status" name="status" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-status" class="text-xs font-medium theme-text-secondary block">{{ __('Status') }}</label>
+                <select id="exc-filter-status" name="status" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     <option value="">{{ __('All Statuses') }}</option>
                     <option value="OPEN" {{ request('status') === 'OPEN' ? 'selected' : '' }}>OPEN</option>
                     <option value="INVESTIGATING" {{ request('status') === 'INVESTIGATING' ? 'selected' : '' }}>INVESTIGATING</option>
@@ -47,8 +47,8 @@
                 </select>
             </div>
             <div class="space-y-1.5">
-                <label for="exc-filter-severity" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Severity') }}</label>
-                <select id="exc-filter-severity" name="severity" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-severity" class="text-xs font-medium theme-text-secondary block">{{ __('Severity') }}</label>
+                <select id="exc-filter-severity" name="severity" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     <option value="">{{ __('All Severities') }}</option>
                     <option value="LOW" {{ request('severity') === 'LOW' ? 'selected' : '' }}>LOW</option>
                     <option value="MEDIUM" {{ request('severity') === 'MEDIUM' ? 'selected' : '' }}>MEDIUM</option>
@@ -57,8 +57,8 @@
                 </select>
             </div>
             <div class="space-y-1.5">
-                <label for="exc-filter-code" class="uppercase text-[10px] tracking-wider theme-text-muted font-semibold block">{{ __('Exception Code') }}</label>
-                <select id="exc-filter-code" name="code" class="w-full px-3.5 py-2.5 rounded-xl theme-input border font-mono focus:ring-1 focus:ring-cyan-500 focus:outline-none transition">
+                <label for="exc-filter-code" class="text-xs font-medium theme-text-secondary block">{{ __('Exception Code') }}</label>
+                <select id="exc-filter-code" name="code" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
                     <option value="">{{ __('All Codes') }}</option>
                     <option value="CUSTOMS_HOLD" {{ request('code') === 'CUSTOMS_HOLD' ? 'selected' : '' }}>CUSTOMS_HOLD</option>
                     <option value="WEATHER_DELAY" {{ request('code') === 'WEATHER_DELAY' ? 'selected' : '' }}>WEATHER_DELAY</option>
@@ -72,10 +72,10 @@
                 </select>
             </div>
             <div class="flex items-end space-x-2">
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition cursor-pointer">
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs transition-colors cursor-pointer">
                     {{ __('Filter Incidents') }}
                 </button>
-                <a href="{{ route('operations.exceptions') }}" class="px-3.5 py-2.5 rounded-xl theme-card-elevated theme-text-muted hover:theme-heading border theme-border transition">
+                <a href="{{ route('operations.exceptions') }}" class="px-3.5 py-2.5 rounded-lg theme-card-elevated theme-text-secondary hover:theme-heading hover:bg-[#EAE6DD] border theme-border transition-colors">
                     {{ __('Reset') }}
                 </a>
             </div>
@@ -98,43 +98,49 @@
                 </thead>
                 <tbody class="divide-y theme-border">
                     @forelse($exceptions as $exc)
-                        <tr class="hover:bg-blue-600/5 transition-colors">
-                            <td class="py-4 px-4 font-mono font-bold text-cyan-700 dark:text-cyan-400">
-                                <a href="{{ route('shipments.show', $exc->shipment) }}" class="hover:underline">
+                        <tr class="hover:bg-[#FAF8F4] transition-colors">
+                            <td class="py-4 px-4 font-mono font-medium text-[#141413]">
+                                <a href="{{ route('shipments.show', $exc->shipment) }}" class="hover:text-[#9A4E1C] hover:underline transition-colors">
                                     {{ $exc->shipment->tracking_number }}
                                 </a>
-                                <span class="text-[10px] theme-text-muted block font-sans mt-0.5">
+                                <span class="text-[11px] theme-text-muted block font-sans font-normal mt-0.5">
                                     {{ $exc->shipment->originLocation->short_name }} {{ __('to') }} {{ $exc->shipment->destinationLocation->short_name }} ({{ $exc->shipment->originLocation->display_code }} &rarr; {{ $exc->shipment->destinationLocation->display_code }})
                                 </span>
                             </td>
                             <td class="py-4 px-4 font-mono">
-                                <span class="font-semibold block theme-heading">{{ $exc->exception_code }}</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded font-bold uppercase inline-block mt-1 {{ $exc->severity === 'HIGH' || $exc->severity === 'CRITICAL' ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30' : ($exc->severity === 'MEDIUM' ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30' : 'bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30') }}">
+                                <span class="font-medium block theme-heading">{{ $exc->exception_code }}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded font-medium uppercase inline-block mt-1 border {{ $exc->severity === 'HIGH' || $exc->severity === 'CRITICAL' ? 'bg-[#FAF0F0] text-[#9E3B3B] border-[#9E3B3B]/25' : ($exc->severity === 'MEDIUM' ? 'bg-[#FBF4EC] text-[#9A4E1C] border-[#B06A2B]/25' : 'bg-[#FAF8F4] text-[#4A4843] border-[#141413]/14') }}">
                                     {{ $exc->severity }}
                                 </span>
                             </td>
                             <td class="py-4 px-4">
-                                <div class="font-bold theme-heading">{{ $exc->title }}</div>
+                                <div class="font-medium theme-heading">{{ $exc->title }}</div>
                                 <div class="text-[11px] theme-text-secondary mt-0.5 max-w-sm">{{ Str::limit($exc->description, 100) }}</div>
                                 @if($exc->resolution_notes)
-                                    <div class="text-[10px] text-emerald-700 dark:text-emerald-400 mt-1 font-mono">{{ __('Resolution:') }} {{ $exc->resolution_notes }}</div>
+                                    <div class="text-[11px] text-[#3D6B52] mt-1 font-mono">{{ __('Resolution:') }} {{ $exc->resolution_notes }}</div>
                                 @endif
                             </td>
                             <td class="py-4 px-4">
                                 @php
                                     $stClass = match($exc->status) {
-                                        'OPEN' => 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
-                                        'INVESTIGATING' => 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-                                        'RESOLVED' => 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-                                        default => 'bg-slate-500/15 theme-text-secondary'
+                                        'OPEN' => 'bg-[#FAF0F0] text-[#9E3B3B] border-[#9E3B3B]/25',
+                                        'INVESTIGATING' => 'bg-[#FBF4EC] text-[#9A4E1C] border-[#B06A2B]/25',
+                                        'RESOLVED' => 'bg-[#EEF4F0] text-[#3D6B52] border-[#3D6B52]/20',
+                                        default => 'bg-[#FAF8F4] theme-text-secondary border-[#141413]/14'
+                                    };
+                                    $stDot = match($exc->status) {
+                                        'OPEN' => 'bg-[#9E3B3B]',
+                                        'INVESTIGATING' => 'bg-[#B06A2B]',
+                                        'RESOLVED' => 'bg-[#3D6B52]',
+                                        default => 'bg-[#8E897F]'
                                     };
                                 @endphp
-                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border uppercase tracking-wider inline-flex items-center gap-1.5 font-mono {{ $stClass }}">
-                                    <span class="w-1.5 h-1.5 rounded-full {{ $exc->status === 'RESOLVED' ? 'bg-emerald-400' : 'bg-rose-400 animate-pulse' }}"></span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-medium border uppercase tracking-wider inline-flex items-center gap-1.5 font-mono {{ $stClass }}">
+                                    <span class="w-1.5 h-1.5 rounded-full {{ $stDot }}"></span>
                                     {{ $exc->status }}
                                 </span>
                             </td>
-                            <td class="py-4 px-4 font-mono theme-text-muted">
+                            <td class="py-4 px-4 font-mono theme-text-muted tabular-nums">
                                 {{ $exc->detected_at?->format('M d, H:i') }}
                             </td>
                             <td class="py-4 px-4 text-right whitespace-nowrap">
@@ -142,19 +148,19 @@
                                     <form action="{{ route('operations.exceptions.update', $exc) }}" method="POST" class="inline-flex items-center space-x-2">
                                         @csrf
                                         @method('PATCH')
-                                        <select name="status" class="px-2.5 py-1.5 rounded-xl theme-input border text-[11px] focus:ring-1 focus:ring-cyan-500 focus:outline-none font-mono">
+                                        <select name="status" class="px-2.5 py-1.5 rounded-lg theme-input border theme-border text-[11px] focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none font-mono">
                                             @if($exc->status === 'OPEN')
                                                 <option value="INVESTIGATING">INVESTIGATING</option>
                                             @endif
                                             <option value="RESOLVED">RESOLVED</option>
                                         </select>
-                                        <input type="text" name="resolution_notes" placeholder="{{ __('Resolution remark...') }}" class="px-2.5 py-1.5 rounded-xl theme-input border text-[11px] w-36 focus:ring-1 focus:ring-cyan-500 focus:outline-none">
-                                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] transition cursor-pointer">
+                                        <input type="text" name="resolution_notes" placeholder="{{ __('Resolution remark...') }}" class="px-2.5 py-1.5 rounded-lg theme-input border theme-border text-[11px] w-36 focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-[11px] transition-colors cursor-pointer">
                                             {{ __('Update') }}
                                         </button>
                                     </form>
                                 @else
-                                    <span class="text-emerald-700 dark:text-emerald-400 text-[11px] font-mono">{{ __('Resolved') }} &bull; {{ $exc->resolved_at?->format('M d') }}</span>
+                                    <span class="text-[#3D6B52] text-[11px] font-mono">{{ __('Resolved') }} &bull; {{ $exc->resolved_at?->format('M d') }}</span>
                                 @endif
                             </td>
                         </tr>
