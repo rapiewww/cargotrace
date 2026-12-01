@@ -33,11 +33,7 @@
             <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
                 <!-- Brand Wordmark -->
                 <a href="{{ route('welcome') }}" class="inline-flex items-center gap-2.5 group min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A4E1C]">
-                    <span class="w-7 h-7 rounded-sm bg-[#141413] text-[#F3F1EC] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#9A4E1C]">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 22L2 5h20L12 22zm0-4.5l6.5-11h-13l6.5 11z"/>
-                        </svg>
-                    </span>
+                    <x-brand-logo size="sm" variant="ink" />
                     <span class="font-display text-lg sm:text-xl font-medium tracking-[-0.02em] text-[#141413] whitespace-nowrap">
                         {{ config('app.name', 'Nusa Freight') }}
                     </span>

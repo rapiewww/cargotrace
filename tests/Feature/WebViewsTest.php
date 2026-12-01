@@ -244,6 +244,8 @@ test('topbar exposes a single unified sidebar hamburger toggle and removes redun
     $response->assertSee('window.CargoTrace.toggleSidebar', false);
     $response->assertSee('sidebar-header', false);
     $response->assertSee('Close navigation');
+    $response->assertDontSee('id="theme-toggle-btn"', false);
+    $response->assertDontSee('M12 22L2 5h20L12 22', false);
 
     $response->assertDontSee('Collapse sidebar');
     $response->assertDontSee('Collapse sidebar to icon rail');

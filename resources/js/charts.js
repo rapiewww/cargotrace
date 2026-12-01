@@ -30,49 +30,49 @@ Chart.register(
 const activeCharts = new Set();
 
 function getCurrentTheme() {
-    return document.documentElement.getAttribute('data-theme')
-        || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    return 'light';
 }
 
-function getStatusColors(statusKeys, isLight) {
+function getStatusColors(statusKeys) {
     const palette = {
-        CREATED: isLight ? '#64748B' : '#8FA3BC',
-        BOOKED: '#38BDF8',
-        PICKED_UP: '#2563EB',
-        IN_TRANSIT: isLight ? '#0891B2' : '#22D3EE',
-        DELIVERED: '#10B981',
+        CREATED: '#A8A29E',
+        BOOKED: '#6B6760',
+        PICKED_UP: '#D4914A',
+        IN_TRANSIT: '#9A4E1C',
+        DELIVERED: '#15803D',
     };
 
-    return (statusKeys || []).map((key) => palette[String(key).toUpperCase()] || (isLight ? '#52647A' : '#8FA3BC'));
+    return (statusKeys || []).map((key) => palette[String(key).toUpperCase()] || '#6B6760');
 }
 
-function getCarrierColors(carrierItems, isLight) {
+function getCarrierColors(carrierItems) {
     return (carrierItems || []).map((item) => {
         if (item && item.is_others) {
-            return isLight ? '#64748B' : '#8FA3BC';
+            return '#A8A29E';
         }
-        return isLight ? '#2563EB' : '#38BDF8';
+        return '#141413';
     });
 }
 
-export function updateAllChartsTheme(theme) {
-    const isLight = theme === 'light';
-    const gridColor = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.05)';
-    const tickColor = isLight ? '#52647A' : '#8FA3BC';
-    const headingColor = isLight ? '#0B1728' : '#FFFFFF';
-    const mutedColor = isLight ? '#52647A' : '#8FA3BC';
-    const tooltipBg = isLight ? '#FFFFFF' : '#0B1728';
-    const tooltipBorder = isLight ? '#D5DEEA' : 'rgba(255, 255, 255, 0.1)';
-    const surfaceBg = isLight ? '#FFFFFF' : '#0B1728';
+export function updateAllChartsTheme() {
+    const gridColor = 'rgba(20, 20, 19, 0.07)';
+    const tickColor = '#6B6760';
+    const headingColor = '#141413';
+    const mutedColor = '#6B6760';
+    const tooltipBg = '#141413';
+    const tooltipBorder = 'rgba(243, 241, 236, 0.14)';
+    const tooltipTitle = '#F3F1EC';
+    const tooltipBody = '#B5B0A6';
+    const surfaceBg = '#FFFFFF';
 
     activeCharts.forEach(chart => {
         try {
             if (chart.$statusKeys && chart.data?.datasets?.[0]) {
-                chart.data.datasets[0].backgroundColor = getStatusColors(chart.$statusKeys, isLight);
+                chart.data.datasets[0].backgroundColor = getStatusColors(chart.$statusKeys);
                 chart.data.datasets[0].borderColor = surfaceBg;
             }
             if (chart.$carrierItems && chart.data?.datasets?.[0]) {
-                chart.data.datasets[0].backgroundColor = getCarrierColors(chart.$carrierItems, isLight);
+                chart.data.datasets[0].backgroundColor = getCarrierColors(chart.$carrierItems);
             }
             if (chart.options.scales) {
                 if (chart.options.scales.x) {
@@ -85,13 +85,13 @@ export function updateAllChartsTheme(theme) {
                 }
             }
             if (chart.options.plugins?.legend?.labels) {
-                chart.options.plugins.legend.labels.color = isLight ? '#0B1728' : '#94A3B8';
+                chart.options.plugins.legend.labels.color = headingColor;
             }
             if (chart.options.plugins?.tooltip) {
                 chart.options.plugins.tooltip.backgroundColor = tooltipBg;
                 chart.options.plugins.tooltip.borderColor = tooltipBorder;
-                chart.options.plugins.tooltip.titleColor = headingColor;
-                chart.options.plugins.tooltip.bodyColor = mutedColor;
+                chart.options.plugins.tooltip.titleColor = tooltipTitle;
+                chart.options.plugins.tooltip.bodyColor = tooltipBody;
             }
             if (chart.config.options.plugins?.centerText) {
                 chart.config.options.plugins.centerText.color = headingColor;
@@ -123,15 +123,15 @@ const centerTextPlugin = {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        // Main text (Total count)
-        ctx.font = `700 ${centerConfig.fontSize || 24}px 'Inter', system-ui, sans-serif`;
-        ctx.fillStyle = centerConfig.color || '#FFFFFF';
+        // Main text (Total count in Fraunces)
+        ctx.font = `500 ${centerConfig.fontSize || 24}px 'Fraunces', Georgia, serif`;
+        ctx.fillStyle = centerConfig.color || '#141413';
         ctx.fillText(text, cx, subtext ? cy - 8 : cy);
 
         // Subtext (Sentence case label)
         if (subtext) {
             ctx.font = `500 11px 'Inter', system-ui, sans-serif`;
-            ctx.fillStyle = centerConfig.subtextColor || '#8FA3BC';
+            ctx.fillStyle = centerConfig.subtextColor || '#6B6760';
             ctx.fillText(subtext, cx, cy + 14);
         }
         ctx.restore();

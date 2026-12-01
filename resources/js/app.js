@@ -27,20 +27,13 @@ initTrackingModule();
 initUiModule();
 
 /**
- * Apply theme to document and broadcast change
+ * Lock document to the curated Warm Stone + Obsidian theme and notify visual modules
  */
-export function applyTheme(theme) {
-    const validTheme = theme === 'light' ? 'light' : 'dark';
+export function applyTheme() {
+    const validTheme = 'light';
     document.documentElement.setAttribute('data-theme', validTheme);
-
-    if (validTheme === 'light') {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-    } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-    }
-
+    document.documentElement.classList.add('light');
+    document.documentElement.classList.remove('dark');
     localStorage.setItem('cargotrace_theme', validTheme);
 
     // Notify maps, globe, and charts
@@ -48,24 +41,14 @@ export function applyTheme(theme) {
     updateMaritimeGlobeTheme(validTheme);
     updateAllChartsTheme(validTheme);
 
-    // Update accessible switch buttons
-    const isDark = validTheme === 'dark';
-    document.querySelectorAll('#theme-toggle-btn, #welcome-theme-toggle, #login-theme-toggle, #register-theme-toggle, #tracking-theme-toggle, button[role="switch"]').forEach(btn => {
-        btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
-        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    });
-
     window.dispatchEvent(new CustomEvent('cargotrace:theme-change', { detail: { theme: validTheme } }));
 }
 
 /**
- * Toggle between dark and light themes
+ * Legacy-safe theme hook (single curated theme locked)
  */
 export function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-        || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(newTheme);
+    applyTheme();
 }
 
 const DESKTOP_SIDEBAR_MEDIA = '(min-width: 1024px)';
@@ -240,12 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Theme setup from localStorage or prefers-color-scheme on first visit
-    let initialTheme = localStorage.getItem('cargotrace_theme');
-    if (!initialTheme) {
-        initialTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-    }
-    applyTheme(initialTheme);
+    // Lock document to the curated Warm Stone + Obsidian theme
+    applyTheme();
 
     const payload = window.__CARGOTRACE__;
     if (!payload) return;

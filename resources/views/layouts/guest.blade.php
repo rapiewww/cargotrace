@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth light" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,21 +14,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- Theme Initialization Script (Zero-Flicker, prefers-color-scheme fallback) -->
+    <!-- Curated Theme Lock Script -->
     <script>
         (function() {
-            let theme = localStorage.getItem('cargotrace_theme');
-            if (!theme) {
-                theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-            }
-            document.documentElement.setAttribute('data-theme', theme);
-            if (theme === 'light') {
-                document.documentElement.classList.add('light');
-                document.documentElement.classList.remove('dark');
-            } else {
-                document.documentElement.classList.add('dark');
-                document.documentElement.classList.remove('light');
-            }
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('cargotrace_theme', 'light');
         })();
     </script>
 
@@ -59,11 +51,7 @@
                 <!-- Minimal Top Header (No Theme Toggle) -->
                 <header class="flex items-center justify-between gap-3">
                     <a href="{{ route('welcome') }}" class="inline-flex items-center gap-2.5 group min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9A4E1C]">
-                        <span class="w-7 h-7 rounded-sm bg-[#141413] text-[#F3F1EC] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#9A4E1C]">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 22L2 5h20L12 22zm0-4.5l6.5-11h-13l6.5 11z"/>
-                            </svg>
-                        </span>
+                        <x-brand-logo size="sm" variant="ink" />
                         <span class="font-display text-lg sm:text-xl font-medium tracking-[-0.02em] text-[#141413] whitespace-nowrap">
                             {{ config('app.name', 'Nusa Freight') }}
                         </span>

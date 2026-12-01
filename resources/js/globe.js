@@ -148,24 +148,15 @@ function buildShipmentPopupHtml(route, pointRole, locationName, locationCode = '
 }
 
 /**
- * Get image textures and atmosphere colors according to theme
+ * Get image textures and atmosphere colors for the Deep Obsidian Globe stage
  */
-function getGlobeThemeConfig(theme) {
-    if (theme === 'light') {
-        return {
-            globeImage: '/images/globe/earth-blue-marble.jpg',
-            bumpImage: '/images/globe/earth-topology.png',
-            atmosphereColor: '#38BDF8',
-            atmosphereAltitude: 0.14,
-            labelColor: 'rgba(15, 23, 42, 0.95)',
-        };
-    }
+function getGlobeThemeConfig() {
     return {
         globeImage: '/images/globe/earth-night.jpg',
         bumpImage: '/images/globe/earth-topology.png',
-        atmosphereColor: '#2563EB',
-        atmosphereAltitude: 0.16,
-        labelColor: 'rgba(255, 255, 255, 0.85)',
+        atmosphereColor: '#D4914A',
+        atmosphereAltitude: 0.14,
+        labelColor: 'rgba(243, 241, 236, 0.90)',
     };
 }
 
@@ -379,10 +370,10 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .arcDashInitialGap(() => Math.random())
         .arcDashAnimateTime(prefersReducedMotion() ? 0 : 3600)
         .arcLabel(d => `
-            <div style="font-family: 'Inter', sans-serif; background: var(--bg-surface, #0B1728); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 8px; padding: 6px 10px; color: var(--text-primary, #E6EEF8); font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-                <div style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38BDF8;">${escapeHtml(d.trackingNumber)} &bull; ${escapeHtml(d.modeLabel)}</div>
+            <div style="font-family: 'Inter', sans-serif; background: #1C1B19; border: 1px solid rgba(243,241,236,0.14); border-radius: 8px; padding: 6px 10px; color: #F3F1EC; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
+                <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #D4914A;">${escapeHtml(d.trackingNumber)} &bull; ${escapeHtml(d.modeLabel)}</div>
                 <div style="margin-top: 2px;">${escapeHtml(d.origLabel)} &rarr; ${escapeHtml(d.destLabel)}</div>
-                <div style="margin-top: 2px; font-weight: 600; color: ${d.severityColor};">${escapeHtml(d.status)} (${escapeHtml(d.severityText)})</div>
+                <div style="margin-top: 2px; font-weight: 500; color: ${d.severityColor};">${escapeHtml(d.status)} (${escapeHtml(d.severityText)})</div>
             </div>
         `)
         .pointLat('lat')
@@ -391,9 +382,9 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .pointAltitude(0.004)
         .pointRadius(0.42)
         .pointLabel(d => `
-            <div style="font-family: 'Inter', sans-serif; background: var(--bg-surface, #0B1728); border: 1px solid var(--border-color, rgba(255,255,255,0.1)); border-radius: 8px; padding: 6px 10px; color: var(--text-primary, #E6EEF8); font-size: 11px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
-                <div style="font-weight: 700; color: #2DD4BF;">${escapeHtml(d.name)}</div>
-                <div style="color: var(--text-secondary, #8FA3BC); margin-top: 2px;">${escapeHtml(d.codeType)}: <b>${escapeHtml(d.code)}</b> &bull; ${escapeHtml(d.country)}</div>
+            <div style="font-family: 'Inter', sans-serif; background: #1C1B19; border: 1px solid rgba(243,241,236,0.14); border-radius: 8px; padding: 6px 10px; color: #F3F1EC; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
+                <div style="font-weight: 600; color: #D4914A;">${escapeHtml(d.name)}</div>
+                <div style="color: #B5B0A6; margin-top: 2px;">${escapeHtml(d.codeType)}: <b>${escapeHtml(d.code)}</b> &bull; ${escapeHtml(d.country)}</div>
             </div>
         `)
         .labelLat('lat')
@@ -765,9 +756,9 @@ export async function focusMaritimeEntity(lat, lng, trackingNumber = null) {
 function highlightActivityRow(trackingNumber = null) {
     const rows = document.querySelectorAll('.activity-row');
     rows.forEach(r => {
-        r.classList.remove('bg-blue-600/15', 'border-blue-500/40');
+        r.classList.remove('bg-[#9A4E1C]/10', 'border-[#9A4E1C]');
         if (trackingNumber && r.getAttribute('data-tracking') === trackingNumber) {
-            r.classList.add('bg-blue-600/15', 'border-blue-500/40');
+            r.classList.add('bg-[#9A4E1C]/10', 'border-[#9A4E1C]');
             r.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
         }
     });
@@ -775,13 +766,13 @@ function highlightActivityRow(trackingNumber = null) {
 
 function updateFilterTabButtons(activeKey) {
     document.querySelectorAll('.map-filter-tab').forEach(btn => {
-        btn.className = 'px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab theme-text-muted hover:theme-heading cursor-pointer inline-flex items-center gap-1';
+        btn.className = 'px-2.5 py-1 rounded-md font-normal transition map-filter-tab text-[#B5B0A6] hover:text-[#F3F1EC] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap';
         btn.setAttribute('aria-pressed', 'false');
     });
 
     const activeBtn = document.getElementById(`tab-filter-${activeKey.toLowerCase()}`);
     if (activeBtn) {
-        activeBtn.className = 'px-2.5 py-1 rounded-xl font-semibold transition map-filter-tab bg-blue-600 text-white shadow-sm cursor-pointer inline-flex items-center gap-1';
+        activeBtn.className = 'px-2.5 py-1 rounded-md font-medium transition map-filter-tab bg-[#F3F1EC] text-[#141413] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap';
         activeBtn.setAttribute('aria-pressed', 'true');
     }
 }
@@ -898,11 +889,11 @@ export function setMapMode(mode) {
         if (map2dEl) map2dEl.classList.add('hidden');
 
         if (btn3d) {
-            btn3d.className = 'px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer';
+            btn3d.className = 'px-3.5 py-1 rounded-full text-xs font-medium bg-[#F3F1EC] text-[#141413] transition-colors flex items-center gap-1.5 cursor-pointer';
             btn3d.setAttribute('aria-pressed', 'true');
         }
         if (btn2d) {
-            btn2d.className = 'px-3.5 py-1 rounded-full text-xs font-semibold theme-text-muted hover:text-cyan-400 transition-all flex items-center gap-1.5 cursor-pointer';
+            btn2d.className = 'px-3.5 py-1 rounded-full text-xs font-normal text-[#B5B0A6] hover:text-[#F3F1EC] transition-colors flex items-center gap-1.5 cursor-pointer';
             btn2d.setAttribute('aria-pressed', 'false');
         }
 
@@ -918,11 +909,11 @@ export function setMapMode(mode) {
         if (map2dEl) map2dEl.classList.remove('hidden');
 
         if (btn3d) {
-            btn3d.className = 'px-3.5 py-1 rounded-full text-xs font-semibold theme-text-muted hover:text-cyan-400 transition-all flex items-center gap-1.5 cursor-pointer';
+            btn3d.className = 'px-3.5 py-1 rounded-full text-xs font-normal text-[#B5B0A6] hover:text-[#F3F1EC] transition-colors flex items-center gap-1.5 cursor-pointer';
             btn3d.setAttribute('aria-pressed', 'false');
         }
         if (btn2d) {
-            btn2d.className = 'px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer';
+            btn2d.className = 'px-3.5 py-1 rounded-full text-xs font-medium bg-[#F3F1EC] text-[#141413] transition-colors flex items-center gap-1.5 cursor-pointer';
             btn2d.setAttribute('aria-pressed', 'true');
         }
 
