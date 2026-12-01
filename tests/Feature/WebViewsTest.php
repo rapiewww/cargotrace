@@ -35,13 +35,12 @@ test('public landing page can search for an existing shipment', function () {
     $response->assertSee($shipment->tracking_number);
 });
 
-test('login and registration pages load successfully with demo options', function () {
+test('login and registration pages load cleanly without quick demo buttons', function () {
     $loginResponse = $this->get('/login');
     $loginResponse->assertStatus(200);
-    $loginResponse->assertSee('Quick Demo Access');
-    $loginResponse->assertSee('admin@cargotrace.test');
-    $loginResponse->assertSee('operator@cargotrace.test');
-    $loginResponse->assertSee('customer@cargotrace.test');
+    $loginResponse->assertSee('Operations Sign In');
+    $loginResponse->assertSee('Sign In to Platform');
+    $loginResponse->assertDontSee('Quick Demo Access');
 
     $registerResponse = $this->get('/register');
     $registerResponse->assertStatus(200);
