@@ -60,8 +60,17 @@
 }
 
 @theme {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --color-stone-paper: #F3F1EC;
+    --color-stone-subtle: #EAE6DD;
+    --color-obsidian-ink: #141413;
+    --color-obsidian-surface: #1C1B19;
+    --color-obsidian-deep: #0F0F0E;
+    --color-spice-light: #9A4E1C;
+    --color-spice-dark: #D4914A;
 
     --color-surface-abyss: #050811;
     --color-surface-card: #0B1222;
@@ -341,6 +350,33 @@ html.light .leaflet-control-attribution a {
 }
 .leaflet-popup-tip {
     background-color: var(--bg-surface) !important;
+}
+
+/* Curated Editorial Landing Map (Always dark obsidian regardless of document theme) */
+#landing-world-map.leaflet-container {
+    background: #141413 !important;
+    font-family: var(--font-sans) !important;
+}
+#landing-world-map .leaflet-tile-pane {
+    filter: grayscale(100%) invert(100%) brightness(0.82) contrast(1.08) sepia(12%) !important;
+}
+#landing-world-map .leaflet-control-attribution {
+    background: rgba(20, 20, 19, 0.85) !important;
+    color: #8E897F !important;
+    font-size: 10px !important;
+}
+#landing-world-map .leaflet-control-attribution a {
+    color: #B5B0A6 !important;
+}
+#landing-world-map .leaflet-popup-content-wrapper {
+    background-color: #1C1B19 !important;
+    color: #F3F1EC !important;
+    border: 1px solid rgba(243, 241, 236, 0.14) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45) !important;
+}
+#landing-world-map .leaflet-popup-tip {
+    background-color: #1C1B19 !important;
 }
 
 /* Focus and accessibility (R-32, R-39) */

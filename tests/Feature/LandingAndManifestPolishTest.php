@@ -16,25 +16,19 @@ beforeEach(function () {
     $this->seed(DatabaseSeeder::class);
 });
 
-test('landing page renders multimodal hero assets, 3-column capability highlight, and no transport emojis', function () {
+test('landing page renders curated editorial hero, multimodal corridors, and no transport emojis', function () {
     $response = $this->get('/');
 
     $response->assertStatus(200)
-        ->assertSee('images/backgrounds/hero-multimodal-dark.jpg', false)
-        ->assertSee('images/backgrounds/hero-multimodal-light.jpg', false)
-        ->assertSee('lg:min-h-[760px]', false)
-        ->assertSee('bg-[#EEF5FB] dark:bg-[#060D1A]', false)
-        ->assertSee('hero-artwork-frame', false)
-        ->assertSee('hero-artwork-stage', false)
-        ->assertSee('hero-light-aligned', false)
-        ->assertSee('lg:object-contain lg:object-right', false)
-        ->assertSee('transition-opacity duration-300 ease-in-out', false)
-        ->assertSee('opacity-0 dark:opacity-100', false)
-        ->assertSee('opacity-100 dark:opacity-0', false)
+        ->assertSee('images/hero-sunset-terminal.jpg', false)
+        ->assertSee('bg-[#F3F1EC]', false)
+        ->assertSee('bg-[#141413]', false)
+        ->assertSee('font-display', false)
+        ->assertDontSee('id="welcome-theme-toggle"', false)
         ->assertSee('Sea Freight')
         ->assertSee('Air Freight')
         ->assertSee('Road Freight')
-        ->assertSee('Three transport corridors for Indonesian spice exports')
+        ->assertSee('Indonesian spice freight, tracked from port to buyer')
         ->assertDontSee('🚢')
         ->assertDontSee('✈️')
         ->assertDontSee('🚚');
@@ -48,12 +42,11 @@ test('landing page renders multimodal hero assets, 3-column capability highlight
         ->assertSee(number_format($roadTotal).' consignments');
 });
 
-test('landing page renders platform overview, 4-step workflow, role cards, and cargo footer in EN and ID', function () {
+test('landing page renders editorial capabilities, featured record, standards footer, and EN/ID localization', function () {
     $response = $this->get('/');
 
     $response->assertStatus(200)
-        // Platform overview & commodities
-        ->assertSee('What is Nusa Freight?')
+        // Commodities & operational capabilities
         ->assertSee('Nutmeg')
         ->assertSee('Cloves')
         ->assertSee('Patchouli oil')
@@ -62,18 +55,7 @@ test('landing page renders platform overview, 4-step workflow, role cards, and c
         ->assertSee('Automated ETA and delay rules')
         ->assertSee('Port, airport and depot weather')
         ->assertSee('Multi-currency FX valuation')
-        ->assertSee('Freight disruption bulletins')
-        // 4-step workflow
-        ->assertSee('Four steps from booking to buyer tracking')
-        ->assertSee('Register or import consignment')
-        ->assertSee('Record verified checkpoints')
-        ->assertSee('Monitor ETA, delays and disruptions')
-        ->assertSee('Share live public tracking')
-        // Role cards
-        ->assertSee('Who is it for?')
-        ->assertSee('Administrator')
-        ->assertSee('Logistics Operator')
-        ->assertSee('Cargo Customer')
+        ->assertSee('Role-scoped workspace')
         // Cargo footer & supported standards
         ->assertSee('Supported logistics standards')
         ->assertSee('ISO 6346')
@@ -85,6 +67,7 @@ test('landing page renders platform overview, 4-step workflow, role cards, and c
         ->assertSee('id="welcome-mobile-menu-toggle"', false)
         ->assertSee('id="welcome-mobile-nav"', false)
         ->assertSee('id="public-track-error"', false)
+        ->assertSee('id="landing-world-map"', false)
         // Design discipline: no endless pulse animations, no em dashes, no purple role badge
         ->assertDontSee('animate-pulse', false)
         ->assertDontSee('bg-purple-500', false)
@@ -95,16 +78,9 @@ test('landing page renders platform overview, 4-step workflow, role cards, and c
 
     $idResponse = $this->get('/');
     $idResponse->assertStatus(200)
-        ->assertSee('Apa itu Nusa Freight?')
         ->assertSee('Pala')
         ->assertSee('Cengkeh')
         ->assertSee('Minyak nilam')
-        ->assertSee('Empat langkah dari pemesanan hingga pelacakan pembeli')
-        ->assertSee('Daftarkan atau impor konsinyasi')
-        ->assertSee('Catat titik pantau terverifikasi')
-        ->assertSee('Pantau ETA, keterlambatan, dan gangguan')
-        ->assertSee('Bagikan pelacakan publik langsung')
-        ->assertSee('Untuk siapa platform ini?')
         ->assertSee('Standar logistik yang didukung')
         ->assertDontSee('—');
 });
@@ -128,14 +104,12 @@ test('landing page displays configured per-mode delay thresholds from EtaService
 test('landing page respects configured hero image overrides', function () {
     config([
         'cargotrace.hero_images.dark' => 'images/backgrounds/bg-dark.webp',
-        'cargotrace.hero_images.light' => 'images/backgrounds/bg-light.webp',
     ]);
 
     $response = $this->get('/');
 
     $response->assertStatus(200)
-        ->assertSee('images/backgrounds/bg-dark.webp', false)
-        ->assertSee('images/backgrounds/bg-light.webp', false);
+        ->assertSee('images/backgrounds/bg-dark.webp', false);
 });
 
 test('dashboard main statistics avoid duplication and show mode mix with svg icons', function () {
