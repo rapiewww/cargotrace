@@ -27,7 +27,7 @@
         @foreach($order as $idx => $st)
             <div
                 title="{{ $stages[$st]['label'] }}"
-                class="w-5 h-1.5 rounded-full {{ $idx <= $currentIndex ? ($st === 'DELIVERED' ? 'bg-emerald-500' : 'bg-blue-600') : 'bg-slate-300 dark:bg-slate-800' }}"
+                class="w-5 h-1.5 rounded-full {{ $idx <= $currentIndex ? ($st === 'DELIVERED' ? 'bg-[#3D6B52]' : 'bg-[#141413]') : 'bg-[#EAE6DD]' }}"
             ></div>
         @endforeach
     </div>
@@ -35,9 +35,9 @@
     <!-- Full visual milestone stepper -->
     <div class="w-full py-4">
         <div class="grid grid-cols-5 relative">
-            <div class="absolute top-4 left-6 right-6 h-0.5 bg-slate-300 dark:bg-slate-800 -z-0">
+            <div class="absolute top-4 left-6 right-6 h-0.5 bg-[#EAE6DD] -z-0">
                 <div
-                    class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500"
+                    class="h-full transition-all duration-500 {{ $currentStatus === 'DELIVERED' ? 'bg-[#3D6B52]' : 'bg-[#141413]' }}"
                     style="width: {{ ($currentIndex / 4) * 100 }}%"
                 ></div>
             </div>
@@ -48,7 +48,7 @@
                     $isCurrent = $idx === $currentIndex;
                 @endphp
                 <div class="flex flex-col items-center text-center relative z-10 space-y-2">
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all duration-300 {{ $isCurrent ? 'bg-amber-500 text-slate-950 ring-4 ring-amber-500/20 shadow-lg shadow-amber-500/30' : ($isPassed ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-500 dark:text-slate-400') }}">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium font-mono transition-colors duration-200 {{ $isCurrent ? 'bg-[#9A4E1C] text-[#F3F1EC]' : ($isPassed ? 'bg-[#141413] text-[#F3F1EC]' : 'bg-[#FAF8F4] border border-[#141413]/15 text-[#6B6760]') }}">
                         @if($isPassed || ($isCurrent && $st === 'DELIVERED'))
                             ✓
                         @else
@@ -56,14 +56,13 @@
                         @endif
                     </div>
                     <div class="hidden sm:block">
-                        <span class="text-[11px] font-semibold block leading-tight {{ $isCurrent ? 'text-amber-700 dark:text-amber-400' : ($isPassed ? 'theme-heading' : 'theme-text-muted') }}">
+                        <span class="text-[11px] font-medium block leading-tight {{ $isCurrent ? 'text-[#9A4E1C]' : ($isPassed ? 'text-[#141413]' : 'text-[#6B6760]') }}">
                             {{ $stages[$st]['label'] }}
                         </span>
-                        <span class="text-[9px] uppercase tracking-wider theme-text-muted font-mono">{{ $st }}</span>
+                        <span class="text-[9px] uppercase tracking-wider text-[#6B6760] font-mono">{{ $st }}</span>
                     </div>
                 </div>
             @endforeach
         </div>
     </div>
 @endif
-

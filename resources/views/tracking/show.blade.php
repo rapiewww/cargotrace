@@ -47,7 +47,7 @@
                     <span class="text-xs font-mono text-[#9A4E1C] block">
                         {{ $shipment->carrier->name ?? __('Carrier Fleet') }} ({{ $shipment->carrier->code ?? 'LINE' }})
                     </span>
-                    <h1 class="font-display text-3xl sm:text-4xl font-normal font-mono text-[#141413] tracking-[-0.02em]">
+                    <h1 class="font-display text-3xl sm:text-4xl font-normal font-mono theme-heading tracking-[-0.02em]">
                         {{ $shipment->tracking_number }}
                     </h1>
                     <div class="text-xs font-mono text-[#4A4843] flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -63,25 +63,25 @@
                 </div>
 
                 <div class="flex flex-col items-start sm:items-end gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-mono font-medium uppercase tracking-wider border {{ $shipment->status === 'DELIVERED' ? 'bg-emerald-50 text-[#15803D] border-[#15803D]/25' : 'bg-[#FAF8F4] text-[#9A4E1C] border-[#9A4E1C]/25' }}">
+                    <span class="px-3 py-1 rounded-full text-xs font-mono font-medium uppercase tracking-wider border {{ $shipment->status === 'DELIVERED' ? 'bg-[#EEF4F0] text-[#3D6B52] border-[#3D6B52]/25' : 'bg-[#FAF8F4] text-[#9A4E1C] border-[#9A4E1C]/25' }}">
                         {{ $shipment->status_display_label }}
                     </span>
 
                     @if($shipment->is_delayed)
-                        <span class="text-xs font-mono text-[#B45309] flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-[#D97706]"></span>
+                        <span class="text-xs font-mono text-[#9A4E1C] flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#B06A2B]"></span>
                             {{ __('Variance: +:hours h Delay', ['hours' => $shipment->delay_hours]) }}
                         </span>
                     @else
-                        <span class="text-xs font-mono text-[#15803D] flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-[#15803D]"></span>
+                        <span class="text-xs font-mono text-[#3D6B52] flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#3D6B52]"></span>
                             {{ __('On Schedule') }}
                         </span>
                     @endif
 
                     @if(isset($freeTime) && $freeTime['has_arrived'])
                         @if($freeTime['is_over_limit'])
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium uppercase bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/25">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium uppercase bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25">
                                 {{ $freeTime['badge_label'] }}
                             </span>
                         @else
@@ -107,7 +107,7 @@
                 </div>
                 <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-[#141413]/10 space-y-1">
                     <span class="text-[11px] text-[#6B6760] font-sans block">{{ __('Estimated Arrival (ETA)') }}</span>
-                    <span class="font-medium block {{ $shipment->is_delayed ? 'text-[#B45309]' : 'text-[#15803D]' }}">
+                    <span class="font-medium block {{ $shipment->is_delayed ? 'text-[#9A4E1C]' : 'text-[#3D6B52]' }}">
                         {{ $shipment->estimated_arrival_at?->format('M d, Y H:i') ?? __('On Schedule') }}
                     </span>
                 </div>
@@ -177,7 +177,7 @@
                     {{ __('Track') }}
                 </button>
             </form>
-            <p id="public-track-error" role="alert" class="hidden text-xs text-[#B91C1C]">
+            <p id="public-track-error" role="alert" class="hidden text-xs text-[#9E3B3B]">
                 {{ __('Enter a tracking number, container ID, or AWB to look up a consignment.') }}
             </p>
         </div>

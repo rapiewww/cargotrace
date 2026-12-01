@@ -142,14 +142,14 @@ export function getBezierCurve(start, end, numPoints = 64, mode = 'SEA') {
 }
 
 /**
- * Map delay severity and active exception status to DESIGN.md semantic colors.
+ * Map delay severity and active exception status to Muted Editorial cartography colors.
  */
 export function getSeverityColor(delaySeverity, hasException = false) {
     const sev = String(delaySeverity || 'NONE').toUpperCase();
-    if (hasException || sev === 'HIGH') return '#F43F5E';
-    if (sev === 'MEDIUM') return '#F97316';
-    if (sev === 'LOW') return '#F59E0B';
-    return '#10B981';
+    if (hasException || sev === 'HIGH') return '#C96565';
+    if (sev === 'MEDIUM') return '#D4914A';
+    if (sev === 'LOW') return '#C89B5A';
+    return '#D8D1C5';
 }
 
 /**
@@ -292,28 +292,24 @@ export function initWorldMap(containerId, options = {}) {
         ROAD: layerRoad,
     };
 
-    const getMarkerRingColor = () => {
-        const theme = document.documentElement.getAttribute('data-theme')
-            || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
-        return theme === 'dark' ? '#0B1728' : '#FFFFFF';
-    };
+    const getMarkerRingColor = () => '#141413';
 
     // Plot normalized locations
     normalized.locations.forEach(loc => {
         try {
             const marker = L.circleMarker([loc.lat, loc.lng], {
-                radius: 4,
-                fillColor: '#2DD4BF',
-                color: '#0D9488',
-                weight: 1.5,
+                radius: 3.8,
+                fillColor: '#B5B0A6',
+                color: '#141413',
+                weight: 1.4,
                 opacity: 1,
-                fillOpacity: 0.9,
+                fillOpacity: 0.85,
             }).addTo(map);
 
             marker.bindPopup(`
                 <div style="font-family: 'Inter', sans-serif; font-size: 11px;">
-                    <div style="font-weight: 700; color: #0D9488;">${escapeHtml(loc.name)}</div>
-                    <div style="color: #64748B; margin-top: 2px;">${escapeHtml(loc.codeType)}: <b>${escapeHtml(loc.code)}</b> &bull; ${escapeHtml(loc.country)}</div>
+                    <div style="font-weight: 600; color: #D4914A;">${escapeHtml(loc.name)}</div>
+                    <div style="color: #B5B0A6; margin-top: 2px;">${escapeHtml(loc.codeType)}: <b>${escapeHtml(loc.code)}</b> &bull; ${escapeHtml(loc.country)}</div>
                 </div>
             `);
         } catch (err) {
@@ -328,8 +324,8 @@ export function initWorldMap(containerId, options = {}) {
             const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
             const isAlert = route.is_delayed || route.has_exception;
             const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.5 : (route.mode === 'AIR' ? 1.9 : 2.1);
-            const opacity = isAlert ? 0.92 : 0.8;
+            const weight = route.mode === 'ROAD' ? 2.1 : (route.mode === 'AIR' ? 1.6 : 1.8);
+            const opacity = isAlert ? 0.90 : 0.55;
             const modeLabel = route.mode === 'AIR' ? 'Air' : (route.mode === 'ROAD' ? 'Road' : 'Sea');
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
@@ -338,11 +334,11 @@ export function initWorldMap(containerId, options = {}) {
             const popupHtml = `
                 <div style="font-family: 'Inter', sans-serif; font-size: 11px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                        <a href="${escapeHtml(route.url)}" style="font-weight: 700; color: #0284C7; text-decoration: none; font-family: 'JetBrains Mono', monospace;">${escapeHtml(route.tracking_number)}</a>
-                        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 9999px; background: rgba(2, 132, 199, 0.15);">${getModeSvg(route.mode, 11)} <span>${modeLabel}</span></span>
+                        <a href="${escapeHtml(route.url)}" style="font-weight: 600; color: #D4914A; text-decoration: none; font-family: 'JetBrains Mono', monospace;">${escapeHtml(route.tracking_number)}</a>
+                        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 9999px; background: rgba(243, 241, 236, 0.08); color: #F3F1EC; border: 1px solid rgba(243, 241, 236, 0.14);">${getModeSvg(route.mode, 11)} <span>${modeLabel}</span></span>
                     </div>
-                    <div style="color: #64748B; margin-top: 4px;">${escapeHtml(origName)} &rarr; ${escapeHtml(destName)}</div>
-                    <div style="margin-top: 4px; font-weight: 600; color: ${strokeColor};">
+                    <div style="color: #B5B0A6; margin-top: 4px;">${escapeHtml(origName)} &rarr; ${escapeHtml(destName)}</div>
+                    <div style="margin-top: 4px; font-weight: 600; color: ${isAlert ? strokeColor : '#73A588'};">
                         ${escapeHtml(route.status_label)} (${escapeHtml(severityText)})
                     </div>
                 </div>
@@ -359,7 +355,7 @@ export function initWorldMap(containerId, options = {}) {
                 const ringColor = getMarkerRingColor();
                 const origMarker = L.circleMarker(coords.originLatLng, {
                     radius: 4.5,
-                    fillColor: '#2563EB',
+                    fillColor: '#F3F1EC',
                     color: ringColor,
                     weight: 1.8,
                     opacity: 1,
@@ -368,7 +364,7 @@ export function initWorldMap(containerId, options = {}) {
 
                 const destMarker = L.circleMarker(coords.destinationLatLng, {
                     radius: 4.5,
-                    fillColor: '#0891B2',
+                    fillColor: '#D4914A',
                     color: ringColor,
                     weight: 1.8,
                     opacity: 1,
@@ -447,8 +443,9 @@ export function initShipmentRouteMap(containerId, shipment) {
     const dest = route.destinationMeta;
     const curr = route.currentMeta;
     const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
+    const isAlert = route.is_delayed || route.has_exception;
     const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-    const weight = route.mode === 'ROAD' ? 3.0 : 2.6;
+    const weight = route.mode === 'ROAD' ? 2.6 : 2.2;
 
     const routeBounds = L.latLngBounds(geometry.points);
     if (geometry.currentLatLng) {
@@ -466,7 +463,7 @@ export function initShipmentRouteMap(containerId, shipment) {
                 color: strokeColor,
                 weight,
                 dashArray,
-                opacity: 0.9,
+                opacity: isAlert ? 0.92 : 0.72,
             }).addTo(map);
         } catch (err) {
             console.error('[CargoTrace Map] Failed to render shipment route polyline:', err);
@@ -474,9 +471,9 @@ export function initShipmentRouteMap(containerId, shipment) {
 
         try {
             L.circleMarker(coords.originLatLng, {
-                radius: 6,
-                fillColor: '#10B981',
-                color: '#059669',
+                radius: 5.5,
+                fillColor: '#F3F1EC',
+                color: '#141413',
                 weight: 2,
                 fillOpacity: 1,
             }).addTo(map).bindPopup(`<b>Origin:</b> ${escapeHtml(orig.name || 'Origin')} (${escapeHtml(orig.code || orig.display_code || orig.unlocode || '')})`, popupOptions);
@@ -486,9 +483,9 @@ export function initShipmentRouteMap(containerId, shipment) {
 
         try {
             L.circleMarker(coords.destinationLatLng, {
-                radius: 6,
-                fillColor: '#3B82F6',
-                color: '#1D4ED8',
+                radius: 5.5,
+                fillColor: '#D4914A',
+                color: '#141413',
                 weight: 2,
                 fillOpacity: 1,
             }).addTo(map).bindPopup(`<b>Destination:</b> ${escapeHtml(dest.name || 'Destination')} (${escapeHtml(dest.code || dest.display_code || dest.unlocode || '')})`, popupOptions);
@@ -499,9 +496,9 @@ export function initShipmentRouteMap(containerId, shipment) {
         if (coords.currentLatLng && curr) {
             try {
                 const marker = L.circleMarker(coords.currentLatLng, {
-                    radius: 7,
-                    fillColor: '#F59E0B',
-                    color: '#B45309',
+                    radius: 6.5,
+                    fillColor: isAlert ? strokeColor : '#73A588',
+                    color: '#141413',
                     weight: 2,
                     fillOpacity: 1,
                 }).addTo(map).bindPopup(`<b>Current Location:</b> ${escapeHtml(curr.name || curr.location_name || 'Checkpoint')} (${escapeHtml(curr.code || curr.display_code || curr.unlocode || '')})`, popupOptions);

@@ -5,9 +5,9 @@
 
 @php
     $style = match(strtoupper((string) $source)) {
-        'LIVE' => ['class' => 'bg-emerald-50 text-[#15803D] border-[#15803D]/25', 'dot' => 'bg-[#15803D]', 'label' => __('LIVE')],
+        'LIVE' => ['class' => 'bg-[#EEF4F0] text-[#3D6B52] border-[#3D6B52]/20', 'dot' => 'bg-[#3D6B52]', 'label' => __('LIVE')],
         'CACHED' => ['class' => 'bg-[#FAF8F4] text-[#4A4843] border-[#141413]/15', 'dot' => 'bg-[#6B6760]', 'label' => __('CACHED')],
-        default => ['class' => 'bg-amber-50 text-[#9A4E1C] border-dashed border-[#9A4E1C]/45', 'dot' => 'bg-[#9A4E1C]', 'label' => __('SIMULATED')],
+        default => ['class' => 'bg-[#FBF4EC] text-[#9A4E1C] border-dashed border-[#B06A2B]/40', 'dot' => 'bg-[#B06A2B]', 'label' => __('SIMULATED')],
     };
 @endphp
 

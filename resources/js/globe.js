@@ -125,19 +125,19 @@ function buildShipmentPopupHtml(route, pointRole, locationName, locationCode = '
     return `
         <div style="font-family: 'Inter', sans-serif; font-size: 11px; min-width: 210px; max-width: 260px; line-height: 1.45;">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-                <a href="${detailUrl}" style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #38BDF8; text-decoration: none;">
+                <a href="${detailUrl}" style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #D4914A; text-decoration: none;">
                     ${escapeHtml(route.tracking_number)}
                 </a>
-                <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 9999px; background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(56, 189, 248, 0.25); white-space: nowrap;">
+                <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 9999px; background: rgba(243, 241, 236, 0.08); border: 1px solid rgba(243, 241, 236, 0.14); color: #F3F1EC; white-space: nowrap;">
                     ${modeInfo.svg} <span>${modeInfo.label}</span>
                 </span>
             </div>
-            <div style="font-weight: 600; margin-bottom: 4px;">
+            <div style="font-weight: 500; margin-bottom: 4px;">
                 <span style="opacity: 0.72;">${escapeHtml(pointRole)}:</span> ${escapeHtml(locationName)}${codeSuffix}
             </div>
             <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
-                <span style="font-weight: 600;">Status: ${escapeHtml(statusLabel)}</span>
-                <span style="font-size: 10px; font-weight: 700; color: ${severityColor};">(${escapeHtml(severityText)})</span>
+                <span style="font-weight: 500;">Status: ${escapeHtml(statusLabel)}</span>
+                <span style="font-size: 10px; font-weight: 600; color: ${(route.is_delayed || route.has_exception) ? severityColor : '#73A588'};">(${escapeHtml(severityText)})</span>
             </div>
             <div style="font-size: 10px; opacity: 0.8;">
                 Last event: <span style="font-family: 'JetBrains Mono', monospace;">${escapeHtml(lastEventTime)}</span>
@@ -152,11 +152,11 @@ function buildShipmentPopupHtml(route, pointRole, locationName, locationCode = '
  */
 function getGlobeThemeConfig() {
     return {
-        globeImage: '/images/globe/earth-night.jpg',
+        globeImage: '/images/globe/earth-obsidian.jpg',
         bumpImage: '/images/globe/earth-topology.png',
-        atmosphereColor: '#D4914A',
-        atmosphereAltitude: 0.14,
-        labelColor: 'rgba(243, 241, 236, 0.90)',
+        atmosphereColor: '#8E897F',
+        atmosphereAltitude: 0.10,
+        labelColor: 'rgba(216, 209, 197, 0.82)',
     };
 }
 
@@ -183,7 +183,6 @@ function renderGlobeData(dataset) {
 
     const routes = dataset.routes || [];
     const locations = dataset.locations || [];
-    const isLight = getCurrentTheme() === 'light';
 
     const arcsData = [];
     const vesselMarkers = [];
@@ -199,12 +198,12 @@ function renderGlobeData(dataset) {
             const isAlert = route.is_delayed || route.has_exception;
 
             const arcAltitude = computeGlobeArcAltitude(route.mode, route.origin, route.destination);
-            const arcStroke = route.mode === 'ROAD' ? 0.26 : (route.mode === 'AIR' ? 0.30 : 0.36);
+            const arcStroke = isAlert ? (route.mode === 'ROAD' ? 0.28 : 0.34) : (route.mode === 'ROAD' ? 0.18 : 0.22);
             const arcDashLength = route.mode === 'AIR' ? 0.25 : 1.0;
             const arcDashGap = route.mode === 'AIR' ? 0.12 : 0;
 
-            const startAlpha = isAlert ? (isLight ? 0.84 : 0.78) : (isLight ? 0.65 : 0.55);
-            const endAlpha = isAlert ? (isLight ? 0.98 : 0.95) : (isLight ? 0.85 : 0.78);
+            const startAlpha = isAlert ? 0.78 : 0.36;
+            const endAlpha = isAlert ? 0.94 : 0.58;
 
             const origCode = getLocCode(route.originMeta) || 'ORI';
             const destCode = getLocCode(route.destinationMeta) || 'DST';
@@ -233,7 +232,7 @@ function renderGlobeData(dataset) {
                 hasException: route.has_exception,
             });
 
-            if (route.current && isValidCoordinatePair(route.current[0], route.current[1])) {
+            if (isAlert && route.current && isValidCoordinatePair(route.current[0], route.current[1])) {
                 vesselMarkers.push({
                     shipmentId: route.id,
                     trackingNumber: route.tracking_number,
@@ -259,8 +258,8 @@ function renderGlobeData(dataset) {
         country: loc.country,
         lat: loc.lat,
         lng: loc.lng,
-        size: 0.42,
-        color: '#2DD4BF',
+        size: 0.34,
+        color: '#B5B0A6',
     }));
 
     const labelsData = pointsData.map(p => ({
@@ -373,14 +372,14 @@ export function initMaritimeGlobe(containerId, options = {}) {
             <div style="font-family: 'Inter', sans-serif; background: #1C1B19; border: 1px solid rgba(243,241,236,0.14); border-radius: 8px; padding: 6px 10px; color: #F3F1EC; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
                 <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #D4914A;">${escapeHtml(d.trackingNumber)} &bull; ${escapeHtml(d.modeLabel)}</div>
                 <div style="margin-top: 2px;">${escapeHtml(d.origLabel)} &rarr; ${escapeHtml(d.destLabel)}</div>
-                <div style="margin-top: 2px; font-weight: 500; color: ${d.severityColor};">${escapeHtml(d.status)} (${escapeHtml(d.severityText)})</div>
+                <div style="margin-top: 2px; font-weight: 500; color: ${d.isDelayed || d.hasException ? d.severityColor : '#73A588'};">${escapeHtml(d.status)} (${escapeHtml(d.severityText)})</div>
             </div>
         `)
         .pointLat('lat')
         .pointLng('lng')
         .pointColor('color')
         .pointAltitude(0.004)
-        .pointRadius(0.42)
+        .pointRadius(0.34)
         .pointLabel(d => `
             <div style="font-family: 'Inter', sans-serif; background: #1C1B19; border: 1px solid rgba(243,241,236,0.14); border-radius: 8px; padding: 6px 10px; color: #F3F1EC; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
                 <div style="font-weight: 600; color: #D4914A;">${escapeHtml(d.name)}</div>
@@ -391,14 +390,14 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .labelLng('lng')
         .labelText('text')
         .labelSize('size')
-        .labelDotRadius(0.25)
+        .labelDotRadius(0.22)
         .labelColor(() => themeCfg.labelColor)
         .labelResolution(2)
         .ringLat('lat')
         .ringLng('lng')
         .ringColor('color')
         .ringAltitude(0.003)
-        .ringMaxRadius(1.6)
+        .ringMaxRadius(1.1)
         .ringPropagationSpeed(prefersReducedMotion() ? 0 : 1.0)
         .ringRepeatPeriod(2000);
 
@@ -446,8 +445,7 @@ function renderLeaflet2DData(dataset) {
     routeRegistry.clear();
 
     const routes = dataset.routes || [];
-    const isDark = getCurrentTheme() === 'dark';
-    const markerRingColor = isDark ? '#0B1728' : '#FFFFFF';
+    const markerRingColor = '#141413';
 
     routes.forEach(route => {
         runLayerSafely(`2D route ${route.tracking_number || route.id || 'unknown'}`, () => {
@@ -456,8 +454,8 @@ function renderLeaflet2DData(dataset) {
             const isAlert = route.is_delayed || route.has_exception;
 
             const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.6 : (route.mode === 'AIR' ? 2.0 : 2.2);
-            const opacity = isAlert ? 0.92 : 0.8;
+            const weight = route.mode === 'ROAD' ? 2.2 : (route.mode === 'AIR' ? 1.7 : 1.9);
+            const opacity = isAlert ? 0.90 : 0.55;
 
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
@@ -477,8 +475,8 @@ function renderLeaflet2DData(dataset) {
 
                 const originMarker = runLayerSafely(`origin marker ${route.tracking_number}`, () => {
                     const marker = L.circleMarker(coords.originLatLng, {
-                        radius: 4.8,
-                        fillColor: '#2563EB',
+                        radius: 4.5,
+                        fillColor: '#F3F1EC',
                         color: markerRingColor,
                         weight: 1.8,
                         opacity: 1,
@@ -495,8 +493,8 @@ function renderLeaflet2DData(dataset) {
 
                 const destinationMarker = runLayerSafely(`destination marker ${route.tracking_number}`, () => {
                     const marker = L.circleMarker(coords.destinationLatLng, {
-                        radius: 4.8,
-                        fillColor: '#0891B2',
+                        radius: 4.5,
+                        fillColor: '#D4914A',
                         color: markerRingColor,
                         weight: 1.8,
                         opacity: 1,
@@ -515,10 +513,10 @@ function renderLeaflet2DData(dataset) {
                 if (coords.currentLatLng && route.currentMeta) {
                     currentMarker = runLayerSafely(`current marker ${route.tracking_number}`, () => {
                         const marker = L.circleMarker(coords.currentLatLng, {
-                            radius: 6.5,
-                            fillColor: strokeColor,
+                            radius: 6.2,
+                            fillColor: isAlert ? strokeColor : '#73A588',
                             color: markerRingColor,
-                            weight: 2.2,
+                            weight: 2.0,
                             opacity: 1,
                             fillOpacity: 1,
                         }).addTo(leafletRouteLayer);

@@ -35,11 +35,11 @@ function getCurrentTheme() {
 
 function getStatusColors(statusKeys) {
     const palette = {
-        CREATED: '#A8A29E',
-        BOOKED: '#6B6760',
-        PICKED_UP: '#D4914A',
-        IN_TRANSIT: '#9A4E1C',
-        DELIVERED: '#15803D',
+        CREATED: '#B5B0A6',
+        BOOKED: '#8E897F',
+        PICKED_UP: '#B06A2B',
+        IN_TRANSIT: '#141413',
+        DELIVERED: '#3D6B52',
     };
 
     return (statusKeys || []).map((key) => palette[String(key).toUpperCase()] || '#6B6760');
@@ -48,7 +48,7 @@ function getStatusColors(statusKeys) {
 function getCarrierColors(carrierItems) {
     return (carrierItems || []).map((item) => {
         if (item && item.is_others) {
-            return '#A8A29E';
+            return '#B5B0A6';
         }
         return '#141413';
     });
@@ -322,23 +322,23 @@ export function initTrendLineChart(canvasId, trendData) {
                 {
                     label: 'On-time',
                     data: onTime,
-                    borderColor: '#10B981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderColor: '#3D6B52',
+                    backgroundColor: 'rgba(61, 107, 82, 0.08)',
                     tension: 0.35,
                     borderWidth: 2,
                     pointRadius: 2.5,
-                    pointBackgroundColor: '#10B981',
+                    pointBackgroundColor: '#3D6B52',
                     fill: true
                 },
                 {
                     label: 'Delayed',
                     data: delayed,
-                    borderColor: '#F59E0B',
-                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderColor: '#B06A2B',
+                    backgroundColor: 'rgba(176, 106, 43, 0.08)',
                     tension: 0.35,
                     borderWidth: 2,
                     pointRadius: 2.5,
-                    pointBackgroundColor: '#F59E0B',
+                    pointBackgroundColor: '#B06A2B',
                     fill: true
                 }
             ]
@@ -408,7 +408,7 @@ export function initExceptionsTypeChart(canvasId, exceptionCounts) {
             datasets: [{
                 label: 'Exceptions',
                 data: data.length ? data : [0],
-                backgroundColor: '#F43F5E',
+                backgroundColor: '#9E3B3B',
                 borderRadius: 4,
                 borderSkipped: false
             }]
@@ -420,15 +420,15 @@ export function initExceptionsTypeChart(canvasId, exceptionCounts) {
                 x: {
                     grid: { display: false },
                     ticks: {
-                        color: '#94A3B8',
+                        color: '#6B6760',
                         font: { size: 10, family: "'Inter', sans-serif" }
                     }
                 },
                 y: {
                     beginAtZero: true,
-                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    grid: { color: 'rgba(20, 20, 19, 0.07)' },
                     ticks: {
-                        color: '#64748B',
+                        color: '#6B6760',
                         stepSize: 1,
                         font: { size: 10, family: "'Inter', sans-serif" }
                     }
@@ -437,11 +437,11 @@ export function initExceptionsTypeChart(canvasId, exceptionCounts) {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#0B1728',
-                    borderColor: '#1E293B',
+                    backgroundColor: '#141413',
+                    borderColor: 'rgba(243, 241, 236, 0.14)',
                     borderWidth: 1,
-                    titleColor: '#FFFFFF',
-                    bodyColor: '#F43F5E',
+                    titleColor: '#F3F1EC',
+                    bodyColor: '#B5B0A6',
                     padding: 8,
                     bodyFont: { family: "'Inter', sans-serif" },
                     titleFont: { family: "'Inter', sans-serif" }
@@ -469,7 +469,7 @@ export function initAnalyticsCarrierChart(canvasId, data) {
             datasets: [{
                 label: 'On-time rate (%)',
                 data: data.rates,
-                backgroundColor: data.rates.map(r => r >= 85 ? '#10B981' : (r >= 70 ? '#38BDF8' : '#F59E0B')),
+                backgroundColor: data.rates.map(r => r >= 85 ? '#3D6B52' : (r >= 70 ? '#4A4843' : '#B06A2B')),
                 borderRadius: 6,
                 borderSkipped: false
             }]
@@ -482,9 +482,9 @@ export function initAnalyticsCarrierChart(canvasId, data) {
                 x: {
                     beginAtZero: true,
                     max: 100,
-                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    grid: { color: 'rgba(20, 20, 19, 0.07)' },
                     ticks: {
-                        color: '#8FA3BC',
+                        color: '#6B6760',
                         callback: val => val + '%',
                         font: { size: 10, family: "'Inter', sans-serif" }
                     }
@@ -492,7 +492,7 @@ export function initAnalyticsCarrierChart(canvasId, data) {
                 y: {
                     grid: { display: false },
                     ticks: {
-                        color: '#8FA3BC',
+                        color: '#6B6760',
                         font: { size: 11, family: "'Inter', sans-serif" }
                     }
                 }
@@ -500,11 +500,11 @@ export function initAnalyticsCarrierChart(canvasId, data) {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#0B1728',
-                    borderColor: '#1E293B',
+                    backgroundColor: '#141413',
+                    borderColor: 'rgba(243, 241, 236, 0.14)',
                     borderWidth: 1,
-                    titleColor: '#FFFFFF',
-                    bodyColor: '#E6EEF8',
+                    titleColor: '#F3F1EC',
+                    bodyColor: '#B5B0A6',
                     padding: 8,
                     bodyFont: { family: "'Inter', sans-serif" },
                     titleFont: { family: "'Inter', sans-serif" },
@@ -539,14 +539,14 @@ export function initAnalyticsWeeklyChart(canvasId, data) {
                 {
                     label: 'On-time',
                     data: data.on_time,
-                    backgroundColor: '#10B981',
+                    backgroundColor: '#3D6B52',
                     borderRadius: 4,
                     stack: 'stack1'
                 },
                 {
                     label: 'Delayed',
                     data: data.delayed,
-                    backgroundColor: '#F59E0B',
+                    backgroundColor: '#B06A2B',
                     borderRadius: 4,
                     stack: 'stack1'
                 }
@@ -560,16 +560,16 @@ export function initAnalyticsWeeklyChart(canvasId, data) {
                     stacked: true,
                     grid: { display: false },
                     ticks: {
-                        color: '#8FA3BC',
+                        color: '#6B6760',
                         font: { size: 10, family: "'Inter', sans-serif" }
                     }
                 },
                 y: {
                     stacked: true,
                     beginAtZero: true,
-                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    grid: { color: 'rgba(20, 20, 19, 0.07)' },
                     ticks: {
-                        color: '#8FA3BC',
+                        color: '#6B6760',
                         stepSize: 1,
                         font: { size: 10, family: "'Inter', sans-serif" }
                     }
@@ -580,18 +580,18 @@ export function initAnalyticsWeeklyChart(canvasId, data) {
                     position: 'top',
                     align: 'end',
                     labels: {
-                        color: '#8FA3BC',
+                        color: '#141413',
                         font: { size: 11, family: "'Inter', sans-serif" },
                         boxWidth: 8,
                         boxHeight: 8
                     }
                 },
                 tooltip: {
-                    backgroundColor: '#0B1728',
-                    borderColor: '#1E293B',
+                    backgroundColor: '#141413',
+                    borderColor: 'rgba(243, 241, 236, 0.14)',
                     borderWidth: 1,
-                    titleColor: '#FFFFFF',
-                    bodyColor: '#E6EEF8',
+                    titleColor: '#F3F1EC',
+                    bodyColor: '#B5B0A6',
                     padding: 8,
                     bodyFont: { family: "'Inter', sans-serif" },
                     titleFont: { family: "'Inter', sans-serif" }
@@ -621,14 +621,15 @@ export function initAnalyticsExceptionChart(canvasId, data) {
             datasets: [{
                 data: data.counts,
                 backgroundColor: [
-                    '#F43F5E', // Rose (Customs hold)
-                    '#38BDF8', // Sky (Weather delay)
-                    '#F59E0B', // Amber (Port congestion)
-                    '#EC4899', // Pink (Damaged)
-                    '#8B5CF6', // Purple (Misrouted)
-                    '#64748B'  // Slate (Documentation)
+                    '#9E3B3B', // Brick Crimson (Customs hold)
+                    '#B06A2B', // Warm Ochre (Weather delay)
+                    '#4A4843', // Warm Charcoal (Port congestion)
+                    '#7C5E46', // Umber (Damaged)
+                    '#8E897F', // Warm Taupe (Misrouted)
+                    '#C4BEB3'  // Stone (Documentation)
                 ],
-                borderWidth: 0,
+                borderColor: '#FFFFFF',
+                borderWidth: 2,
                 hoverOffset: 4
             }]
         },
@@ -640,7 +641,7 @@ export function initAnalyticsExceptionChart(canvasId, data) {
                 legend: {
                     position: 'bottom',
                     labels: {
-                        color: '#8FA3BC',
+                        color: '#141413',
                         font: { size: 11, family: "'Inter', sans-serif" },
                         boxWidth: 8,
                         boxHeight: 8,
@@ -653,11 +654,11 @@ export function initAnalyticsExceptionChart(canvasId, data) {
                     subtext: 'Exceptions'
                 },
                 tooltip: {
-                    backgroundColor: '#0B1728',
-                    borderColor: '#1E293B',
+                    backgroundColor: '#141413',
+                    borderColor: 'rgba(243, 241, 236, 0.14)',
                     borderWidth: 1,
-                    titleColor: '#FFFFFF',
-                    bodyColor: '#E6EEF8',
+                    titleColor: '#F3F1EC',
+                    bodyColor: '#B5B0A6',
                     padding: 8,
                     bodyFont: { family: "'Inter', sans-serif" },
                     titleFont: { family: "'Inter', sans-serif" }
@@ -685,7 +686,7 @@ export function initAnalyticsLaneChart(canvasId, data) {
             datasets: [{
                 label: 'Avg delay (hours)',
                 data: data.delays,
-                backgroundColor: '#F59E0B',
+                backgroundColor: '#B06A2B',
                 borderRadius: 4,
                 borderSkipped: false
             }]

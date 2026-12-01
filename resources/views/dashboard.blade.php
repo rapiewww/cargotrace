@@ -111,10 +111,10 @@
             </a>
 
             <!-- KPI 4: Delayed + Delay Rate -->
-            <a href="{{ route('shipments.index', ['is_delayed' => '1']) }}" data-kpi="delayed" class="p-4 sm:p-5 rounded-xl bg-white border border-[#141413]/12 hover:border-[#D97706]/60 transition-colors flex flex-col justify-between gap-2 min-h-[44px] cursor-pointer">
+            <a href="{{ route('shipments.index', ['is_delayed' => '1']) }}" data-kpi="delayed" class="p-4 sm:p-5 rounded-xl bg-white border border-[#141413]/12 hover:border-[#B06A2B]/60 transition-colors flex flex-col justify-between gap-2 min-h-[44px] cursor-pointer">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-medium text-[#4A4843]">{{ __('Delayed') }}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono tabular-nums {{ $delayRate > 0 ? 'bg-amber-50 text-[#B45309] border border-[#D97706]/25' : 'bg-emerald-50 text-[#15803D] border border-[#15803D]/25' }}">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono tabular-nums {{ $delayRate > 0 ? 'bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25' : 'bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20' }}">
                         {{ number_format($delayRate, 1) }}%
                     </span>
                 </div>
@@ -127,10 +127,10 @@
             </a>
 
             <!-- KPI 5: Open Exceptions + Exception Rate -->
-            <a href="{{ route('shipments.index', ['has_open_exceptions' => '1']) }}" data-kpi="open_exceptions" class="p-4 sm:p-5 rounded-xl bg-white border border-[#141413]/12 hover:border-[#DC2626]/50 transition-colors flex flex-col justify-between gap-2 min-h-[44px] cursor-pointer">
+            <a href="{{ route('shipments.index', ['has_open_exceptions' => '1']) }}" data-kpi="open_exceptions" class="p-4 sm:p-5 rounded-xl bg-white border border-[#141413]/12 hover:border-[#9E3B3B]/50 transition-colors flex flex-col justify-between gap-2 min-h-[44px] cursor-pointer">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-xs font-medium text-[#4A4843]">{{ __('Open exceptions') }}</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono tabular-nums {{ $exceptionRate > 0 ? 'bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/25' : 'bg-emerald-50 text-[#15803D] border border-[#15803D]/25' }}">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono tabular-nums {{ $exceptionRate > 0 ? 'bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25' : 'bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20' }}">
                         {{ number_format($exceptionRate, 1) }}%
                     </span>
                 </div>
@@ -164,8 +164,8 @@
                         <p class="text-xs text-[#B5B0A6] mt-1">{{ __('Global route map • Operator-recorded checkpoints') }}</p>
                         <div class="flex flex-wrap items-center gap-3 mt-2">
                             <div class="flex items-center gap-1.5">
-                                <span class="inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
-                                <span class="text-xs font-medium text-[#10B981] font-sans">
+                                <span class="inline-flex rounded-full h-2 w-2 bg-[#73A588]"></span>
+                                <span class="text-xs font-medium text-[#73A588] font-sans">
                                     {{ __('Verified milestones') }}
                                 </span>
                             </div>
@@ -185,16 +185,16 @@
                                         {{ __('Variance evaluation comparing ETA against expected arrival milestones using database thresholds.') }}
                                     </p>
                                     <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono">
-                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#F59E0B]/30">
-                                            <span class="block font-medium text-[#F59E0B]">{{ __('Low') }}</span>
+                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#C89B5A]/30">
+                                            <span class="block font-medium text-[#C89B5A]">{{ __('Low') }}</span>
                                             <span class="text-[#B5B0A6]">&le; {{ (int) $delayLowHours }}h</span>
                                         </div>
-                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#F97316]/30">
-                                            <span class="block font-medium text-[#F97316]">{{ __('Medium') }}</span>
+                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#D4914A]/30">
+                                            <span class="block font-medium text-[#D4914A]">{{ __('Medium') }}</span>
                                             <span class="text-[#B5B0A6]">&le; {{ (int) $delayMediumHours }}h</span>
                                         </div>
-                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#F43F5E]/30">
-                                            <span class="block font-medium text-[#F43F5E]">{{ __('High') }}</span>
+                                        <div class="p-1.5 rounded-lg bg-[#141413] border border-[#C96565]/30">
+                                            <span class="block font-medium text-[#C96565]">{{ __('High') }}</span>
                                             <span class="text-[#B5B0A6]">&gt; {{ (int) $delayMediumHours }}h</span>
                                         </div>
                                     </div>
@@ -263,7 +263,7 @@
                             onclick="setMapFilter('DELAYED')"
                             id="tab-filter-delayed"
                             aria-pressed="false"
-                            class="px-2.5 py-1 rounded-md font-normal transition map-filter-tab text-[#B5B0A6] hover:text-[#F59E0B] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                            class="px-2.5 py-1 rounded-md font-normal transition map-filter-tab text-[#B5B0A6] hover:text-[#D4914A] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                         >
                             <span>{{ __('Delayed') }}</span>
                         </button>
@@ -272,7 +272,7 @@
                             onclick="setMapFilter('EXCEPTIONS')"
                             id="tab-filter-exceptions"
                             aria-pressed="false"
-                            class="px-2.5 py-1 rounded-md font-normal transition map-filter-tab text-[#B5B0A6] hover:text-[#F43F5E] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
+                            class="px-2.5 py-1 rounded-md font-normal transition map-filter-tab text-[#B5B0A6] hover:text-[#C96565] cursor-pointer inline-flex items-center gap-1 whitespace-nowrap"
                         >
                             <span>{{ __('Exceptions') }}</span>
                         </button>
@@ -281,36 +281,36 @@
                     <!-- Legend Pill (Mode geometry + Delay severity + Markers) -->
                     <div class="px-3 py-1.5 rounded-lg bg-[#1C1B19]/85 border border-[#F3F1EC]/10 text-[10px] text-[#B5B0A6] flex flex-wrap items-center justify-start xl:justify-end gap-x-3 gap-y-1 max-w-full">
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 bg-blue-500 rounded inline-block"></span>
-                            <x-mode-icon mode="SEA" class="w-3 h-3 text-blue-400" />
+                            <span class="w-3 h-0.5 bg-[#D8D1C5] rounded inline-block"></span>
+                            <x-mode-icon mode="SEA" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Sea (Solid arc)') }}</span>
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 border-b-2 border-dashed border-sky-400 inline-block"></span>
-                            <x-mode-icon mode="AIR" class="w-3 h-3 text-sky-400" />
+                            <span class="w-3 h-0.5 border-b-2 border-dashed border-[#D8D1C5] inline-block"></span>
+                            <x-mode-icon mode="AIR" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Air (Dashed high arc)') }}</span>
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 bg-emerald-500 rounded inline-block"></span>
-                            <x-mode-icon mode="ROAD" class="w-3 h-3 text-emerald-400" />
+                            <span class="w-3 h-0.5 bg-[#D8D1C5] rounded inline-block"></span>
+                            <x-mode-icon mode="ROAD" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Road (Straight line)') }}</span>
                         </span>
                         <span class="w-px h-3 bg-[#F3F1EC]/15 hidden sm:inline-block"></span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> {{ __('On time') }}
+                            <span class="w-2 h-2 rounded-full bg-[#D8D1C5] inline-block"></span> {{ __('On time') }}
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> {{ __('Low') }}
+                            <span class="w-2 h-2 rounded-full bg-[#C89B5A] inline-block"></span> {{ __('Low') }}
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> {{ __('Medium') }}
+                            <span class="w-2 h-2 rounded-full bg-[#D4914A] inline-block"></span> {{ __('Medium') }}
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> {{ __('High / Exception') }}
+                            <span class="w-2 h-2 rounded-full bg-[#C96565] inline-block"></span> {{ __('High / Exception') }}
                         </span>
                         <span class="w-px h-3 bg-[#F3F1EC]/15 hidden sm:inline-block"></span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span> {{ __('Origin') }}
+                            <span class="w-2 h-2 rounded-full bg-[#F3F1EC] inline-block"></span> {{ __('Origin') }}
                         </span>
                         <span class="flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-[#D4914A] inline-block"></span> {{ __('Destination') }}
@@ -449,7 +449,7 @@
                 <div class="flex items-center justify-between gap-2 text-xs text-[#4A4843] font-medium">
                     <span>{{ __('On-time delivery rate') }}</span>
                     @if($onTimeComparison)
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-[#15803D] border border-[#15803D]/20 font-mono tabular-nums whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20 font-mono tabular-nums whitespace-nowrap">
                             {{ $onTimeComparison }}
                         </span>
                     @else
@@ -472,12 +472,12 @@
                         <svg class="w-full h-full overflow-visible" viewBox="0 0 200 40">
                             <defs>
                                 <linearGradient id="spark2" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#15803D" stop-opacity="0.22"/>
-                                    <stop offset="100%" stop-color="#15803D" stop-opacity="0"/>
+                                    <stop offset="0%" stop-color="#3D6B52" stop-opacity="0.20"/>
+                                    <stop offset="100%" stop-color="#3D6B52" stop-opacity="0"/>
                                 </linearGradient>
                             </defs>
                             <path d="{{ $sparkline2Area }}" fill="url(#spark2)"/>
-                            <path d="{{ $sparkline2Path }}" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="{{ $sparkline2Path }}" fill="none" stroke="#3D6B52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     @endif
                 </div>
@@ -583,12 +583,12 @@
                                 @foreach($statusBreakdown as $row)
                                     @php
                                         $dotClass = match($row['status']) {
-                                            'CREATED' => 'bg-[#A8A29E]',
-                                            'BOOKED' => 'bg-[#6B6760]',
-                                            'PICKED_UP' => 'bg-[#D4914A]',
-                                            'IN_TRANSIT' => 'bg-[#9A4E1C]',
-                                            'DELIVERED' => 'bg-[#15803D]',
-                                            default => 'bg-[#A8A29E]',
+                                            'CREATED' => 'bg-[#B5B0A6]',
+                                            'BOOKED' => 'bg-[#8E897F]',
+                                            'PICKED_UP' => 'bg-[#B06A2B]',
+                                            'IN_TRANSIT' => 'bg-[#141413]',
+                                            'DELIVERED' => 'bg-[#3D6B52]',
+                                            default => 'bg-[#B5B0A6]',
                                         };
                                     @endphp
                                     <tr>
@@ -640,7 +640,7 @@
                                                 </a>
                                             @else
                                                 <span class="inline-flex items-center gap-2 text-[#4A4843]">
-                                                    <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-[#A8A29E]" aria-hidden="true"></span>
+                                                    <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-[#B5B0A6]" aria-hidden="true"></span>
                                                     <span>{{ __('Others (:count carriers)', ['count' => $c['carrier_count'] ?? 0]) }}</span>
                                                 </span>
                                             @endif
@@ -717,7 +717,7 @@
                             <td class="py-3.5 px-3">
                                 <div class="flex items-center gap-3">
                                     <div class="w-8 h-8 rounded-lg bg-[#FAF8F4] border border-[#141413]/10 text-[#141413] flex items-center justify-center shrink-0" title="{{ __('Mode: :mode', ['mode' => $sMode]) }}">
-                                        <x-mode-icon :mode="$sMode" class="w-4 h-4 {{ $s->is_delayed ? 'text-[#B45309]' : 'text-[#9A4E1C]' }}" />
+                                        <x-mode-icon :mode="$sMode" class="w-4 h-4 {{ $s->is_delayed ? 'text-[#B06A2B]' : 'text-[#9A4E1C]' }}" />
                                     </div>
                                     <div>
                                         <div class="flex items-center gap-1.5">
@@ -747,7 +747,7 @@
                                     <!-- Visual Progress Line -->
                                     <div class="w-full h-1.5 rounded-full bg-[#EAE6DD] overflow-hidden">
                                         <div
-                                            class="h-full rounded-full transition-all duration-500 {{ $hasExceptions ? 'bg-[#DC2626]' : ($s->is_delayed ? 'bg-[#D97706]' : ($s->status === 'DELIVERED' ? 'bg-[#15803D]' : 'bg-[#9A4E1C]')) }}"
+                                            class="h-full rounded-full transition-all duration-500 {{ $hasExceptions ? 'bg-[#9E3B3B]' : ($s->is_delayed ? 'bg-[#B06A2B]' : ($s->status === 'DELIVERED' ? 'bg-[#3D6B52]' : 'bg-[#141413]')) }}"
                                             style="width: {{ $s->status === 'DELIVERED' ? '100%' : ($s->status === 'IN_TRANSIT' ? '65%' : '15%') }}"
                                         ></div>
                                     </div>
@@ -768,29 +768,29 @@
                                     $ftEval = ($s->status !== 'DELIVERED' && $s->actual_arrival_at) ? app(\App\Services\FreeTimeService::class)->calculate($s) : null;
                                 @endphp
                                 @if($ftEval && $ftEval['is_over_limit'])
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/25" title="{{ $ftEval['badge_label'] }}">
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25" title="{{ $ftEval['badge_label'] }}">
                                         {{ __('Over free time (+:days d)', ['days' => $ftEval['days_over']]) }}
                                     </span>
                                 @elseif($hasExceptions)
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/25">
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25">
                                         {{ __('Alert') }}
                                     </span>
                                 @elseif($s->is_delayed)
                                     @if($s->status === 'DELIVERED')
-                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-amber-50 text-[#B45309] border border-[#D97706]/25">
+                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25">
                                             {{ __('Delivered late (+:hours h)', ['hours' => (int)$s->delay_hours]) }}
                                         </span>
                                     @else
-                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-amber-50 text-[#B45309] border border-[#D97706]/25">
+                                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FBF4EC] text-[#9A4E1C] border border-[#B06A2B]/25">
                                             {{ __('Delayed (+:hours h)', ['hours' => (int)$s->delay_hours]) }}
                                         </span>
                                     @endif
                                 @elseif($s->status === 'DELIVERED')
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-emerald-50 text-[#15803D] border border-[#15803D]/25">
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#EEF4F0] text-[#3D6B52] border border-[#3D6B52]/20">
                                         {{ __('Delivered') }}
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/15">
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] font-medium uppercase font-mono bg-[#FAF8F4] text-[#4A4843] border border-[#141413]/14">
                                         {{ $s->status_display_label }}
                                     </span>
                                 @endif
@@ -815,16 +815,16 @@
 
     <!-- Row 6: Lower Secondary Context (Free-Time Attention, Weather, Currency, News) -->
     @if(isset($overFreeTimeShipments) && $overFreeTimeShipments->isNotEmpty())
-        <!-- Attention List: Shipments Exceeding Terminal Free-Time Dwell Limit (No animate-pulse) -->
-        <div class="p-5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/20 space-y-3 font-sans">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DC2626]/15">
+        <!-- Attention List: Shipments Exceeding Terminal Free-Time Dwell Limit (Clean white hairline card with brick left accent) -->
+        <div class="p-5 rounded-xl bg-white border border-[#141413]/12 border-l-[3px] border-l-[#9E3B3B] space-y-3 font-sans">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#141413]/10">
                 <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-[#DC2626]"></span>
+                    <span class="w-2 h-2 rounded-full bg-[#9E3B3B]"></span>
                     <h2 class="text-sm font-medium text-[#141413] tracking-tight">
                         {{ $overFreeTimeShipments->count() === 1 ? __('Terminal dwell attention • :count consignment exceeds free-time limit', ['count' => $overFreeTimeShipments->count()]) : __('Terminal dwell attention • :count consignments exceed free-time limit', ['count' => $overFreeTimeShipments->count()]) }}
                     </h2>
                 </div>
-                <span class="text-[11px] font-mono text-[#B91C1C]">
+                <span class="text-[11px] font-mono text-[#9E3B3B]">
                     {{ __('Standard free time: :days days', ['days' => (int) (\App\Models\Setting::get('free_days_after_arrival') ?? 5)]) }}
                 </span>
             </div>
@@ -835,7 +835,7 @@
                         $eval = $ofs->free_time_eval ?? app(\App\Services\FreeTimeService::class)->calculate($ofs);
                         $refParts = $ofs->formatted_reference_parts;
                     @endphp
-                    <div class="p-3.5 rounded-lg bg-white border border-[#141413]/10 flex flex-col justify-between space-y-2">
+                    <div class="p-3.5 rounded-lg bg-[#FAF8F4] border border-[#141413]/10 flex flex-col justify-between space-y-2">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-1.5">
@@ -848,7 +848,7 @@
                                     {{ $ofs->carrier->name ?? __('Carrier') }} &bull; {{ $ofs->originLocation->short_name ?? __('Origin') }} {{ __('to') }} {{ $ofs->destinationLocation->short_name ?? __('Destination') }} ({{ $ofs->originLocation->display_code ?? 'ORI' }} &rarr; {{ $ofs->destinationLocation->display_code ?? 'DST' }})
                                 </span>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono bg-[#FEF2F2] text-[#B91C1C] border border-[#DC2626]/25 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium font-mono bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25 whitespace-nowrap">
                                 {{ __('+:days d over limit', ['days' => $eval['days_over']]) }}
                             </span>
                         </div>

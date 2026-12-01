@@ -413,7 +413,7 @@
                                     </div>
                                     <div class="text-left sm:text-right space-y-1">
                                         <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#141413]">
-                                            <span class="w-1.5 h-1.5 rounded-full {{ $feat->is_delayed ? 'bg-[#D97706]' : 'bg-[#059669]' }}"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full {{ $feat->is_delayed ? 'bg-[#B06A2B]' : 'bg-[#3D6B52]' }}"></span>
                                             {{ $feat->status_display_label ?? $feat->status }}
                                         </span>
                                         <a href="{{ url('/track/'.$feat->tracking_number) }}" class="block text-xs font-medium text-[#9A4E1C] hover:underline underline-offset-4">

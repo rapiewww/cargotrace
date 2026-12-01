@@ -8,29 +8,28 @@
 ])
 
 <div class="space-y-2 w-full">
-    <div class="flex items-center justify-between text-[11px] theme-text-muted font-mono">
-        <span>{{ __('From:') }} <strong class="theme-heading">{{ $origin }}</strong></span>
+    <div class="flex items-center justify-between text-[11px] text-[#6B6760] font-mono">
+        <span>{{ __('From:') }} <strong class="font-medium text-[#141413]">{{ $origin }}</strong></span>
         @if($eta)
-            <span class="{{ $delayed ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-emerald-700 dark:text-emerald-400' }}">{{ __('ETA:') }} {{ $eta }}</span>
+            <span class="{{ $delayed ? 'text-[#9A4E1C] font-medium' : 'text-[#3D6B52] font-medium' }}">{{ __('ETA:') }} {{ $eta }}</span>
         @endif
     </div>
 
-    <div class="relative w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden border theme-border">
+    <div class="relative w-full h-2 rounded-full bg-[#EAE6DD] overflow-hidden">
         <div
-            class="h-full rounded-full transition-all duration-500 {{ $delayed ? 'bg-gradient-to-r from-blue-500 via-amber-400 to-amber-500' : 'bg-gradient-to-r from-blue-500 to-emerald-400' }}"
+            class="h-full rounded-full transition-all duration-500 {{ $delayed ? 'bg-[#B06A2B]' : 'bg-[#3D6B52]' }}"
             style="width: {{ max(5, min(100, $percentage)) }}%"
         ></div>
     </div>
 
-    <div class="flex justify-between text-[10px] theme-text-muted font-mono">
+    <div class="flex justify-between text-[10px] text-[#6B6760] font-mono">
         <span>{{ $origin }}</span>
         @if($current)
-            <span class="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-[#9A4E1C] font-medium flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#B06A2B]"></span>
                 {{ $current }}
             </span>
         @endif
         <span>{{ $destination }}</span>
     </div>
 </div>
-

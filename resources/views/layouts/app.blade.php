@@ -88,7 +88,7 @@
                     <div class="flex items-center gap-2 p-1 sm:pr-3 rounded-full bg-white border border-[#141413]/12">
                         <div class="relative w-7 h-7 rounded-full bg-[#EAE6DD] flex items-center justify-center text-[#141413] font-mono text-[11px] font-medium shrink-0">
                             {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#15803D] border border-white"></span>
+                            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#3D6B52] border border-white"></span>
                         </div>
                         <span class="hidden sm:inline text-xs font-medium text-[#141413] truncate max-w-[120px]">
                             {{ auth()->user()->name }}
@@ -153,9 +153,9 @@
             <main class="flex-1">
                 @if(session('success'))
                     <div id="flash-success-banner" role="status" class="px-4 sm:px-6 lg:px-8 pt-5 max-w-[1720px] mx-auto">
-                        <div class="p-3.5 rounded-xl bg-white border border-[#15803D]/30 text-[#141413] text-xs flex items-center justify-between gap-3">
+                        <div class="p-3.5 rounded-xl bg-white border border-[#3D6B52]/30 text-[#141413] text-xs flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="w-2 h-2 rounded-full bg-[#15803D] shrink-0" aria-hidden="true"></span>
+                                <span class="w-2 h-2 rounded-full bg-[#3D6B52] shrink-0" aria-hidden="true"></span>
                                 <span class="font-medium">{{ session('success') }}</span>
                             </div>
                             <button type="button" onclick="this.closest('#flash-success-banner').remove()" class="p-1.5 rounded-lg hover:bg-[#FAF8F4] text-[#4A4843] transition cursor-pointer shrink-0" aria-label="{{ __('Dismiss notification') }}">
@@ -167,12 +167,12 @@
 
                 @if(session('error'))
                     <div id="flash-error-banner" role="alert" class="px-4 sm:px-6 lg:px-8 pt-5 max-w-[1720px] mx-auto">
-                        <div class="p-3.5 rounded-xl bg-[#FEF2F2] border border-[#DC2626]/25 text-[#991B1B] text-xs flex items-center justify-between gap-3">
+                        <div class="p-3.5 rounded-xl bg-[#FAF0F0] border border-[#9E3B3B]/25 text-[#9E3B3B] text-xs flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" aria-hidden="true"></span>
+                                <span class="w-2 h-2 rounded-full bg-[#9E3B3B] shrink-0" aria-hidden="true"></span>
                                 <span class="font-medium">{{ session('error') }}</span>
                             </div>
-                            <button type="button" onclick="this.closest('#flash-error-banner').remove()" class="p-1.5 rounded-lg hover:bg-[#FEE2E2] text-[#991B1B] transition cursor-pointer shrink-0" aria-label="{{ __('Dismiss alert') }}">
+                            <button type="button" onclick="this.closest('#flash-error-banner').remove()" class="p-1.5 rounded-lg hover:bg-[#F3E2E2] text-[#9E3B3B] transition cursor-pointer shrink-0" aria-label="{{ __('Dismiss alert') }}">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                             </button>
                         </div>

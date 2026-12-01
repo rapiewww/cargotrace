@@ -99,16 +99,16 @@
                     <a
                         href="{{ route('operations.exceptions') }}"
                         title="{{ __('Exceptions') }}"
-                        class="sidebar-link relative flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors {{ request()->routeIs('operations.exceptions*') ? 'bg-[#2A1618] text-[#FCA5A5] font-medium border-l-2 border-[#F43F5E]' : 'text-[#B5B0A6] hover:text-[#F3F1EC] hover:bg-[#F3F1EC]/5 font-normal' }}"
+                        class="sidebar-link relative flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors {{ request()->routeIs('operations.exceptions*') ? 'bg-[#261919] text-[#E6B8B8] font-medium border-l-2 border-[#C96565]' : 'text-[#B5B0A6] hover:text-[#F3F1EC] hover:bg-[#F3F1EC]/5 font-normal' }}"
                     >
                         <div class="flex items-center gap-3">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('operations.exceptions*') ? 'text-[#F43F5E]' : 'text-[#8E897F]' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('operations.exceptions*') ? 'text-[#C96565]' : 'text-[#8E897F]' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                             </svg>
                             <span class="sidebar-full-only">{{ __('Exceptions') }}</span>
                         </div>
                         @if($openExceptionsCount > 0)
-                            <span class="sidebar-badge px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#F43F5E]/20 text-[#FCA5A5] border border-[#F43F5E]/30">
+                            <span class="sidebar-badge px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#C96565]/20 text-[#E6B8B8] border border-[#C96565]/30">
                                 {{ $openExceptionsCount }}
                             </span>
                         @endif
