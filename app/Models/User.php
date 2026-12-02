@@ -166,4 +166,20 @@ class User extends Authenticatable
     {
         return $this->hasMany(AuditLog::class);
     }
+
+    /**
+     * Freight quotation requests submitted by this customer.
+     */
+    public function freightQuotes(): HasMany
+    {
+        return $this->hasMany(FreightQuote::class, 'customer_id');
+    }
+
+    /**
+     * Commercial invoices billed to this customer.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class, 'customer_id');
+    }
 }

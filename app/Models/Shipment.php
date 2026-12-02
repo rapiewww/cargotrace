@@ -161,6 +161,22 @@ class Shipment extends Model
     }
 
     /**
+     * Commercial invoices linked to this shipment.
+     */
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    /**
+     * Source freight quotation that provisioned this shipment, if any.
+     */
+    public function freightQuote(): HasOne
+    {
+        return $this->hasOne(FreightQuote::class);
+    }
+
+    /**
      * Great-circle (haversine) nautical miles between origin and destination seaports.
      */
     public function getGreatCircleDistanceNmAttribute(): ?int

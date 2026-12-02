@@ -120,6 +120,7 @@ class DatabaseSeeder extends Seeder
             ExceptionSeeder::class,
             NotificationSeeder::class,
             AuditSeeder::class,
+            CommercialSeeder::class,
         ]);
     }
 }

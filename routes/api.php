@@ -3,7 +3,10 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CurrencyApiController;
 use App\Http\Controllers\Api\ExceptionApiController;
+use App\Http\Controllers\Api\FreightQuoteApiController;
+use App\Http\Controllers\Api\InvoiceApiController;
 use App\Http\Controllers\Api\MasterApiController;
+use App\Http\Controllers\Api\PaymentWebhookController;
 use App\Http\Controllers\Api\ShipmentApiController;
 use App\Http\Controllers\Api\TrackingApiController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +23,10 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10
 Route::get('/currency/currencies', [CurrencyApiController::class, 'currencies']);
 Route::match(['get', 'post'], '/currency/convert', [CurrencyApiController::class, 'convert']);
 Route::get('/currency/history', [CurrencyApiController::class, 'history']);
+
+// Signed Payment Gateway Webhooks (Stateless, Cryptographic Signature Verification)
+Route::post('/webhooks/stripe', [PaymentWebhookController::class, 'stripe'])->middleware('throttle:60,1');
+Route::post('/webhooks/midtrans', [PaymentWebhookController::class, 'midtrans'])->middleware('throttle:60,1');
 
 // Authenticated Endpoints (Sanctum)
 Route::middleware('auth:sanctum')->group(function () {
@@ -62,4 +69,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/integrations/weather', [MasterApiController::class, 'weather']);
     Route::get('/integrations/currency', [MasterApiController::class, 'currency']);
     Route::get('/integrations/news', [MasterApiController::class, 'news']);
+
+    // Commercial Quotations & Billing
+    Route::post('/quotes/estimate', [FreightQuoteApiController::class, 'estimate']);
+    Route::get('/quotes', [FreightQuoteApiController::class, 'index']);
+    Route::post('/quotes', [FreightQuoteApiController::class, 'store']);
+    Route::get('/quotes/{quote}', [FreightQuoteApiController::class, 'show']);
+    Route::post('/quotes/{quote}/approve', [FreightQuoteApiController::class, 'approve'])
+        ->middleware('role:admin,operator');
+    Route::post('/quotes/{quote}/reject', [FreightQuoteApiController::class, 'reject'])
+        ->middleware('role:admin,operator');
+
+    Route::get('/invoices', [InvoiceApiController::class, 'index']);
+    Route::get('/invoices/{invoice}', [InvoiceApiController::class, 'show']);
+    Route::post('/shipments/{shipment}/invoices', [InvoiceApiController::class, 'storeForShipment'])
+        ->middleware('role:admin,operator');
+    Route::post('/invoices/{invoice}/checkout', [InvoiceApiController::class, 'checkout']);
 });

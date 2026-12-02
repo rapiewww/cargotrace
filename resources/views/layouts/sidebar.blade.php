@@ -4,6 +4,12 @@
     $openExceptionsCount = in_array($role, ['admin', 'operator'])
         ? \App\Models\ShipmentException::where('status', 'OPEN')->count()
         : 0;
+    $pendingQuotesCount = in_array($role, ['admin', 'operator'])
+        ? \App\Models\FreightQuote::where('status', 'SUBMITTED')->count()
+        : 0;
+    $unpaidInvoicesCount = $role === 'customer' && $user
+        ? \App\Models\Invoice::where('customer_id', $user->id)->where('status', 'ISSUED')->count()
+        : 0;
     $unreadNotificationsCount = $user ? $user->notifications()->whereNull('read_at')->count() : 0;
 @endphp
 
@@ -116,14 +122,52 @@
                 @endif
             </div>
 
-            <!-- GROUP 1B: TRADE ACCOUNT (Customer) -->
-            @if($role === 'customer')
-                <div class="space-y-1">
-                    <span class="sidebar-full-only px-3 text-[11px] font-medium text-[#8E897F] block mb-1.5">
-                        {{ __('Account') }}
-                    </span>
-                    <div class="sidebar-collapsed-only hidden w-full h-[1px] bg-[#F3F1EC]/10 my-2"></div>
+            <!-- GROUP 1B: COMMERCIAL & BILLING -->
+            <div class="space-y-1">
+                <span class="sidebar-full-only px-3 text-[11px] font-medium text-[#8E897F] block mb-1.5">
+                    {{ __('Commercial') }}
+                </span>
+                <div class="sidebar-collapsed-only hidden w-full h-[1px] bg-[#F3F1EC]/10 my-2"></div>
 
+                <!-- Freight Quotes -->
+                <a
+                    href="{{ route('quotes.index') }}"
+                    title="{{ __('Freight Quotes') }}"
+                    class="sidebar-link relative flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors {{ request()->routeIs('quotes.*') ? 'bg-[#1C1B19] text-[#F3F1EC] font-medium border-l-2 border-[#D4914A]' : 'text-[#B5B0A6] hover:text-[#F3F1EC] hover:bg-[#F3F1EC]/5 font-normal' }}"
+                >
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('quotes.*') ? 'text-[#D4914A]' : 'text-[#8E897F]' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="sidebar-full-only">{{ __('Freight Quotes') }}</span>
+                    </div>
+                    @if($pendingQuotesCount > 0)
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#D4914A]/20 text-[#F3F1EC] border border-[#D4914A]/35">
+                            {{ $pendingQuotesCount }}
+                        </span>
+                    @endif
+                </a>
+
+                <!-- Invoices & Billing -->
+                <a
+                    href="{{ route('invoices.index') }}"
+                    title="{{ __('Invoices & Billing') }}"
+                    class="sidebar-link relative flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors {{ request()->routeIs('invoices.*') || request()->routeIs('payments.*') ? 'bg-[#1C1B19] text-[#F3F1EC] font-medium border-l-2 border-[#D4914A]' : 'text-[#B5B0A6] hover:text-[#F3F1EC] hover:bg-[#F3F1EC]/5 font-normal' }}"
+                >
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('invoices.*') || request()->routeIs('payments.*') ? 'text-[#D4914A]' : 'text-[#8E897F]' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="sidebar-full-only">{{ __('Invoices & Billing') }}</span>
+                    </div>
+                    @if($unpaidInvoicesCount > 0)
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full text-[10px] font-mono font-medium bg-[#D4914A]/20 text-[#F3F1EC] border border-[#D4914A]/35">
+                            {{ $unpaidInvoicesCount }}
+                        </span>
+                    @endif
+                </a>
+
+                @if($role === 'customer')
                     <a
                         href="{{ route('account.trade-profile') }}"
                         title="{{ __('Trade Account') }}"
@@ -134,8 +178,8 @@
                         </svg>
                         <span class="sidebar-full-only">{{ __('Trade Account') }}</span>
                     </a>
-                </div>
-            @endif
+                @endif
+            </div>
 
             <!-- GROUP 2: INTELLIGENCE -->
             <div class="space-y-1">

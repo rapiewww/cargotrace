@@ -71,7 +71,7 @@
         </div>
     @endif
 
-    <x-card title="{{ __('Corporate Trade Profile') }}" subtitle="{{ __('Used on Commercial Invoices, Bills of Lading, and Export Clearance') }}">
+    <x-card :title="__('Corporate Trade Profile')" :subtitle="__('Used on Commercial Invoices, Bills of Lading, and Export Clearance')">
         <form action="{{ route('account.trade-profile.update') }}" method="POST" class="space-y-5 text-xs">
             @csrf
             @method('PUT')

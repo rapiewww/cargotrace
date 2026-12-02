@@ -162,6 +162,8 @@ class ShipmentWebController extends Controller
             'exceptions.reporter',
             'exceptions.resolver',
             'notifications',
+            'invoices.transactions',
+            'freightQuote',
         ]);
 
         $locations = Location::orderBy('name')->get();

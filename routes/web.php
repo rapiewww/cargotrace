@@ -6,6 +6,8 @@ use App\Http\Controllers\CarrierLocationWebController;
 use App\Http\Controllers\CurrencyWebController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExceptionWebController;
+use App\Http\Controllers\FreightQuoteWebController;
+use App\Http\Controllers\InvoiceWebController;
 use App\Http\Controllers\NewsWebController;
 use App\Http\Controllers\NotificationWebController;
 use App\Http\Controllers\PublicTrackingController;
@@ -129,6 +131,32 @@ Route::middleware('auth')->group(function () {
     // B2B Trade Account Profile & KYB Verification
     Route::get('/account/trade-profile', [TradeProfileWebController::class, 'show'])->name('account.trade-profile');
     Route::put('/account/trade-profile', [TradeProfileWebController::class, 'update'])->name('account.trade-profile.update');
+
+    // Commercial Freight Quotations
+    Route::get('/quotes', [FreightQuoteWebController::class, 'index'])->name('quotes.index');
+    Route::get('/quotes/create', [FreightQuoteWebController::class, 'create'])->name('quotes.create');
+    Route::post('/quotes/estimate', [FreightQuoteWebController::class, 'estimate'])->name('quotes.estimate');
+    Route::post('/quotes', [FreightQuoteWebController::class, 'store'])->name('quotes.store');
+    Route::get('/quotes/{quote}', [FreightQuoteWebController::class, 'show'])->name('quotes.show');
+    Route::post('/quotes/{quote}/approve', [FreightQuoteWebController::class, 'approve'])->name('quotes.approve')
+        ->middleware('role:admin,operator');
+    Route::post('/quotes/{quote}/reject', [FreightQuoteWebController::class, 'reject'])->name('quotes.reject')
+        ->middleware('role:admin,operator');
+    Route::post('/quotes/{quote}/cancel', [FreightQuoteWebController::class, 'cancel'])->name('quotes.cancel');
+
+    // Commercial Invoices & Dual Gateway Settlement (Stripe USD/EUR + Midtrans IDR)
+    Route::get('/invoices', [InvoiceWebController::class, 'index'])->name('invoices.index');
+    Route::post('/shipments/{shipment}/invoices', [InvoiceWebController::class, 'storeForShipment'])->name('shipments.invoices.store')
+        ->middleware('role:admin,operator');
+    Route::get('/invoices/{invoice}', [InvoiceWebController::class, 'show'])->name('invoices.show');
+    Route::post('/invoices/{invoice}/cancel', [InvoiceWebController::class, 'cancel'])->name('invoices.cancel')
+        ->middleware('role:admin,operator');
+    Route::get('/invoices/{invoice}/pdf', [InvoiceWebController::class, 'downloadPdf'])->name('invoices.pdf');
+    Route::get('/invoices/{invoice}/receipt-pdf', [InvoiceWebController::class, 'downloadReceiptPdf'])->name('invoices.receipt-pdf');
+    Route::post('/invoices/{invoice}/checkout', [InvoiceWebController::class, 'checkout'])->name('invoices.checkout');
+    Route::get('/payments/{transaction}/sandbox', [InvoiceWebController::class, 'sandbox'])->name('payments.sandbox');
+    Route::post('/payments/{transaction}/sandbox/complete', [InvoiceWebController::class, 'completeSandbox'])->name('payments.sandbox.complete');
+    Route::get('/payments/{transaction}/return', [InvoiceWebController::class, 'handleReturn'])->name('payments.return');
 
     // Settings (Admin only)
     Route::middleware('role:admin')->group(function () {

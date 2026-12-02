@@ -82,6 +82,11 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                             <span>{{ __('New Shipment') }}</span>
                         </a>
+                    @else
+                        <a href="{{ route('quotes.create') }}" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-4 py-2 rounded-full bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs transition-colors whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                            <span>{{ __('Request Quote') }}</span>
+                        </a>
                     @endif
 
                     <!-- User Pill -->

@@ -295,27 +295,27 @@
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr class="border-b theme-border theme-text-muted uppercase text-[10px] font-mono">
-                                <th class="pb-2">{{ __('Description') }}</th>
-                                <th class="pb-2">{{ strtoupper($shipment->transport_mode ?? 'SEA') === 'SEA' ? __('Container / SKU') : __('Item SKU') }}</th>
-                                <th class="pb-2 text-right">{{ __('Qty') }}</th>
-                                <th class="pb-2 text-right">{{ __('Weight (KG)') }}</th>
-                                <th class="pb-2 text-right">{{ __('Volume (CBM)') }}</th>
+                                <th class="pb-2 pr-3">{{ __('Description') }}</th>
+                                <th class="pb-2 px-3">{{ strtoupper($shipment->transport_mode ?? 'SEA') === 'SEA' ? __('Container / SKU') : __('Item SKU') }}</th>
+                                <th class="pb-2 px-3 text-right">{{ __('Qty') }}</th>
+                                <th class="pb-2 px-3 text-right">{{ __('Weight (KG)') }}</th>
+                                <th class="pb-2 pl-3 text-right">{{ __('Volume (CBM)') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y theme-border font-mono tabular-nums">
                             @forelse($shipment->items as $item)
                                 <tr class="hover:bg-[#FAF8F4] transition-colors">
-                                    <td class="py-2.5 font-sans font-medium theme-heading">{{ $item->description }}</td>
-                                    <td class="py-2.5 theme-text-secondary font-mono">
+                                    <td class="py-2.5 pr-3 font-sans font-medium theme-heading">{{ $item->description }}</td>
+                                    <td class="py-2.5 px-3 theme-text-secondary font-mono whitespace-nowrap">
                                         @if(strtoupper($shipment->transport_mode ?? 'SEA') === 'SEA' && ($item->container_number || \App\Support\Iso6346::isValid((string) $item->sku)))
                                             <span class="text-[#9A4E1C] font-medium">{{ $item->formatted_container_number }}</span>
                                         @else
                                             <span>{{ $item->sku ?? '-' }}</span>
                                         @endif
                                     </td>
-                                    <td class="py-2.5 text-right theme-text-primary">{{ $item->quantity }}</td>
-                                    <td class="py-2.5 text-right theme-text-primary">{{ number_format($item->weight_kg, 1) }}</td>
-                                    <td class="py-2.5 text-right theme-text-primary">{{ number_format($item->volume_cbm, 2) }}</td>
+                                    <td class="py-2.5 px-3 text-right theme-text-primary whitespace-nowrap">{{ $item->quantity }}</td>
+                                    <td class="py-2.5 px-3 text-right theme-text-primary whitespace-nowrap">{{ number_format($item->weight_kg, 1) }}</td>
+                                    <td class="py-2.5 pl-3 text-right theme-text-primary whitespace-nowrap">{{ number_format($item->volume_cbm, 2) }}</td>
                                 </tr>
                             @empty
                                 <tr>
@@ -325,6 +325,69 @@
                         </tbody>
                     </table>
                 </div>
+            </x-card>
+
+            <!-- Commercial Billing & Settlement -->
+            @php
+                $activeInvoice = $shipment->invoices->firstWhere('status', 'PAID')
+                    ?? $shipment->invoices->firstWhere('status', 'ISSUED');
+            @endphp
+            <x-card class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b theme-border">
+                    <span class="text-xs font-medium theme-heading block">{{ __('Commercial Billing & Settlement') }}</span>
+                    @if($activeInvoice)
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium uppercase border {{ $activeInvoice->status === 'PAID' ? 'bg-[#EEF4F0] text-[#3D6B52] border-[#3D6B52]/20' : 'bg-[#FBF4EC] text-[#9A4E1C] border-[#B06A2B]/25' }}">
+                            {{ $activeInvoice->status }}
+                        </span>
+                    @else
+                        <span class="text-[11px] font-mono theme-text-muted">{{ __('No active invoice') }}</span>
+                    @endif
+                </div>
+
+                @if($activeInvoice)
+                    @php
+                        $invDecimals = strtoupper($activeInvoice->currency_code) === 'IDR' ? 0 : 2;
+                    @endphp
+                    <div class="p-3.5 rounded-lg theme-card-elevated border theme-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                        <div class="space-y-0.5">
+                            <span class="font-mono font-medium text-[#9A4E1C] block">{{ $activeInvoice->invoice_number }}</span>
+                            <span class="theme-text-secondary block">
+                                {{ $activeInvoice->status === 'PAID' ? __('Settled via :gw (:ref)', ['gw' => $activeInvoice->paid_gateway, 'ref' => $activeInvoice->receipt_number]) : __('Due :date', ['date' => $activeInvoice->due_date?->format('d M Y')]) }}
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono text-sm font-medium theme-heading tabular-nums mr-2">
+                                {{ number_format((float) $activeInvoice->total_amount, $invDecimals) }} {{ $activeInvoice->currency_code }}
+                            </span>
+                            <a href="{{ route('invoices.show', $activeInvoice) }}" class="px-3.5 py-2 rounded-lg bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs transition-colors">
+                                {{ $activeInvoice->status === 'ISSUED' && auth()->user()->isCustomer() ? __('Pay Invoice') : __('View Invoice') }}
+                            </a>
+                            <a href="{{ route('invoices.pdf', $activeInvoice) }}" class="px-3 py-2 rounded-lg theme-card-elevated hover:bg-[#EAE6DD] border theme-border theme-heading text-xs font-medium transition-colors">
+                                {{ __('PDF') }}
+                            </a>
+                        </div>
+                    </div>
+                @elseif(in_array(auth()->user()->role, ['admin', 'operator']))
+                    <form action="{{ route('shipments.invoices.store', $shipment) }}" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        @csrf
+                        <select name="currency_code" class="px-3 py-2 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:outline-none" aria-label="{{ __('Invoice Currency') }}">
+                            <option value="USD" {{ ($shipment->customer?->preferred_currency ?? $shipment->currency_code) === 'USD' ? 'selected' : '' }}>USD (Stripe / Midtrans)</option>
+                            <option value="IDR" {{ ($shipment->customer?->preferred_currency ?? $shipment->currency_code) === 'IDR' ? 'selected' : '' }}>IDR (Midtrans / Stripe)</option>
+                            <option value="EUR" {{ ($shipment->customer?->preferred_currency ?? $shipment->currency_code) === 'EUR' ? 'selected' : '' }}>EUR (Stripe / Midtrans)</option>
+                        </select>
+                        <select name="incoterms" class="px-3 py-2 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:outline-none" aria-label="{{ __('Incoterms') }}">
+                            <option value="FOB">FOB</option>
+                            <option value="CIF">CIF</option>
+                            <option value="EXW">EXW</option>
+                            <option value="DDP">DDP</option>
+                        </select>
+                        <button type="submit" class="py-2 px-4 rounded-lg bg-[#141413] hover:bg-[#9A4E1C] text-[#F3F1EC] font-medium text-xs transition-colors cursor-pointer">
+                            {{ __('Generate Commercial Invoice') }}
+                        </button>
+                    </form>
+                @else
+                    <p class="text-xs theme-text-muted">{{ __('Commercial invoice will appear here once issued by operations.') }}</p>
+                @endif
             </x-card>
 
             <!-- Active Exceptions Section -->

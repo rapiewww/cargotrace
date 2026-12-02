@@ -70,6 +70,10 @@ test('all secondary and internal pages render cleanly without dark-only contrast
         '/shipments/'.$shipment->id,
         '/shipments/'.$shipment->id.'/edit',
         '/shipments/import',
+        '/quotes',
+        '/quotes/create',
+        '/invoices',
+        '/account/trade-profile',
         '/track/'.$shipment->tracking_number,
     ];
 

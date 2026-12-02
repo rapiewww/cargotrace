@@ -162,4 +162,11 @@ test('admin provisioned customer defaults to VERIFIED and admin can approve pend
         'user_id' => $pendingCustomer->id,
         'type' => 'TRADE_ACCOUNT_VERIFIED',
     ]);
+
+    // Filter regression check: empty query params (converted to null) must not filter is_active=0
+    $this->actingAs($admin)
+        ->get('/admin/users?search=&role=&trade_account_status=VERIFIED&is_active=')
+        ->assertOk()
+        ->assertSee('Admin Portal (10)')
+        ->assertSee('Aceh Botanical CV');
 });
