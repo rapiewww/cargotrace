@@ -85,15 +85,15 @@
                     @endif
 
                     <!-- User Pill -->
-                    <div class="flex items-center gap-2 p-1 sm:pr-3 rounded-full bg-white border border-[#141413]/12">
+                    <a href="{{ route('account.trade-profile') }}" class="flex items-center gap-2 p-1 sm:pr-3 rounded-full bg-white border border-[#141413]/12 hover:border-[#9A4E1C]/40 transition-colors" title="{{ __('Trade Account Profile') }}">
                         <div class="relative w-7 h-7 rounded-full bg-[#EAE6DD] flex items-center justify-center text-[#141413] font-mono text-[11px] font-medium shrink-0">
                             {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#3D6B52] border border-white"></span>
+                            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full {{ auth()->user()->isVerifiedTradeAccount() ? 'bg-[#3D6B52]' : 'bg-[#B06A2B]' }} border border-white"></span>
                         </div>
                         <span class="hidden sm:inline text-xs font-medium text-[#141413] truncate max-w-[120px]">
                             {{ auth()->user()->name }}
                         </span>
-                    </div>
+                    </a>
 
                     <!-- In-App Notifications Dropdown Button -->
                     @php

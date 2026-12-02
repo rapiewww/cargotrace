@@ -62,13 +62,36 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1.5">
+                    <label for="edit-user-tax" class="text-xs theme-text-secondary font-medium block">{{ __('Tax ID / NPWP / EORI') }}</label>
+                    <input id="edit-user-tax" type="text" name="tax_id" value="{{ old('tax_id', $user->tax_id) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="edit-user-country" class="text-xs theme-text-secondary font-medium block">{{ __('Country Code (ISO-2)') }}</label>
+                    <input id="edit-user-country" type="text" name="country_code" maxlength="2" value="{{ old('country_code', $user->country_code) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono uppercase focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="edit-user-business" class="text-xs theme-text-secondary font-medium block">{{ __('Business Type') }}</label>
+                    <input id="edit-user-business" type="text" name="business_type" value="{{ old('business_type', $user->business_type) }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="space-y-1.5">
                     <label for="edit-user-currency" class="text-xs theme-text-secondary font-medium block">{{ __('Preferred Currency') }}</label>
                     <select id="edit-user-currency" name="preferred_currency" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
-                        @foreach(['USD', 'EUR', 'IDR', 'SGD', 'CNY', 'GBP'] as $curr)
+                        @foreach(['USD', 'EUR', 'IDR', 'SGD', 'INR', 'GBP'] as $curr)
                             <option value="{{ $curr }}" {{ old('preferred_currency', $user->preferred_currency) === $curr ? 'selected' : '' }}>{{ $curr }}</option>
                         @endforeach
+                    </select>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="edit-user-trade-status" class="text-xs theme-text-secondary font-medium block">{{ __('Trade Account Status') }}</label>
+                    <select id="edit-user-trade-status" name="trade_account_status" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                        <option value="VERIFIED" {{ old('trade_account_status', $user->trade_account_status) === 'VERIFIED' ? 'selected' : '' }}>{{ __('Verified Trade Account') }}</option>
+                        <option value="PENDING_VERIFICATION" {{ old('trade_account_status', $user->trade_account_status) === 'PENDING_VERIFICATION' ? 'selected' : '' }}>{{ __('Pending KYB') }}</option>
+                        <option value="STANDARD" {{ old('trade_account_status', $user->trade_account_status) === 'STANDARD' ? 'selected' : '' }}>{{ __('Standard') }}</option>
                     </select>
                 </div>
                 <div class="space-y-1.5 flex flex-col justify-end">
@@ -77,6 +100,11 @@
                         <span>{{ __('Account is active & enabled') }}</span>
                     </label>
                 </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label for="edit-user-verification-notes" class="text-xs theme-text-secondary font-medium block">{{ __('Verification Notes') }}</label>
+                <input id="edit-user-verification-notes" type="text" name="verification_notes" value="{{ old('verification_notes', $user->verification_notes) }}" placeholder="{{ __('KYB review note...') }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t theme-border">

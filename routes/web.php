@@ -12,6 +12,7 @@ use App\Http\Controllers\PublicTrackingController;
 use App\Http\Controllers\SettingsWebController;
 use App\Http\Controllers\ShipmentImportWebController;
 use App\Http\Controllers\ShipmentWebController;
+use App\Http\Controllers\TradeProfileWebController;
 use App\Http\Controllers\UserManagementWebController;
 use App\Http\Controllers\WeatherWebController;
 use App\Http\Controllers\WebAuthController;
@@ -121,8 +122,13 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [UserManagementWebController::class, 'store'])->name('store');
         Route::get('/{user}/edit', [UserManagementWebController::class, 'edit'])->name('edit');
         Route::put('/{user}', [UserManagementWebController::class, 'update'])->name('update');
+        Route::patch('/{user}/trade-status', [UserManagementWebController::class, 'updateTradeStatus'])->name('trade-status');
         Route::delete('/{user}', [UserManagementWebController::class, 'destroy'])->name('destroy');
     });
+
+    // B2B Trade Account Profile & KYB Verification
+    Route::get('/account/trade-profile', [TradeProfileWebController::class, 'show'])->name('account.trade-profile');
+    Route::put('/account/trade-profile', [TradeProfileWebController::class, 'update'])->name('account.trade-profile.update');
 
     // Settings (Admin only)
     Route::middleware('role:admin')->group(function () {

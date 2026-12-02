@@ -61,7 +61,22 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1.5">
+                    <label for="create-user-tax" class="text-xs theme-text-secondary font-medium block">{{ __('Tax ID / NPWP / EORI') }}</label>
+                    <input id="create-user-tax" type="text" name="tax_id" value="{{ old('tax_id') }}" placeholder="ID-NPWP-01.842..." class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="create-user-country" class="text-xs theme-text-secondary font-medium block">{{ __('Country Code (ISO-2)') }}</label>
+                    <input id="create-user-country" type="text" name="country_code" maxlength="2" value="{{ old('country_code') }}" placeholder="ID" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono uppercase focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+                <div class="space-y-1.5">
+                    <label for="create-user-business" class="text-xs theme-text-secondary font-medium block">{{ __('Business Type') }}</label>
+                    <input id="create-user-business" type="text" name="business_type" value="{{ old('business_type') }}" placeholder="Spice Exporter" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="space-y-1.5">
                     <label for="create-user-currency" class="text-xs theme-text-secondary font-medium block">{{ __('Preferred Currency') }}</label>
                     <select id="create-user-currency" name="preferred_currency" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
@@ -69,8 +84,16 @@
                         <option value="EUR">EUR</option>
                         <option value="IDR">IDR</option>
                         <option value="SGD">SGD</option>
-                        <option value="CNY">CNY</option>
+                        <option value="INR">INR</option>
                         <option value="GBP">GBP</option>
+                    </select>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="create-user-trade-status" class="text-xs theme-text-secondary font-medium block">{{ __('Trade Account Status') }}</label>
+                    <select id="create-user-trade-status" name="trade_account_status" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                        <option value="VERIFIED" {{ old('trade_account_status', 'VERIFIED') === 'VERIFIED' ? 'selected' : '' }}>{{ __('Verified Trade Account') }}</option>
+                        <option value="PENDING_VERIFICATION" {{ old('trade_account_status') === 'PENDING_VERIFICATION' ? 'selected' : '' }}>{{ __('Pending KYB') }}</option>
+                        <option value="STANDARD" {{ old('trade_account_status') === 'STANDARD' ? 'selected' : '' }}>{{ __('Standard') }}</option>
                     </select>
                 </div>
                 <div class="space-y-1.5 flex flex-col justify-end">

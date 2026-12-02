@@ -50,6 +50,9 @@ class WebAuthController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'company_name' => ['nullable', 'string', 'max:255'],
+            'tax_id' => ['nullable', 'string', 'max:80'],
+            'country_code' => ['nullable', 'string', 'size:2'],
+            'business_type' => ['nullable', 'string', 'max:80'],
             'phone' => ['nullable', 'string', 'max:50'],
         ]);
 
@@ -59,9 +62,13 @@ class WebAuthController extends Controller
             'password' => Hash::make($validated['password']),
             'role' => 'customer',
             'company_name' => $validated['company_name'] ?? null,
+            'tax_id' => $validated['tax_id'] ?? null,
+            'country_code' => isset($validated['country_code']) ? strtoupper($validated['country_code']) : null,
+            'business_type' => $validated['business_type'] ?? null,
             'phone' => $validated['phone'] ?? null,
             'preferred_currency' => 'USD',
             'is_active' => true,
+            'trade_account_status' => User::TRADE_STATUS_STANDARD,
         ]);
 
         Auth::login($user);

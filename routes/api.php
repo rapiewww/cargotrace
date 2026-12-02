@@ -26,6 +26,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Auth & Profile
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
+    Route::patch('/user/trade-profile', [AuthController::class, 'updateTradeProfile']);
 
     // Shipments
     Route::get('/shipments', [ShipmentApiController::class, 'index']);

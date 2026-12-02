@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -14,6 +15,12 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
+
+    public const TRADE_STATUS_STANDARD = 'STANDARD';
+
+    public const TRADE_STATUS_PENDING = 'PENDING_VERIFICATION';
+
+    public const TRADE_STATUS_VERIFIED = 'VERIFIED';
 
     /**
      * The attributes that are mass assignable.
@@ -26,9 +33,16 @@ class User extends Authenticatable
         'password',
         'role',
         'company_name',
+        'tax_id',
+        'country_code',
+        'business_type',
         'phone',
         'preferred_currency',
         'is_active',
+        'trade_account_status',
+        'verified_at',
+        'verified_by',
+        'verification_notes',
     ];
 
     /**
@@ -52,7 +66,33 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'verified_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Whether this account holds verified B2B trade status.
+     */
+    public function isVerifiedTradeAccount(): bool
+    {
+        return $this->role !== 'customer'
+            || $this->trade_account_status === self::TRADE_STATUS_VERIFIED;
+    }
+
+    /**
+     * Whether this customer account has submitted KYB documents pending review.
+     */
+    public function isPendingTradeVerification(): bool
+    {
+        return $this->trade_account_status === self::TRADE_STATUS_PENDING;
+    }
+
+    /**
+     * Administrator who verified this trade account.
+     */
+    public function verifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by');
     }
 
     /**

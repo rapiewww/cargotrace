@@ -86,6 +86,37 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="space-y-1.5">
+                <label for="country_code" class="block text-xs font-medium text-[#141413]">{{ __('Country Code (Optional)') }}</label>
+                <input
+                    type="text"
+                    id="country_code"
+                    name="country_code"
+                    maxlength="2"
+                    value="{{ old('country_code') }}"
+                    placeholder="ID"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white border border-[#141413]/15 text-[#141413] placeholder-[#6B6760] text-sm font-mono uppercase focus:outline-none focus:border-[#9A4E1C] transition-colors"
+                >
+            </div>
+
+            <div class="space-y-1.5">
+                <label for="tax_id" class="block text-xs font-medium text-[#141413]">{{ __('Tax ID / NPWP / EORI (Optional)') }}</label>
+                <input
+                    type="text"
+                    id="tax_id"
+                    name="tax_id"
+                    value="{{ old('tax_id') }}"
+                    placeholder="NPWP / EORI / EIN"
+                    class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white border border-[#141413]/15 text-[#141413] placeholder-[#6B6760] text-sm font-mono focus:outline-none focus:border-[#9A4E1C] transition-colors"
+                >
+            </div>
+        </div>
+
+        <p class="text-[11px] text-[#4A4843] leading-relaxed bg-[#FAF8F4] border border-[#141413]/10 rounded-lg px-3.5 py-2.5">
+            {{ __('Self-registered accounts start as Standard Shipper Accounts. You can submit freight quote requests immediately and apply for Verified Trade status inside the portal.') }}
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="space-y-1.5">
                 <label for="password" class="block text-xs font-medium text-[#141413]">{{ __('Password') }}</label>
                 <input
                     type="password"

@@ -21,6 +21,9 @@ class RegisterRequest extends FormRequest
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'company_name' => ['nullable', 'string', 'max:255'],
+            'tax_id' => ['nullable', 'string', 'max:80'],
+            'country_code' => ['nullable', 'string', 'size:2'],
+            'business_type' => ['nullable', 'string', 'max:80'],
             'phone' => ['nullable', 'string', 'max:50'],
             'preferred_currency' => ['nullable', 'string', 'size:3'],
         ];

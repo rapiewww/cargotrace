@@ -116,6 +116,27 @@
                 @endif
             </div>
 
+            <!-- GROUP 1B: TRADE ACCOUNT (Customer) -->
+            @if($role === 'customer')
+                <div class="space-y-1">
+                    <span class="sidebar-full-only px-3 text-[11px] font-medium text-[#8E897F] block mb-1.5">
+                        {{ __('Account') }}
+                    </span>
+                    <div class="sidebar-collapsed-only hidden w-full h-[1px] bg-[#F3F1EC]/10 my-2"></div>
+
+                    <a
+                        href="{{ route('account.trade-profile') }}"
+                        title="{{ __('Trade Account') }}"
+                        class="sidebar-link relative flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-colors {{ request()->routeIs('account.trade-profile*') ? 'bg-[#1C1B19] text-[#F3F1EC] font-medium border-l-2 border-[#D4914A]' : 'text-[#B5B0A6] hover:text-[#F3F1EC] hover:bg-[#F3F1EC]/5 font-normal' }}"
+                    >
+                        <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('account.trade-profile*') ? 'text-[#D4914A]' : 'text-[#8E897F]' }}" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                        <span class="sidebar-full-only">{{ __('Trade Account') }}</span>
+                    </a>
+                </div>
+            @endif
+
             <!-- GROUP 2: INTELLIGENCE -->
             <div class="space-y-1">
                 <span class="sidebar-full-only px-3 text-[11px] font-medium text-[#8E897F] block mb-1.5">
