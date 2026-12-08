@@ -97,7 +97,7 @@
                             <label for="quote-origin" class="text-xs theme-text-secondary font-medium block">{{ __('Origin Hub') }}</label>
                             <select id="quote-origin" name="origin_location_id" required class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                                 @foreach($locations as $loc)
-                                    <option value="{{ $loc->id }}" data-loc-type="{{ strtoupper($loc->type) }}" {{ (string) old('origin_location_id') === (string) $loc->id ? 'selected' : '' }}>
+                                    <option value="{{ $loc->id }}" data-loc-type="{{ strtoupper($loc->type) }}" data-loc-code="{{ $loc->display_code }}" {{ (string) old('origin_location_id') === (string) $loc->id ? 'selected' : '' }}>
                                         {{ $loc->display_code }} : {{ $loc->short_name }} ({{ $loc->country_code }})
                                     </option>
                                 @endforeach
@@ -107,7 +107,7 @@
                             <label for="quote-destination" class="text-xs theme-text-secondary font-medium block">{{ __('Destination Hub') }}</label>
                             <select id="quote-destination" name="destination_location_id" required class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                                 @foreach($locations as $loc)
-                                    <option value="{{ $loc->id }}" data-loc-type="{{ strtoupper($loc->type) }}" {{ (string) old('destination_location_id') === (string) $loc->id ? 'selected' : '' }}>
+                                    <option value="{{ $loc->id }}" data-loc-type="{{ strtoupper($loc->type) }}" data-loc-code="{{ $loc->display_code }}" {{ (string) old('destination_location_id') === (string) $loc->id ? 'selected' : '' }}>
                                         {{ $loc->display_code }} : {{ $loc->short_name }} ({{ $loc->country_code }})
                                     </option>
                                 @endforeach
@@ -339,12 +339,26 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
+    const selectLocationByCode = (selectEl, preferredCodes) => {
+        for (const code of preferredCodes) {
+            const match = Array.from(selectEl.options).find(
+                (opt) => !opt.disabled && opt.dataset.locCode === code
+            );
+            if (match) {
+                selectEl.value = match.value;
+                return;
+            }
+        }
+    };
+
     document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const p = btn.dataset.preset;
             if (p === 'sea_fcl') {
                 modeSelect.value = 'SEA';
                 syncLocationOptions(false);
+                selectLocationByCode(originSelect, ['IDJKT', 'IDBLW', 'SGSIN']);
+                selectLocationByCode(destSelect, ['NLRTM', 'DEHAM', 'USNYC']);
                 document.getElementById('quote-cargo-type').value = 'FCL';
                 document.getElementById('quote-commodity').value = 'Palletized Power Inverters & Control Units (20ft FCL)';
                 document.getElementById('quote-hs-code').value = '8504.40';
@@ -355,6 +369,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else if (p === 'air_hazmat') {
                 modeSelect.value = 'AIR';
                 syncLocationOptions(false);
+                selectLocationByCode(originSelect, ['CGK', 'KNO', 'SIN']);
+                selectLocationByCode(destSelect, ['CDG', 'AMS', 'JFK']);
                 document.getElementById('quote-cargo-type').value = 'AIR_FREIGHT';
                 document.getElementById('quote-commodity').value = 'Temperature-Controlled Diagnostic Reagents (ULD)';
                 document.getElementById('quote-hs-code').value = '3002.15';
@@ -365,6 +381,8 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 modeSelect.value = 'ROAD';
                 syncLocationOptions(false);
+                selectLocationByCode(originSelect, ['DEP-MES', 'DEP-ACE', 'DEP-RTM']);
+                selectLocationByCode(destSelect, ['IDBLW', 'KNO', 'BRD-VEN']);
                 document.getElementById('quote-cargo-type').value = 'FTL';
                 document.getElementById('quote-commodity').value = 'Precision CNC Spindle & Servo Assemblies';
                 document.getElementById('quote-hs-code').value = '8466.93';

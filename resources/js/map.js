@@ -447,8 +447,8 @@ export function initShipmentRouteMap(containerId, shipment) {
     const popupOptions = {
         maxWidth: 210,
         autoPan: true,
-        autoPanPaddingTopLeft: [24, 56],
-        autoPanPaddingBottomRight: [24, 36],
+        autoPanPaddingTopLeft: [36, 56],
+        autoPanPaddingBottomRight: [36, 36],
     };
 
     const orig = route.originMeta;
@@ -464,7 +464,11 @@ export function initShipmentRouteMap(containerId, shipment) {
         routeBounds.extend(geometry.currentLatLng);
     }
     if (routeBounds.isValid()) {
-        map.fitBounds(routeBounds, { padding: [50, 50], maxZoom: 6 });
+        map.fitBounds(routeBounds, {
+            paddingTopLeft: [145, 70],
+            paddingBottomRight: [95, 50],
+            maxZoom: 6,
+        });
     }
 
     let primaryCurrentMarker = null;
@@ -531,7 +535,20 @@ export function initShipmentRouteMap(containerId, shipment) {
     if (primaryCurrentMarker) {
         requestAnimationFrame(() => {
             map.invalidateSize({ animate: false });
-            primaryCurrentMarker.openPopup();
+            setTimeout(() => {
+                if (primaryCurrentMarker) {
+                    const pt = map.latLngToContainerPoint(primaryCurrentMarker.getLatLng());
+                    const size = map.getSize();
+                    const popup = primaryCurrentMarker.getPopup();
+                    if (popup && size.x > 0) {
+                        const dx = pt.x < 150 ? Math.ceil(150 - pt.x) : (pt.x > size.x - 150 ? Math.floor(size.x - 150 - pt.x) : 0);
+                        if (dx !== 0) {
+                            popup.options.offset = L.point(dx, 0);
+                        }
+                    }
+                    primaryCurrentMarker.openPopup();
+                }
+            }, 80);
         });
     }
 

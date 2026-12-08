@@ -10,6 +10,8 @@
 > **Academic Capstone Project**  
 > Course: Web Programming / Final Individual Project  
 > Domain: Global multimodal freight by sea, air and road (containerized, air cargo, and overland logistics)  
+> Live Demo URL: https://cargotrace-production-d7bac72f.up.railway.app  
+> GitHub Repository: https://github.com/rapiewww/cargotrace  
 > Local Dev URL: `http://cargotrace.test` (Laravel Herd) or `http://localhost:8000` (Docker)
 
 ---
@@ -288,7 +290,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (258 tests, 11,496 assertions)
+# Run complete test suite (258 tests, 11,606 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -310,7 +312,7 @@ php artisan test --filter=DeploymentAndSecurityTest
 
 **Verification Results:**
 - **258 passed tests** (100% green)
-- **11,496 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, freight quotations, Stripe/Midtrans webhook settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **11,606 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, freight quotations, Stripe/Midtrans webhook settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 
