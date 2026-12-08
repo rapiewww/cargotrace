@@ -1,10 +1,10 @@
-# CargoTrace: Technical System Documentation & Architecture Specification
+# CargoTrace (Nusa Freight): Technical System Documentation & Architecture Specification
 
-**Project Title:** CargoTrace: Global Ocean Container Shipment Visibility & Tracking Platform  
-**System Version:** 1.0.0 (Release Candidate)  
+**Project Title:** CargoTrace (Nusa Freight): Global Multimodal Shipment Visibility & Logistics Operations Platform  
+**System Version:** 1.1.0  
 **Academic Context:** Individual Capstone Project &bull; Web Programming  
 **Author:** Individual Engineering Implementation  
-**Runtime Environment:** PHP 8.3+ / Laravel 13.x, MySQL 8.4, Tailwind CSS v4, Vanilla JS ES Modules  
+**Runtime Environment:** PHP 8.5 / Laravel 13.x, MySQL 8.4, Tailwind CSS v4, Vanilla JS ES Modules  
 
 ---
 
@@ -41,22 +41,25 @@ graph TD
     end
 
     subgraph ControllerLayer [Controller Layer]
-        WebControllers["Web Controllers (Dashboard, Shipments, Import, Exceptions, Analytics, etc.)"]
-        ApiControllers["API Controllers (ShipmentApi, TrackingApi, ExceptionApi, MasterApi, CurrencyApi)"]
-        PolicyGate["Laravel Policies (ShipmentPolicy)"]
+        WebControllers["Web Controllers (Dashboard, Shipments, Import, Exceptions, Quotes, Invoices, Analytics)"]
+        ApiControllers["API Controllers (ShipmentApi, TrackingApi, ExceptionApi, QuoteApi, InvoiceApi, WebhookApi, MasterApi, CurrencyApi)"]
+        PolicyGate["Laravel Policies (ShipmentPolicy, FreightQuotePolicy, InvoicePolicy)"]
     end
 
     subgraph ServiceLayer [Application Service Layer (app/Services)]
         ShipmentSvc["ShipmentService (Waybill CRUD, Status Progression, Terminal Locks)"]
-        EtaSvc["EtaService (Deterministic Delay Variance & Notification Dispatch)"]
-        TrackingSvc["TrackingService (Milestones & Port Weather Snapping)"]
+        EtaSvc["EtaService (Per-Mode Deterministic Delay Variance & Notification Dispatch)"]
+        TrackingSvc["TrackingService (Milestones & Location Weather Snapping)"]
         ExceptionSvc["ExceptionService (Incident Logging, Investigation, Resolution)"]
         FreeTimeSvc["FreeTimeService (Container Free Days & Demurrage Countdown)"]
-        ImportSvc["ShipmentImportService (CSV Parsing, ISO 6346 Validation, Atomic Commit)"]
+        ImportSvc["ShipmentCsvImportService (CSV Parsing, ISO 6346 Validation, Atomic Commit)"]
         AnalyticsSvc["AnalyticsService (SQL Aggregates, On-Time Rates, Delayed Lanes)"]
+        QuoteSvc["FreightQuotationService (Distance-Based Tariff Estimation & Approval)"]
+        InvoiceSvc["InvoiceService (Commercial Invoicing, FX Equivalents & Receipt PDF)"]
+        PaymentSvc["PaymentGatewayService (Stripe & Midtrans Sandbox Checkout & Webhooks)"]
         WeatherSvc["WeatherService (Open-Meteo Atmospheric & Marine Wave Height API)"]
         CurrencySvc["CurrencyService (ExchangeRate-API & Frankfurter ECB Time-Series)"]
-        NewsSvc["MaritimeNewsService (Verified Maritime RSS Syndication & GNews)"]
+        NewsSvc["MaritimeNewsService (Multimodal Freight RSS Syndication)"]
         AuditSvc["AuditService (Immutable Audit Trail & Actor Attribution)"]
     end
 
@@ -120,16 +123,19 @@ graph TD
   - `TrackingService`: Records point-in-time milestones, binds geographic coordinates, and automatically snaps verified atmospheric weather.
   - `ExceptionService`: Tracks maritime anomalies (`PORT_CONGESTION`, `CUSTOMS_HOLD`, `WEATHER_DELAY`, etc.), escalates statuses, and records resolution notes.
   - `FreeTimeService`: Calculates container free-time dwell days remaining or days over limit based on arrival milestones and administrative thresholds.
-  - `ShipmentImportService`: Processes batch CSV consignment uploads with header validation, ISO 6346 container number checking, preview rendering, and atomic transaction commits.
+  - `ShipmentCsvImportService`: Processes batch CSV consignment uploads with header validation, ISO 6346 container number checking, preview rendering, and atomic transaction commits.
   - `AnalyticsService`: Executes high-performance SQL aggregate queries to compute carrier on-time rates, average delay hours by lane, weekly consignment trends, and exception resolution times.
+  - `FreightQuotationService`: Computes deterministic multimodal freight tariffs (distance-based freight, transit insurance, customs handling, DG surcharge) and manages quote approval workflows.
+  - `InvoiceService`: Generates itemized commercial invoices and official receipts with multi-currency USD/IDR equivalents and PDF export via `CommercialPdfBuilder`.
+  - `PaymentGatewayService`: Initiates Stripe and Midtrans sandbox checkout sessions and verifies cryptographic webhook signatures (`Stripe-Signature`, Midtrans SHA-512 `signature_key`).
   - `WeatherService`: Fetches and caches Open-Meteo atmospheric metrics (temperature, wind, visibility) and marine wave heights with STS crane wind advisories.
   - `CurrencyService`: Manages multi-currency spot conversions to USD and historical ECB 30-day time-series data.
-  - `MaritimeNewsService`: Pools, de-duplicates, and caches RSS maritime intelligence from 7 verified maritime sources with optional GNews fallback.
+  - `MaritimeNewsService`: Pools, de-duplicates, and caches RSS freight intelligence across Sea, Air, and Road sources.
   - `AuditService`: Persists JSON deltas of model modifications, user identities, and client IP addresses into `audit_logs`.
 
 ---
 
-## 2. Entity Relationship Diagram (ERD) & Schema Topography
+## 2. Entity Relationship Diagram (ERD) & Schema Topography (13 Tables)
 
 ```mermaid
 erDiagram
@@ -138,18 +144,29 @@ erDiagram
     users ||--o{ audit_logs : "triggers actions"
     users ||--o{ tracking_events : "records milestones"
     users ||--o{ shipment_exceptions : "reports or resolves"
+    users ||--o{ freight_quotes : "requests or reviews"
+    users ||--o{ invoices : "billed or issues"
+    users ||--o{ payment_transactions : "initiates settlement"
+    users ||--o{ users : "verifies KYB (verified_by)"
 
-    carriers ||--o{ shipments : "hauls vessel voyage"
+    carriers ||--o{ shipments : "hauls multimodal consignment"
+    carriers ||--o{ freight_quotes : "quoted carrier"
 
-    locations ||--o{ shipments : "origin port (origin_location_id)"
-    locations ||--o{ shipments : "destination port (destination_location_id)"
-    locations ||--o{ shipments : "current port checkpoint (current_location_id)"
-    locations ||--o{ tracking_events : "occurs at port facility"
+    locations ||--o{ shipments : "origin hub (origin_location_id)"
+    locations ||--o{ shipments : "destination hub (destination_location_id)"
+    locations ||--o{ shipments : "current checkpoint (current_location_id)"
+    locations ||--o{ tracking_events : "occurs at facility"
+    locations ||--o{ freight_quotes : "origin / destination hub"
 
     shipments ||--o{ shipment_items : "contains cargo line items"
     shipments ||--o{ tracking_events : "chronicles checkpoint history"
     shipments ||--o{ shipment_exceptions : "encounters operational disruptions"
     shipments ||--o{ notifications : "generates schedule alerts"
+    shipments ||--o{ freight_quotes : "converted from quote"
+    shipments ||--o{ invoices : "billed on commercial invoice"
+
+    freight_quotes ||--o| invoices : "issues invoice"
+    invoices ||--o{ payment_transactions : "settled via gateway"
 
     users {
         bigint id PK
@@ -158,17 +175,24 @@ erDiagram
         string password
         enum role "admin, operator, customer"
         string company_name
+        string tax_id
+        string country_code "ISO 3166-1 alpha-2"
+        string business_type
         string phone
         string preferred_currency
         boolean is_active
+        string trade_account_status "STANDARD, PENDING_VERIFICATION, VERIFIED, REJECTED"
+        timestamp verified_at
+        bigint verified_by FK "References users.id"
+        text verification_notes
         timestamps created_at_updated_at
     }
 
     carriers {
         bigint id PK
-        string code UK "e.g. MAEU, MSCU, CMDU, COSU"
-        string name "e.g. Maersk Line, MSC"
-        enum mode "SEA, AIR, LAND, MULTIMODAL"
+        string code UK "e.g. MAEU, MSCU, GIA, DHL"
+        string name "e.g. Maersk Line, Garuda Cargo"
+        enum mode "SEA, AIR, ROAD, LAND, MULTIMODAL"
         string headquarters_country
         string contact_email
         string website
@@ -178,13 +202,14 @@ erDiagram
 
     locations {
         bigint id PK
-        string unlocode UK "e.g. SGSIN, NLRTM, CNSHA"
+        string unlocode UK "e.g. SGSIN, NLRTM, IDJKT"
+        string iata_code "e.g. CGK, KNO, CDG, JFK"
         string name "e.g. Port of Singapore"
         string city
         string country
         string country_code "ISO 3166-1 alpha-2"
         string currency_code "ISO 4217"
-        enum type "PORT, AIRPORT, HUB, WAREHOUSE"
+        enum type "SEAPORT, AIRPORT, DEPOT, BORDER, PORT, HUB, WAREHOUSE"
         decimal latitude "Precision 10,7"
         decimal longitude "Precision 10,7"
         string timezone
@@ -195,14 +220,20 @@ erDiagram
 
     shipments {
         bigint id PK
-        string tracking_number UK "e.g. CTG-SEA-2026-0001"
-        string reference_number "Shipper B/L Reference"
+        string tracking_number UK "e.g. CTG-SEA-2026-00189"
+        string transport_mode "SEA, AIR, ROAD"
+        string reference_number "Shipper Reference"
+        string container_number "ISO 6346 (SEA)"
+        string bill_of_lading_number "B/L (SEA)"
+        string awb_number "11-digit mod-7 AWB (AIR)"
+        string vehicle_plate "Truck plate (ROAD)"
+        string cmr_number "CMR note (ROAD)"
         bigint customer_id FK "References users.id"
         bigint carrier_id FK "References carriers.id"
         bigint origin_location_id FK "References locations.id"
         bigint destination_location_id FK "References locations.id"
         bigint current_location_id FK "References locations.id (Nullable)"
-        string cargo_type "e.g. FCL, REEFER, HAZMAT"
+        string cargo_type "e.g. FCL, LCL, REEFER, AIR_FREIGHT, FTL"
         decimal total_weight_kg "Precision 12,2"
         decimal total_volume_cbm "Precision 10,2"
         decimal declared_value "Precision 15,2"
@@ -230,7 +261,9 @@ erDiagram
         bigint shipment_id FK "References shipments.id (Cascade)"
         string container_number "ISO 6346 (e.g. MSKU 123456 7)"
         string sku
+        string hs_code
         string description
+        string packaging
         int quantity
         decimal unit_value "Precision 12,2"
         string currency_code "Precision 3"
@@ -302,6 +335,61 @@ erDiagram
         datetime read_at
         timestamps created_at_updated_at
     }
+
+    freight_quotes {
+        bigint id PK
+        string quote_number UK "e.g. QT-2026-10421"
+        bigint customer_id FK "References users.id"
+        bigint origin_location_id FK "References locations.id"
+        bigint destination_location_id FK "References locations.id"
+        bigint carrier_id FK "References carriers.id (Nullable)"
+        bigint shipment_id FK "References shipments.id (Nullable)"
+        string transport_mode "SEA, AIR, ROAD"
+        string cargo_type
+        string commodity_description
+        decimal total_weight_kg
+        decimal total_volume_cbm
+        decimal total_amount
+        string currency_code
+        string status "SUBMITTED, APPROVED, REJECTED, CONVERTED"
+        bigint reviewed_by FK "References users.id (Nullable)"
+        timestamps created_at_updated_at
+    }
+
+    invoices {
+        bigint id PK
+        string invoice_number UK "e.g. INV-2026-20088"
+        string receipt_number UK "e.g. RCP-2026-20088"
+        bigint customer_id FK "References users.id"
+        bigint freight_quote_id FK "References freight_quotes.id (Nullable)"
+        bigint shipment_id FK "References shipments.id (Nullable)"
+        bigint issued_by FK "References users.id (Nullable)"
+        string currency_code
+        decimal total_amount
+        decimal usd_equivalent_amount
+        decimal idr_equivalent_amount
+        json line_items
+        string status "ISSUED, PAID, VOID"
+        date due_date
+        timestamp paid_at
+        timestamps created_at_updated_at
+    }
+
+    payment_transactions {
+        bigint id PK
+        bigint invoice_id FK "References invoices.id"
+        bigint customer_id FK "References users.id"
+        string transaction_reference UK
+        string gateway "stripe, midtrans"
+        string gateway_mode "LOCAL_SANDBOX"
+        string idempotency_key UK
+        string settlement_currency
+        decimal settlement_amount
+        string status "PENDING, SUCCEEDED, FAILED"
+        boolean signature_verified
+        timestamp paid_at
+        timestamps created_at_updated_at
+    }
 ```
 
 ---
@@ -329,13 +417,13 @@ Primary user repository managing role permissions and customer account credentia
 ---
 
 ### Table 2: `carriers`
-Directory of verified ocean shipping lines.
+Directory of multimodal freight carriers across Sea, Air, and Road corridors.
 | Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
 |---|---|---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Carrier identifier |
-| `code` | `VARCHAR(20)` | No | None | Unique Index | Carrier call sign / prefix (e.g., `MAEU`, `MSCU`) |
-| `name` | `VARCHAR(255)` | No | None | - | Commercial entity name (e.g., Maersk Line) |
-| `mode` | `ENUM` | No | None | `'SEA', 'AIR', 'LAND', 'MULTIMODAL'` | Transport mode (`SEA` strictly enforced) |
+| `code` | `VARCHAR(20)` | No | None | Unique Index | Carrier call sign / prefix (e.g., `MAEU`, `GIA`, `JNE`) |
+| `name` | `VARCHAR(255)` | No | None | - | Commercial entity name (e.g., Maersk Line, Garuda Cargo) |
+| `mode` | `ENUM` | No | `'SEA'` | `'SEA', 'AIR', 'ROAD', 'LAND', 'MULTIMODAL'` | Transport mode |
 | `headquarters_country`| `VARCHAR(100)` | Yes | `NULL` | - | Domiciled sovereign country |
 | `contact_email` | `VARCHAR(255)` | Yes | `NULL` | Email | Central operations dispatch email |
 | `website` | `VARCHAR(255)` | Yes | `NULL` | URL | Official public corporate web portal |
@@ -346,17 +434,18 @@ Directory of verified ocean shipping lines.
 ---
 
 ### Table 3: `locations`
-Standardized container terminal seaport directory index.
+Standardized multimodal hub directory (seaports, airports, depots, and border crossings).
 | Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
 |---|---|---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Unique location identifier |
-| `unlocode` | `VARCHAR(10)` | No | None | Unique Index | UN/LOCODE (e.g., `SGSIN`, `NLRTM`, `CNSHA`) |
-| `name` | `VARCHAR(255)` | No | None | - | Port / Terminal name |
+| `unlocode` | `VARCHAR(10)` | Yes | `NULL` | Unique Index | UN/LOCODE (e.g., `SGSIN`, `NLRTM`, `IDJKT`) |
+| `iata_code` | `VARCHAR(10)` | Yes | `NULL` | Index | 3-letter IATA airport code (e.g., `CGK`, `KNO`, `CDG`) |
+| `name` | `VARCHAR(255)` | No | None | - | Hub / Terminal name |
 | `city` | `VARCHAR(100)` | No | None | - | Municipal locality |
 | `country` | `VARCHAR(100)` | No | None | - | Sovereign state name |
 | `country_code` | `CHAR(2)` | No | None | ISO 3166-1 | Two-letter country code |
 | `currency_code` | `CHAR(3)` | No | None | ISO 4217 | Sovereign billing currency code |
-| `type` | `ENUM` | No | `'PORT'` | `'PORT', 'AIRPORT', 'HUB', 'WAREHOUSE'` | Facility categorization |
+| `type` | `ENUM` | No | `'SEAPORT'` | `'SEAPORT', 'AIRPORT', 'DEPOT', 'BORDER', 'PORT', 'HUB', 'WAREHOUSE'` | Facility categorization |
 | `latitude` | `DECIMAL(10,7)`| No | None | - | Latitude coordinate |
 | `longitude` | `DECIMAL(10,7)`| No | None | - | Longitude coordinate |
 | `timezone` | `VARCHAR(100)` | No | None | - | IANA standard timezone identifier |
@@ -368,12 +457,16 @@ Standardized container terminal seaport directory index.
 ---
 
 ### Table 4: `shipments`
-Central maritime waybill record tracking cargo journeys from origin to destination.
+Central multimodal waybill record tracking cargo journeys across Sea, Air, and Road corridors.
 | Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
 |---|---|---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Waybill record ID |
-| `tracking_number` | `VARCHAR(50)` | No | None | Unique Index | Standardized tracking number (`CTG-SEA-...`) |
-| `reference_number`| `VARCHAR(100)` | Yes | `NULL` | Index | Commercial Bill of Lading / Customer reference |
+| `tracking_number` | `VARCHAR(50)` | No | None | Unique Index | Standardized tracking number (`CTG-SEA-...`, `CTG-AIR-...`, `CTG-ROAD-...`) |
+| `transport_mode` | `VARCHAR(10)` | No | `'SEA'` | Index | `SEA`, `AIR`, or `ROAD` |
+| `reference_number`| `VARCHAR(100)` | Yes | `NULL` | Index | Commercial / Customer reference |
+| `container_number` / `bill_of_lading_number` | `VARCHAR(50)` | Yes | `NULL` | Index | Sea freight identifiers (ISO 6346 & B/L) |
+| `awb_number` | `VARCHAR(50)` | Yes | `NULL` | Index | Air freight 11-digit mod-7 IATA Air Waybill |
+| `vehicle_plate` / `cmr_number` | `VARCHAR(50)` | Yes | `NULL` | Index | Road freight identifiers |
 | `customer_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`users.id`) | Consignee customer user |
 | `carrier_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`carriers.id`) | Assigned container ocean carrier |
 | `origin_location_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`locations.id`)| Origin loading seaport |
@@ -508,6 +601,99 @@ In-app notification messages delivered to stakeholders.
 | `read_at` | `DATETIME` | Yes | `NULL` | Index | Timestamp when user viewed notification |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | - | Timestamp dispatched |
 | `updated_at` | `TIMESTAMP` | Yes | `NULL` | - | Modification timestamp |
+
+*(Note: `users` additionally includes `trade_account_status`, `tax_id`, `country_code`, `business_type`, `verified_at`, `verified_by`, and `verification_notes` from migration `2026_12_02_100001_add_b2b_trade_fields_to_users_table`.)*
+
+---
+
+### Table 11: `freight_quotes`
+Customer freight rate quotation requests, deterministic tariff breakdowns, and operator review state.
+| Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
+|---|---|---|---|---|---|
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Quote record identifier |
+| `quote_number` | `VARCHAR(50)` | No | None | Unique Index | Human-readable quote code (`QT-2026-...`) |
+| `customer_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`users.id`) | Requesting shipper user |
+| `origin_location_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`locations.id`) | Origin hub |
+| `destination_location_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`locations.id`) | Destination hub |
+| `carrier_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`carriers.id`) | Optional assigned carrier |
+| `shipment_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`shipments.id`) | Provisioned shipment after payment |
+| `transport_mode` | `VARCHAR(20)` | No | None | Index | `SEA`, `AIR`, or `ROAD` |
+| `cargo_type` | `VARCHAR(50)` | No | None | - | Service type (`FCL`, `LCL`, `REEFER`, `AIR_FREIGHT`, `FTL`) |
+| `commodity_description` | `VARCHAR(255)` | No | None | - | Cargo commodity summary |
+| `hs_code` | `VARCHAR(30)` | Yes | `NULL` | - | Harmonized System tariff code |
+| `packaging` | `VARCHAR(80)` | Yes | `NULL` | - | Packaging specification |
+| `quantity` | `INT UNSIGNED` | No | `1` | - | Package or unit count |
+| `is_hazardous` | `TINYINT(1)` | No | `0` | - | Dangerous goods indicator |
+| `total_weight_kg` | `DECIMAL(12,2)` | No | None | - | Gross cargo weight (kg) |
+| `total_volume_cbm` | `DECIMAL(10,2)` | No | None | - | Cargo volume (cbm) |
+| `declared_value` | `DECIMAL(15,2)` | No | `0.00` | - | Declared cargo value |
+| `currency_code` | `VARCHAR(3)` | No | `'USD'` | ISO 4217 | Quote billing currency |
+| `desired_departure_date` | `DATE` | No | None | - | Target departure date |
+| `estimated_transit_days` | `SMALLINT UNSIGNED` | No | `7` | - | Estimated transit duration |
+| `distance_km` | `DECIMAL(10,2)` | No | `0.00` | - | Haversine corridor distance |
+| `base_freight_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Base freight tariff component |
+| `insurance_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Transit insurance charge |
+| `customs_handling_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Customs & documentation charge |
+| `hazmat_surcharge_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Dangerous goods surcharge |
+| `discount_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Verified B2B trade discount |
+| `total_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Total quoted amount |
+| `tariff_breakdown` | `JSON` | Yes | `NULL` | - | Deterministic tariff calculation metadata |
+| `incoterms` | `VARCHAR(20)` | No | `'FOB'` | - | Commercial delivery terms (`FOB`, `CIF`, `EXW`, `DDP`, `CFR`) |
+| `status` | `VARCHAR(30)` | No | `'SUBMITTED'` | Index | `SUBMITTED`, `APPROVED`, `REJECTED`, `CONVERTED` |
+| `reviewed_by` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`users.id`) | Reviewing operator/admin |
+| `reviewed_at` | `TIMESTAMP` | Yes | `NULL` | - | Review timestamp |
+| `valid_until` | `TIMESTAMP` | Yes | `NULL` | - | Quote expiry timestamp |
+| `created_at` / `updated_at` | `TIMESTAMP` | Yes | `NULL` | - | Record timestamps |
+
+---
+
+### Table 12: `invoices`
+Commercial freight invoices and official receipts linked to approved quotes or shipments.
+| Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
+|---|---|---|---|---|---|
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Invoice identifier |
+| `invoice_number` | `VARCHAR(50)` | No | None | Unique Index | Invoice number (`INV-2026-...`) |
+| `receipt_number` | `VARCHAR(50)` | Yes | `NULL` | Unique | Paid receipt number (`RCP-2026-...`) |
+| `customer_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`users.id`) | Billed customer |
+| `freight_quote_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`freight_quotes.id`) | Source quotation |
+| `shipment_id` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`shipments.id`) | Linked shipment |
+| `issued_by` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`users.id`) | Issuing operator/admin |
+| `currency_code` | `VARCHAR(3)` | No | `'USD'` | ISO 4217 | Invoice currency |
+| `incoterms` | `VARCHAR(20)` | No | `'FOB'` | - | Applicable Incoterms |
+| `subtotal_amount` / `tax_amount` / `total_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Invoice financial totals |
+| `usd_equivalent_amount` | `DECIMAL(15,2)` | No | `0.00` | - | Normalized USD equivalent |
+| `idr_equivalent_amount` | `DECIMAL(18,2)` | No | `0.00` | - | Normalized IDR equivalent |
+| `exchange_rate_snapshot` | `JSON` | Yes | `NULL` | - | FX rates captured at issuance |
+| `line_items` | `JSON` | No | None | - | Itemized freight, insurance, and customs charges |
+| `status` | `VARCHAR(30)` | No | `'ISSUED'` | Index | `ISSUED`, `PAID`, `VOID` |
+| `due_date` | `DATE` | No | None | - | Payment due date |
+| `paid_at` | `TIMESTAMP` | Yes | `NULL` | - | Settlement timestamp |
+| `paid_gateway` / `paid_reference` | `VARCHAR` | Yes | `NULL` | - | Settling gateway & reference |
+| `created_at` / `updated_at` | `TIMESTAMP` | Yes | `NULL` | - | Record timestamps |
+
+---
+
+### Table 13: `payment_transactions`
+Sandbox settlement attempts and cryptographically verified webhook callbacks for commercial invoices.
+| Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
+|---|---|---|---|---|---|
+| `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Transaction identifier |
+| `invoice_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`invoices.id`) | Parent invoice |
+| `customer_id` | `BIGINT UNSIGNED` | No | None | Foreign Key (`users.id`) | Paying customer |
+| `transaction_reference` | `VARCHAR(120)` | No | None | Unique Index | Internal payment reference |
+| `gateway` | `VARCHAR(30)` | No | None | Index | `stripe` or `midtrans` |
+| `gateway_mode` | `VARCHAR(30)` | No | `'LOCAL_SANDBOX'` | - | Sandbox execution mode |
+| `gateway_session_id` / `gateway_transaction_id` | `VARCHAR(191)` | Yes | `NULL` | Index | Gateway session and charge IDs |
+| `idempotency_key` | `VARCHAR(191)` | No | None | Unique | Replay-protection key |
+| `payment_method_type` | `VARCHAR(60)` | Yes | `NULL` | - | e.g., `card`, `bca_va` |
+| `settlement_currency` / `settlement_amount` | `VARCHAR(3)` / `DECIMAL(18,2)` | No | None | - | Gateway settlement currency & amount |
+| `fx_rate_used` | `DECIMAL(18,6)` | No | `1` | - | FX multiplier applied at checkout |
+| `checkout_url` | `TEXT` | Yes | `NULL` | - | Sandbox checkout redirect URL |
+| `status` | `VARCHAR(30)` | No | `'PENDING'` | Index | `PENDING`, `SUCCEEDED`, `FAILED` |
+| `signature_verified` | `TINYINT(1)` | No | `0` | - | Webhook signature verification flag |
+| `gateway_payload` | `JSON` | Yes | `NULL` | - | Verified webhook payload snapshot |
+| `paid_at` | `TIMESTAMP` | Yes | `NULL` | - | Completion timestamp |
+| `created_at` / `updated_at` | `TIMESTAMP` | Yes | `NULL` | - | Record timestamps |
 
 ---
 
@@ -653,35 +839,48 @@ All API endpoints are prefixed with `/api` (except the root `/up` healthcheck) a
 | `POST` | `/api/shipments/{shipment}/exceptions`| `auth:sanctum`, `role:admin,operator` | Admin, Operator | Log operational exception (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, etc.). |
 | `PATCH` | `/api/exceptions/{exception}` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Update exception resolution lifecycle (`INVESTIGATING`, `RESOLVED`) with resolution notes. |
 | `GET` | `/api/carriers` | `auth:sanctum` | Authenticated | Retrieve directory of active ocean container carriers. |
-| `POST` | `/api/carriers` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Register a new ocean shipping line. |
-| `GET` | `/api/locations` | `auth:sanctum` | Authenticated | Retrieve container seaport directory with UN/LOCODE, coordinates, and timezones. |
-| `POST` | `/api/locations` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Register a new container seaport terminal facility. |
+| `POST` | `/api/carriers` | `auth:sanctum`, `role:admin` | Admin only | Register a new multimodal carrier (`SEA`, `AIR`, `ROAD`). |
+| `GET` | `/api/locations` | `auth:sanctum` | Authenticated | Retrieve multimodal hub directory with UN/LOCODE, IATA code, coordinates, and timezones. |
+| `POST` | `/api/locations` | `auth:sanctum`, `role:admin` | Admin only | Register a new seaport, airport, depot, or border checkpoint facility. |
+| `PATCH` | `/api/user/trade-profile` | `auth:sanctum` | Authenticated | Update B2B company profile, tax ID, country code, and preferred currency. |
+| `POST` | `/api/quotes/estimate` | `auth:sanctum` | Authenticated | Calculate deterministic freight tariff breakdown for a proposed corridor. |
+| `GET` | `/api/quotes` | `auth:sanctum` | Policy-Scoped | List freight quotations (customers see own quotes only). |
+| `POST` | `/api/quotes` | `auth:sanctum` | Authenticated | Submit a freight quotation request. |
+| `GET` | `/api/quotes/{quote}` | `auth:sanctum` | Policy-Scoped | Retrieve detailed quote breakdown and tariff lines. |
+| `POST` | `/api/quotes/{quote}/approve` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Approve submitted quote and issue commercial invoice. |
+| `POST` | `/api/quotes/{quote}/reject` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Reject quote with documented reason. |
+| `GET` | `/api/invoices` | `auth:sanctum` | Policy-Scoped | List commercial invoices (scoped to customer for customer role). |
+| `GET` | `/api/invoices/{invoice}` | `auth:sanctum` | Policy-Scoped | Retrieve invoice totals, line items, and payment transactions. |
+| `POST` | `/api/shipments/{shipment}/invoices` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Issue commercial invoice for an existing shipment. |
+| `POST` | `/api/invoices/{invoice}/checkout` | `auth:sanctum` | Policy-Scoped | Initiate sandbox Stripe or Midtrans checkout transaction. |
+| `POST` | `/api/webhooks/stripe` | `throttle:60,1` (Signed) | Payment Webhook | Cryptographically verified Stripe webhook (`Stripe-Signature`) settling invoice & booking shipment. |
+| `POST` | `/api/webhooks/midtrans` | `throttle:60,1` (Signed) | Payment Webhook | Cryptographically verified Midtrans webhook (SHA-512 `signature_key`) settling invoice. |
 | `GET` | `/api/currency/currencies` | None | Public | List supported sovereign currencies with symbols, names, and codes. |
 | `GET\|POST`| `/api/currency/convert` | None | Public | Live multi-currency conversion with rate multiplier and source attribution. |
 | `GET` | `/api/currency/history` | None | Public | 30-day historical ECB reference rates time-series for currency pair. |
-| `GET` | `/api/integrations/weather` | `auth:sanctum` | Authenticated | Live Open-Meteo atmospheric and marine wave telemetry by port coordinates. |
+| `GET` | `/api/integrations/weather` | `auth:sanctum` | Authenticated | Live Open-Meteo atmospheric and marine wave telemetry by coordinates. |
 | `GET` | `/api/integrations/currency` | `auth:sanctum` | Authenticated | Cached spot exchange rate matrix against USD base. |
-| `GET` | `/api/integrations/news` | `auth:sanctum` | Authenticated | Maritime logistics bulletins syndicated from verified RSS maritime sources. |
+| `GET` | `/api/integrations/news` | `auth:sanctum` | Authenticated | Multimodal freight logistics bulletins syndicated from verified RSS feeds. |
 
 ---
 
 ## 7. System Boundaries, Limitations & Anti-Slop Adherence
 
-### 7.1 Pure Maritime Focus
-In alignment with strict domain modeling, CargoTrace represents **100% ocean container shipping**. All references to air cargo or road hauling have been removed from the active operational domain. All carriers represent premier global shipping lines (Maersk, MSC, CMA CGM, COSCO, Hapag-Lloyd, ONE) and all location checkpoints are recognized UN/LOCODE container seaports.
+### 7.1 Multimodal Sea, Air & Road Operations Scope
+CargoTrace (Nusa Freight) supports **three primary transport modes** across global logistics corridors: **SEA** (ISO 6346 containers & Bill of Lading across UN/LOCODE seaports), **AIR** (mod-7 11-digit IATA Air Waybills across IATA cargo airports), and **ROAD** (vehicle plates & CMR consignment notes across regional depots and border crossings). Commercial quotations, invoicing, and Stripe/Midtrans checkout operate strictly in **local sandbox mode** with cryptographic webhook verification for academic demonstration.
 
 ### 7.2 Academic Truthfulness & Telemetry Provenance
-CargoTrace does not claim real-time satellite AIS tracking or artificial intelligence predictions. Checkpoint events are recorded through verified operator entry, and schedule variances are computed using deterministic mathematical formulas. External APIs feature explicit provenance badges:
+CargoTrace does not claim real-time satellite AIS tracking or artificial intelligence predictions. Checkpoint events are recorded through verified operator entry, and schedule variances are computed using deterministic mathematical formulas (per-mode thresholds: AIR 3h/12h, ROAD 6h/24h, SEA 12h/48h). External APIs feature explicit provenance badges:
 - `LIVE`: Verified HTTP 200 payload directly from upstream third-party API.
-- `CACHED`: Redis/File-cached response within 15-minute TTL to respect upstream rate limits.
+- `CACHED`: Cache-stored response within TTL to respect upstream rate limits.
 - `SIMULATED`: Deterministic offline fallback triggered if the network is disconnected or third-party quota is exhausted.
 
-### 7.3 Dual Theme Engine & Zero Visual Slop
-- Complies with WCAG AA contrast standards across both Dark and Light modes.
-- Light Mode: `#F1F5F9` background, `#FFFFFF` cards, `#0F172A` text, `#475569` secondary text.
-- Dark Mode: `#050811` background, `#0B1222` cards, `#F8FAFC` text, `#94A3B8` secondary text.
-- Tile Layer Dynamic Swapping: CartoDB Positron for light mode, CartoDB Dark Matter for dark mode.
-- Zero-flicker inline script in `<head>` ensures theme is applied before page rendering.
+### 7.3 Curated Warm Stone & Deep Obsidian Editorial Design System
+- Single curated editorial palette compliant with WCAG AA contrast standards (`DESIGN.md`):
+  - Light workspace & editorial bands: Warm Stone `#F3F1EC`, elevated `#FAF8F4`, crisp white cards `#FFFFFF`, primary ink `#141413`, secondary `#4A4843`.
+  - Dark stage & sidebar: Deep Obsidian `#141413` / `#0F0F0E`, surface `#1C1B19`, primary light text `#F3F1EC`, secondary `#B5B0A6`.
+  - Accent: Warm Spice Amber `#9A4E1C` (light) / `#D4914A` (dark).
+- Geospatial Cartography: Illuminated NASA Blue Marble 3D WebGL Globe (`earth-blue-marble.jpg`) and Warm Daylight OpenStreetMap 2D Leaflet cartography (`#B9CDD7` ocean canvas) with high-contrast route polylines.
 
 ---
 
@@ -690,17 +889,17 @@ CargoTrace does not claim real-time satellite AIS tracking or artificial intelli
 | Service / Library | Version / Source | License / Provider | Purpose in CargoTrace |
 |---|---|---|---|
 | **Laravel Framework** | 13.x | MIT License | Full-stack PHP framework, ORM, Service Container, Sanctum API auth |
-| **Tailwind CSS** | v4.0 | MIT License | Utility-first CSS styling and custom theme variant engine |
-| **Leaflet.js** | 1.9.4 | BSD 2-Clause | Interactive geospatial seaport mapping and Quadratic Bezier maritime arcs |
-| **OpenStreetMap Tiles** | Standard Tile Server | ODbL / OpenStreetMap | Base cartography tiles rendered with theme adaptability |
-| **Chart.js** | 4.4 | MIT License | Responsive container lifecycle doughnut and delivery timeline graphs |
-| **Globe.gl / Three.js** | Latest | MIT License | Interactive 3D WebGL Maritime Route Globe with local NASA textures |
+| **Tailwind CSS** | v4.0 | MIT License | Utility-first CSS styling and curated editorial design tokens |
+| **Leaflet.js** | 1.9.4 | BSD 2-Clause | Interactive geospatial mapping and Great-Circle geodesic arcs |
+| **OpenStreetMap Tiles** | Standard Tile Server | ODbL / OpenStreetMap | Warm daylight base cartography tiles with required attribution |
+| **Chart.js** | 4.6 | MIT License | Responsive consignment lifecycle, mode mix, and 30-day FX charts |
+| **Globe.gl / Three.js** | 2.46 / 0.187 | MIT License | Illuminated 3D WebGL Freight Route Globe with local NASA textures |
 | **Open-Meteo Weather & Marine API** | Latest | CC BY 4.0 | Live atmospheric conditions and oceanic wave height observations |
 | **ExchangeRate-API & Frankfurter** | Open Access | open.er-api.com / ECB | Multi-currency FX conversion and 30-day historical ECB time-series |
-| **Maritime RSS News Feeds** | Active Feeds | Editorial Syndication | Headlines and excerpts from gCaptain, Maritime Executive, Splash247, etc. |
-| **OpenStreetMap Nominatim** | Latest | ODbL | Geocoding fallback for port coordinates |
+| **Multimodal Freight RSS Feeds** | Active Feeds | Editorial Syndication | Sea, Air, and Road logistics headlines (gCaptain, Air Cargo News, FreightWaves, etc.) |
+| **OpenStreetMap Nominatim** | Latest | ODbL | Geocoding fallback for hub coordinates |
 | **Anti-Slop Design Community** | Latest | Open Source | Human-centric interface design guidelines (`.claude/skills/anti-slop/antislop.md`) |
-| **Cinematic Maritime Photography** | Unsplash | Unsplash License | Twilight container terminal (`bg-dark.webp`) & daytime port (`hero-light.webp`) |
+| **Pexels & Unsplash Cargo Photography** | Pexels / Unsplash | Pexels & Unsplash Licenses | Pexels: Matthis Volquardsen (`corridor-sea.jpg`), Brett Sayles (`corridor-air.jpg`), Defrino Maasy (`corridor-road.jpg`), Lucas Agustín (`closing-multimodal-port.jpg`); Unsplash (`bg-dark.webp`, `hero-light.webp`) |
 
 ---
 

@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "c7a84092-261e-4ee2-bb20-cargotrace2026",
 		"name": "CargoTrace REST API Collection",
-		"description": "Comprehensive Postman API Collection for CargoTrace: Global Multimodal Freight Visibility & Tracking Platform.\n\nFeatures:\n- Laravel Sanctum Bearer Token Authentication\n- Role-Based Access Control (Admin, Operator, Customer)\n- Shipment & Container Lifecycle (CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED)\n- Milestones & Tracking Checkpoints with Weather Telemetry\n- Operational Exceptions & Escalations\n- Locations: Seaports (UN/LOCODE), Airports (IATA), and Depots/Borders (Internal codes)\n- External Integrations (OpenWeatherMap, Open Exchange Rates, NewsData.io)",
+		"description": "Comprehensive Postman API Collection for CargoTrace (Nusa Freight): Global Multimodal Freight Visibility & Commercial Billing Platform.\n\nFeatures:\n- Laravel Sanctum Bearer Token Authentication & B2B KYB Trade Profile\n- Role-Based Access Control (Admin, Operator, Customer)\n- Multimodal Shipment Lifecycle (SEA, AIR, ROAD: CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED)\n- Milestones & Tracking Checkpoints with Weather Telemetry\n- Operational Exceptions & Escalations\n- Locations: Seaports (UN/LOCODE), Airports (IATA), and Depots/Borders\n- Freight Quotations, Commercial Invoices & Signed Stripe/Midtrans Sandbox Webhooks\n- External Integrations (Open-Meteo, ExchangeRate-API / Frankfurter, Multimodal RSS)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"auth": {
@@ -33,6 +33,16 @@
 		},
 		{
 			"key": "exception_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "quote_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "invoice_id",
 			"value": "1",
 			"type": "string"
 		}
@@ -253,6 +263,39 @@
 							]
 						},
 						"description": "Retrieves the authenticated user profile, assigned role, and preferred currency."
+					},
+					"response": []
+				},
+				{
+					"name": "Update B2B Trade Profile (KYB)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"company_name\": \"PT Nusantara Global Logistik\",\n    \"tax_id\": \"ID-NPWP-02.415.678.9-121.000\",\n    \"country_code\": \"ID\",\n    \"business_type\": \"Manufacturer / Exporter\",\n    \"phone\": \"+62-21-555-4321\",\n    \"preferred_currency\": \"USD\",\n    \"submit_verification\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/user/trade-profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"trade-profile"
+							]
+						},
+						"description": "Updates authenticated user's B2B KYB company details and optionally submits for Admin verification."
 					},
 					"response": []
 				},
@@ -662,7 +705,7 @@
 			"name": "5. Master Data",
 			"item": [
 				{
-					"name": "List Ocean Carriers",
+					"name": "List Multimodal Carriers",
 					"request": {
 						"method": "GET",
 						"header": [
@@ -686,7 +729,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Ocean Carrier (Admin Only)",
+					"name": "Create Multimodal Carrier (Admin Only)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -718,7 +761,7 @@
 					"response": []
 				},
 				{
-					"name": "List Port Locations",
+					"name": "List Hub Locations",
 					"request": {
 						"method": "GET",
 						"header": [
@@ -742,7 +785,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Port Location (Admin Only)",
+					"name": "Create Hub Location (Admin Only)",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -1059,6 +1102,391 @@
 							]
 						},
 						"description": "Production healthcheck endpoint returning HTTP 200 when application runtime is healthy."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. Freight Quotations",
+			"item": [
+				{
+					"name": "Estimate Freight Tariff",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transport_mode\": \"SEA\",\n    \"origin_location_id\": 1,\n    \"destination_location_id\": 3,\n    \"cargo_type\": \"FCL\",\n    \"total_weight_kg\": 12500,\n    \"total_volume_cbm\": 28.0,\n    \"declared_value\": 94000,\n    \"currency_code\": \"USD\",\n    \"is_hazardous\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quotes/estimate",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes",
+								"estimate"
+							]
+						},
+						"description": "Calculates deterministic freight tariff breakdown for a proposed multimodal corridor."
+					},
+					"response": []
+				},
+				{
+					"name": "List Freight Quotes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/quotes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes"
+							]
+						},
+						"description": "Lists freight quotations (customers scoped to their own quotes)."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Freight Quote",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transport_mode\": \"SEA\",\n    \"origin_location_id\": 1,\n    \"destination_location_id\": 3,\n    \"cargo_type\": \"FCL\",\n    \"commodity_description\": \"Palletized Power Inverters & Control Units (20ft FCL)\",\n    \"hs_code\": \"8504.40\",\n    \"packaging\": \"ISPM-15 Euro Pallets\",\n    \"quantity\": 18,\n    \"is_hazardous\": false,\n    \"total_weight_kg\": 12500,\n    \"total_volume_cbm\": 28.0,\n    \"declared_value\": 94000,\n    \"currency_code\": \"USD\",\n    \"incoterms\": \"CIF\",\n    \"desired_departure_date\": \"2026-12-20\",\n    \"customer_notes\": \"Requires packing list and commercial invoice upon approval.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quotes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes"
+							]
+						},
+						"description": "Submits a new multimodal freight quotation request."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Freight Quote Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/quotes/{{quote_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes",
+								"{{quote_id}}"
+							]
+						},
+						"description": "Retrieves full freight quotation breakdown and tariff details."
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Freight Quote (Admin / Operator)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"carrier_id\": 1,\n    \"incoterms\": \"CIF\",\n    \"discount_amount\": 0,\n    \"operator_notes\": \"Space allocated on next weekly sailing.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quotes/{{quote_id}}/approve",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes",
+								"{{quote_id}}",
+								"approve"
+							]
+						},
+						"description": "Approves a SUBMITTED freight quote and automatically issues an ISSUED Commercial Invoice."
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Freight Quote (Admin / Operator)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rejection_reason\": \"Selected departure window currently at full vessel capacity.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quotes/{{quote_id}}/reject",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"quotes",
+								"{{quote_id}}",
+								"reject"
+							]
+						},
+						"description": "Declines a freight quotation with a documented operator reason."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "9. Commercial Invoices & Webhooks",
+			"item": [
+				{
+					"name": "List Commercial Invoices",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/invoices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"invoices"
+							]
+						},
+						"description": "Lists commercial invoices (role-scoped via InvoicePolicy)."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Invoice Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/invoices/{{invoice_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"invoices",
+								"{{invoice_id}}"
+							]
+						},
+						"description": "Retrieves commercial invoice line items, FX equivalents, and payment transactions."
+					},
+					"response": []
+				},
+				{
+					"name": "Issue Invoice for Shipment (Admin / Operator)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"currency_code\": \"USD\",\n    \"incoterms\": \"FOB\",\n    \"base_freight_amount\": 2500,\n    \"notes\": \"Standard commercial freight billing.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/shipments/{{shipment_id}}/invoices",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"shipments",
+								"{{shipment_id}}",
+								"invoices"
+							]
+						},
+						"description": "Issues an itemized Commercial Invoice linked to an existing shipment."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Invoice Checkout (Stripe / Midtrans Sandbox)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"gateway\": \"STRIPE\",\n    \"payment_method\": \"card\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/invoices/{{invoice_id}}/checkout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"invoices",
+								"{{invoice_id}}",
+								"checkout"
+							]
+						},
+						"description": "Initiates a sandbox Stripe or Midtrans checkout session for an ISSUED invoice."
+					},
+					"response": []
+				},
+				{
+					"name": "Stripe Signed Webhook",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Stripe-Signature",
+								"value": "t=1700000000,v1=replace_with_hmac_signature"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"checkout.session.completed\",\n    \"data\": {\n        \"object\": {\n            \"id\": \"cs_sandbox_example\",\n            \"payment_intent\": \"pi_sandbox_example\",\n            \"metadata\": {\n                \"transaction_reference\": \"NUSA-STR-EXAMPLE\"\n            }\n        }\n    }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhooks/stripe",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhooks",
+								"stripe"
+							]
+						},
+						"description": "Stateless Stripe webhook endpoint verified via HMAC-SHA256 Stripe-Signature header."
+					},
+					"response": []
+				},
+				{
+					"name": "Midtrans Signed Webhook",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"order_id\": \"NUSA-MID-EXAMPLE\",\n    \"status_code\": \"200\",\n    \"gross_amount\": \"36400000.00\",\n    \"transaction_status\": \"settlement\",\n    \"payment_type\": \"bca_va\",\n    \"transaction_id\": \"mid-sbx-tx-001\",\n    \"signature_key\": \"replace_with_sha512_signature\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/webhooks/midtrans",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"webhooks",
+								"midtrans"
+							]
+						},
+						"description": "Stateless Midtrans webhook endpoint verified via SHA-512 signature_key."
 					},
 					"response": []
 				}

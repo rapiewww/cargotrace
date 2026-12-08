@@ -15,24 +15,25 @@
 ---
 
 ## 1. Quick Links to Project Artifacts
-- **[Comprehensive Technical Documentation (EN)](docs/TECHNICAL_DOCUMENTATION.md)**: Full architecture breakdown, 10-table data dictionary, Mermaid ERD with cardinalities, deterministic delay engine specifications, and scenario walkthroughs.
-- **[UI Architecture & Design Notes (EN)](docs/ui-notes.md)**: Design system tokens, dual-theme implementation, responsive sidebar navigation, and client-side module reference.
-- **[Postman API Collection v2.1](docs/CargoTrace.postman_collection.json)**: Complete Sanctum REST API collection covering authentication, waybill lifecycle, tracking checkpoints, operational exceptions, master data, and external telemetry with pre-request token scripts.
+- **[Comprehensive Technical Documentation (EN)](docs/TECHNICAL_DOCUMENTATION.md)**: Full architecture breakdown, 13-table data dictionary, Mermaid ERD with cardinalities, deterministic delay engine specifications, commercial billing module, and scenario walkthroughs.
+- **[UI Architecture & Design Notes (EN)](docs/ui-notes.md)**: Curated editorial palette tokens, typography (Fraunces, Inter, JetBrains Mono), responsive sidebar navigation, and client-side module reference.
+- **[Postman API Collection v2.1](docs/CargoTrace.postman_collection.json)**: Complete Sanctum REST API collection covering authentication, B2B KYB profile, waybill lifecycle, tracking checkpoints, operational exceptions, master data, external telemetry, freight quotations, commercial invoices, and payment webhooks.
 - **[Continuous Integration Workflow](.github/workflows/ci.yml)**: Automated GitHub Actions pipeline verifying migrations, asset compilation, and Pest test suite execution.
 
 ---
 
 ## 2. Problem Statement & System Overview
 
-Exporting Indonesian spices and essential oils worldwide spans ocean container lines, air cargo freighters, and regional road hauliers, yet shipment visibility remains fragmented across heterogeneous carrier portals and handover hubs. Shippers face critical visibility barriers:
+International freight operations span ocean container lines, air cargo freighters, and regional road hauliers, yet shipment visibility remains fragmented across heterogeneous carrier portals and handover hubs. Shippers and logistics teams face critical visibility barriers:
 - **Blind Transits & Unannounced Schedule Deviations:** Weather events, customs inspections, flight offloads, and border queues cause unannounced delays without automated customer notifications.
-- **Cross-Border Multi-Currency Friction:** Consignments are invoiced in divergent currencies (USD, EUR, INR, IDR), hindering consolidated portfolio valuation.
-- **Multi-Tenant Data Privacy:** Consignees require full operational visibility into their consignments without accessing proprietary pricing or trade lanes of competing shippers.
+- **Cross-Border Multi-Currency & Billing Friction:** Consignments and freight quotations span divergent currencies (USD, EUR, INR, IDR, SGD), hindering consolidated portfolio valuation and settlement.
+- **Multi-Tenant Data Privacy:** Consignees require full operational visibility into their consignments and invoices without accessing proprietary pricing or trade lanes of competing shippers.
 
-**CargoTrace** solves these problems with a multimodal freight visibility platform featuring:
-- **Multimodal Spice Freight Domain:** Tracks sea containers (ISO 6346 & B/L across UN/LOCODE seaports), air cargo (11-digit mod-7 AWB across IATA airports), and road haulage (vehicle plate & CMR across depots and borders) for nutmeg, cloves, cinnamon, pepper, ginger, and patchouli oil.
+**CargoTrace (Nusa Freight)** solves these problems with a global multimodal freight visibility and logistics operations platform featuring:
+- **Multimodal Sea, Air & Road Freight Domain:** Tracks sea containers (ISO 6346 & B/L across UN/LOCODE seaports), air cargo (11-digit mod-7 AWB across IATA airports), and road haulage (vehicle plate & CMR across depots and borders) for general containerized cargo, industrial equipment, electronics, cold-chain goods, and bulk commodities.
 - **Per-Mode Deterministic Delay & ETA Engine:** Rigorous, reproducible schedule variance calculation (AIR 3h/12h, ROAD 6h/24h, SEA 12h/48h) with automated customer alerts.
-- **Dual-Theme Enterprise UI (Light & Dark Mode):** Zero-flicker CSS custom property engine with dynamic OpenStreetMap tile filter synchronization.
+- **B2B KYB Onboarding, Freight Quotations & Invoicing:** Verified shipper trade profile onboarding, distance-and-mode freight rate estimation, operator quote approval, commercial PDF invoicing, and Stripe/Midtrans sandbox webhook settlement.
+- **Curated Warm Stone & Deep Obsidian Editorial UI:** Single curated design system (`#F3F1EC` workspace, `#141413` sidebar and stage, `#9A4E1C`/`#D4914A` accent) paired with an illuminated NASA Blue Marble 3D Globe and Warm Daylight OpenStreetMap 2D cartography.
 - **Responsive Grouped Sidebar:** Grouped operations, intelligence (Location Weather, Currency FX, Freight News), master data, and administration navigation with an icon rail collapse mode (`w-20` / `w-64`).
 - **Multi-Tenant Role-Based Access Control (RBAC):** Distinct permission boundaries and automated query scoping for `admin`, `operator`, and `customer` personas.
 - **Truthful Telemetry Provenance:** Explicit provenance badges (`LIVE`, `CACHED`, or `SIMULATED`) and context-only external feeds (`context only, not a delay prediction`).
@@ -58,6 +59,12 @@ graph TD
         EtaService[EtaService]
         TrackingService[TrackingService]
         ExceptionService[ExceptionService]
+        FreeTimeService[FreeTimeService]
+        AnalyticsService[AnalyticsService]
+        ShipmentCsvImportService[ShipmentCsvImportService]
+        FreightQuotationService[FreightQuotationService]
+        InvoiceService[InvoiceService]
+        PaymentGatewayService[PaymentGatewayService]
         WeatherService[WeatherService]
         CurrencyService[CurrencyService]
         MaritimeNewsService[MaritimeNewsService]
@@ -67,6 +74,12 @@ graph TD
     ShipmentService --> Database[(MySQL 8.4)]
     TrackingService --> Database
     ExceptionService --> Database
+    FreeTimeService --> Database
+    AnalyticsService --> Database
+    ShipmentCsvImportService --> Database
+    FreightQuotationService --> Database
+    InvoiceService --> Database
+    PaymentGatewayService --> Database
     AuditService --> Database
     EtaService --> Database
 
@@ -76,24 +89,34 @@ graph TD
 
     WeatherService -.-> OpenMeteo[Open-Meteo Weather & Marine API]
     CurrencyService -.-> OpenERAPI[ExchangeRate-API / Frankfurter]
-    MaritimeNewsService -.-> NewsRSS[gCaptain & Maritime Exec RSS]
+    MaritimeNewsService -.-> NewsRSS[Multimodal Freight RSS Feeds]
 ```
 
-### Entity Relationship Diagram (Summary)
+### Entity Relationship Diagram (Summary, 13 Application Tables)
 ```mermaid
 erDiagram
     users ||--o{ shipments : "consigns / receives"
     users ||--o{ notifications : "receives"
     users ||--o{ audit_logs : "triggers"
+    users ||--o{ freight_quotes : "requests / reviews"
+    users ||--o{ invoices : "billed / issues"
+    users ||--o{ payment_transactions : "settles"
     carriers ||--o{ shipments : "hauls"
+    carriers ||--o{ freight_quotes : "quoted for"
     locations ||--o{ shipments : "origin / destination / current"
     locations ||--o{ tracking_events : "occurs at"
+    locations ||--o{ freight_quotes : "origin / destination"
     shipments ||--o{ shipment_items : "contains"
     shipments ||--o{ tracking_events : "chronicles"
     shipments ||--o{ shipment_exceptions : "encounters"
     shipments ||--o{ notifications : "generates"
+    shipments ||--o{ freight_quotes : "converted from"
+    shipments ||--o{ invoices : "billed on"
+    freight_quotes ||--o| invoices : "generates"
+    invoices ||--o{ payment_transactions : "settled via"
+    settings ||--o{ shipments : "configures thresholds"
 ```
-*(For complete ERD details and data dictionary for all 10 tables, refer to [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)).*
+*(For complete ERD details and data dictionary for all 13 tables, refer to [Technical Documentation](docs/TECHNICAL_DOCUMENTATION.md)).*
 
 ---
 
@@ -103,11 +126,11 @@ erDiagram
 |---|---|---|
 | **Backend Framework** | Laravel 13.x (PHP 8.3+) | Full-stack MVC architecture, Service layer, Sanctum API auth, Pest tests |
 | **Database** | MySQL 8.4 (InnoDB) / SQLite (in-memory tests) | Relational persistence, transactional data integrity |
-| **Frontend Styling** | Tailwind CSS v4 via `@tailwindcss/vite` | Semantic CSS custom property dual-theme engine (`data-theme="dark"` / `light`) |
-| **Geospatial Mapping** | Leaflet.js v1.9.4 | OpenStreetMap tiles (`tile.openstreetmap.org`) with custom dark inversion CSS filters |
-| **3D Route Globe** | Globe.gl / Three.js | WebGL interactive 3D global container trade lane visualization with local textures |
-| **Data Analytics** | Chart.js v4.4 | Responsive container lifecycle doughnut, carrier volume, and 30-day FX trend charts |
-| **Typography** | Inter & JetBrains Mono | High-legibility sans-serif and tabular monospace fonts bundled via Vite |
+| **Frontend Styling** | Tailwind CSS v4 via `@tailwindcss/vite` | Curated Warm Stone (`#F3F1EC`) & Deep Obsidian (`#141413`) editorial tokens |
+| **Geospatial Mapping** | Leaflet.js v1.9.4 | Warm daylight OpenStreetMap tiles (`tile.openstreetmap.org`) with high-contrast multimodal polylines |
+| **3D Route Globe** | Globe.gl v2.46 / Three.js v0.187 | Illuminated WebGL 3D global freight corridor globe with self-hosted NASA Blue Marble textures |
+| **Data Analytics** | Chart.js v4.6 | Responsive consignment lifecycle, mode breakdown, and 30-day FX trend charts |
+| **Typography** | Fraunces, Inter & JetBrains Mono | Display editorial headlines, calm interface copy, and tabular monospace freight identifiers |
 
 ### Keyless External Services & Attributions
 
@@ -161,7 +184,19 @@ All live third-party services in CargoTrace operate keyless without requiring AP
 | `POST` | `/api/locations` | Admin | Register location checkpoint | Body: unlocode, iata_code, name, city, country, type |
 | `GET` | `/api/integrations/weather` | Sanctum | Live Open-Meteo marine telemetry | Coordinates or port UN/LOCODE |
 | `GET` | `/api/integrations/currency` | Sanctum | Spot FX rates (ExchangeRate-API) | Base USD spot rate snapshot |
-| `GET` | `/api/integrations/news` | Sanctum | Maritime logistics RSS news feeds | Filterable by feed source |
+| `GET` | `/api/integrations/news` | Sanctum | Multimodal freight RSS news feeds | Filterable by feed source or mode |
+| `PATCH` | `/api/user/trade-profile` | Sanctum | Update B2B KYB company & tax details | Body: company_name, tax_id, country_code, business_type, preferred_currency |
+| `POST` | `/api/quotes/estimate` | Sanctum | Calculate deterministic freight tariff | Body: transport_mode, cargo_type, origin_location_id, destination_location_id, weight, volume |
+| `GET/POST` | `/api/quotes` | Sanctum | List or submit freight quotation | Role-scoped; customers create quotes for own account |
+| `GET` | `/api/quotes/{quote}` | Sanctum | Show freight quote breakdown | Policy-scoped (`FreightQuotePolicy`) |
+| `POST` | `/api/quotes/{quote}/approve` | Admin, Operator | Approve quote & issue commercial invoice | Transitions SUBMITTED &rarr; APPROVED and creates Invoice |
+| `POST` | `/api/quotes/{quote}/reject` | Admin, Operator | Reject freight quotation | Requires rejection_reason |
+| `GET` | `/api/invoices` | Sanctum | List commercial invoices | Role-scoped (`InvoicePolicy`) |
+| `GET` | `/api/invoices/{invoice}` | Sanctum | Show invoice & settlement transactions | Policy-scoped |
+| `POST` | `/api/shipments/{shipment}/invoices` | Admin, Operator | Issue commercial invoice for shipment | Generates itemized invoice with USD/IDR equivalents |
+| `POST` | `/api/invoices/{invoice}/checkout` | Sanctum | Initiate sandbox Stripe or Midtrans checkout | Gateway: `stripe` or `midtrans` |
+| `POST` | `/api/webhooks/stripe` | Signed Webhook | Settle Stripe payment & confirm booking | HMAC signature verified (`Stripe-Signature`) |
+| `POST` | `/api/webhooks/midtrans` | Signed Webhook | Settle Midtrans payment & confirm booking | SHA-512 `signature_key` verified |
 
 ---
 
@@ -246,8 +281,6 @@ The database seeder provisions pre-configured personas with default password: `p
 | `CTG-SEA-2026-00244` | SEA | `IDBLW` to `USNYC` | `IN_TRANSIT` (delayed +56h, HIGH) | Sumatra Cassia Cinnamon & Lampung Black Pepper |
 | `CTG-AIR-2026-00678` | AIR | `IDKNO` to `FRCDG` | `IN_TRANSIT` (delayed +2.5h, LOW) | Aceh Steam-Distilled Patchouli Essential Oil |
 
-> **Pro-Tip:** The `/login` page features 1-click Quick Demo buttons to authenticate instantly as any role.
-
 ---
 
 ## 7. Automated Test Suite
@@ -255,7 +288,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (174 tests, 1,695 assertions)
+# Run complete test suite (258 tests, 11,496 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -265,24 +298,29 @@ php artisan test --filter=MaritimeNewsTest
 php artisan test --filter=CustomerScopeTest
 php artisan test --filter=DelayThresholdSettingsTest
 php artisan test --filter=AdminUserManagementTest
+php artisan test --filter=FreightQuotationAndBillingTest
+php artisan test --filter=PaymentWebhookAndSettlementTest
+php artisan test --filter=TradeAccountOnboardingTest
+php artisan test --filter=MultimodalBusinessRulesTest
+php artisan test --filter=LocaleSwitchTest
 php artisan test --filter=ShipmentCsvExportTest
 php artisan test --filter=ShipmentCsvImportTest
 php artisan test --filter=DeploymentAndSecurityTest
 ```
 
 **Verification Results:**
-- **174 passed tests** (100% green)
-- **1,695 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 validation, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **258 passed tests** (100% green)
+- **11,496 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, freight quotations, Stripe/Midtrans webhook settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 
 ## 8. Anti-Slop Design Principles Adherence
 
 This project strictly adheres to the Anti-Slop design guidelines (`.claude/skills/anti-slop/antislop.md`):
-- **Truthful Copy & Accurate Terminology:** Completely purged fraudulent claims of "AIS satellite tracking", "Live Telemetry", and "AI Route Planning". All nautical distances are computed via the Great-Circle Haversine formula, exception rates are calculated from active database records, and STS crane advisories are explicitly marked as "Rule-based advisories".
-- **Dual-Theme Synchronicity:** Clean light mode (`#F1F5F9` surfaces with `#0F172A` headings) and abyssal dark mode (`#050811`) synchronized with OpenStreetMap tiles.
-- **Authentic Visualizations:** Replaced synthetic bunker fuel indices with real, role-scoped portfolio value breakdowns by currency.
-- **Strict Role Isolation:** Every customer query is bounded by multi-tenant security guarantees.
+- **Truthful Copy & Accurate Terminology:** Zero fabricated claims of "AIS satellite tracking", "Live GPS telemetry", or "AI route predictions". All distances are computed via the Great-Circle Haversine formula, exception rates are calculated from active database records, and weather/news feeds are explicitly marked as operational context only.
+- **Curated Editorial Design System:** Single cohesive Warm Stone (`#F3F1EC`) & Deep Obsidian (`#141413`) palette with Warm Spice Amber (`#9A4E1C` / `#D4914A`) accent, paired with an illuminated NASA Blue Marble 3D Globe and Warm Daylight OpenStreetMap 2D cartography for clear map legibility.
+- **Authentic Visualizations:** Role-scoped cargo portfolio valuation by currency and real database KPIs.
+- **Strict Role Isolation:** Every customer query is bounded by multi-tenant security guarantees (`ShipmentPolicy`, `FreightQuotePolicy`, `InvoicePolicy`).
 
 ---
 

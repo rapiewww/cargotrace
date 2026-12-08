@@ -1,31 +1,32 @@
-# CargoTrace Synthetic Spice Freight Dataset Documentation
+# CargoTrace Synthetic Multimodal Freight Dataset Documentation
 
-> **Synthetic Data Notice:** All shipments, cargo lots, buyers, trucking companies, tracking events, exceptions, notifications, and audit logs in this database are **100% synthetic**. Real-world ocean shipping lines (Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE) and air cargo carriers (Garuda Indonesia Cargo, Singapore Airlines Cargo, Emirates SkyCargo, Qatar Airways Cargo, Lufthansa Cargo) are used strictly as realistic industry labels and are not connected to live carrier APIs. All road trucking companies, buyer companies, waybills, container serials, and operational incidents are fictional.
+> **Synthetic Data Notice:** All shipments, cargo lots, buyers, trucking companies, tracking events, exceptions, quotes, invoices, notifications, and audit logs in this database are **100% synthetic**. Real-world ocean shipping lines (Maersk, MSC, CMA CGM, Hapag-Lloyd, ONE) and air cargo carriers (Garuda Indonesia Cargo, Singapore Airlines Cargo, Emirates SkyCargo, Qatar Airways Cargo, Lufthansa Cargo) are used strictly as realistic industry labels and are not connected to live carrier APIs. All road trucking companies, buyer companies, waybills, container serials, and operational incidents are fictional.
 
 ---
 
 ## 1. Story & Operational Scope
 
-CargoTrace is the shipment-tracking portal of **Nusa Spice Freight** (fictional), a multimodal freight forwarder moving Indonesian spices and essential oils from Sumatra and Java to spice wholesalers and fragrance houses in Europe, the Middle East, South Asia, and North America across **SEA**, **AIR**, and **ROAD** transport modes.
+CargoTrace (Nusa Freight) is a global multimodal logistics and shipment visibility platform spanning **SEA**, **AIR**, and **ROAD** transport modes. For deterministic academic demonstration, the seeded dataset models Indonesian export corridors (operated by fictional forwarder **Nusa Spice Freight**) alongside international buyers in Europe, the Middle East, South Asia, and North America.
 
 The dataset is deterministic (`mt_srand(20261125)` / `fake()->seed(20261125)`), requires zero network calls during seeding, and anchors all timestamps relative to `Carbon::now()` across the last 10 weeks.
 
 ---
 
-## 2. Seeder Architecture (8 Modular Seeders)
+## 2. Seeder Architecture (9 Modular Seeders)
 
-`DatabaseSeeder` primes offline stale caches for `CurrencyService` and `MaritimeNewsService` and invokes eight focused seeders in dependency order:
+`DatabaseSeeder` primes offline stale caches for `CurrencyService` and `MaritimeNewsService` and invokes nine focused seeders in dependency order:
 
 | Order | Seeder Class | Responsibility | Seeded Count |
 |:-----:|:---|:---|:---:|
-| 1 | `UserSeeder` | Core demo accounts (4 preserved) + 4 fictional spice/fragrance buyers | 8 users |
+| 1 | `UserSeeder` | Core demo accounts (4 preserved) + 4 fictional buyer accounts | 8 users |
 | 2 | `LocationSeeder` | Seaports, airports, depots/warehouses, and border crossing | 28 locations |
 | 3 | `CarrierSeeder` | Multimodal carriers across SEA, AIR, and ROAD | 15 carriers |
-| 4 | `ShipmentSeeder` | Spice & essential oil consignments across 10 weeks | 48 shipments |
+| 4 | `ShipmentSeeder` | Multimodal consignments across 10 weeks (22 SEA, 14 AIR, 12 ROAD) | 48 shipments |
 | 5 | `TrackingEventSeeder` | Chronological mode-specific checkpoints and route waypoints | 190+ events |
 | 6 | `ExceptionSeeder` | Curated operational incidents across all 9 exception codes | 14 exceptions |
 | 7 | `NotificationSeeder` | Customer, operator, and admin alerts aligned to shipment events | 11 notices |
 | 8 | `AuditSeeder` | Actor-attributed audit trail entries matching seeded lifecycle events | 10 logs |
+| 9 | `CommercialSeeder` | Sample freight quotes, commercial invoices, and sandbox Stripe/Midtrans transactions | 2+ quotes & invoices |
 
 ---
 

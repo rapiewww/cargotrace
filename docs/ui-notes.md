@@ -1,74 +1,78 @@
-# CargoTrace — UI Architecture & Design System Notes
+# CargoTrace (Nusa Freight): UI Architecture & Design System Notes
 
-This document provides a comprehensive overview of the design system, component hierarchy, client-side modules, and responsive navigation architecture for CargoTrace.
+This document provides an overview of the curated editorial design system, component hierarchy, client-side modules, and responsive navigation architecture for **CargoTrace / Nusa Freight**.
 
 ---
 
-## 1. Visual Language & Dual-Theme System
+## 1. Visual Language & Curated Editorial Palette
 
-CargoTrace implements a fully synchronized, zero-flicker dual-theme system driven by CSS custom properties and `data-theme="dark"` / `data-theme="light"` attributes on `<html>`.
+Nusa Freight implements a single curated editorial design system defined in [DESIGN.md](../DESIGN.md) and [resources/css/app.css](../resources/css/app.css). Landing and auth views alternate Warm Stone light bands and Deep Obsidian dark bands; the operations portal pairs a Deep Obsidian sidebar with a Warm Stone workspace and crisp white hairline cards.
 
 ### Color Palette Tokens
-| Token | Dark Mode (`[data-theme="dark"]`) | Light Mode (`[data-theme="light"]`) | Usage |
-|---|---|---|---|
-| `--bg-page` | `#050811` (Abyssal Navy) | `#F1F5F9` (Slate 100) | Main background canvas |
-| `--bg-surface` | `#0B1222` | `#FFFFFF` | Standard card surface |
-| `--bg-surface-elevated` | `#111A2E` | `#F8FAFC` | Modals, active states, sub-cards |
-| `--bg-sidebar` | `#080D1A` | `#FFFFFF` | Global navigation sidebar |
-| `--border-color` | `#1E293B` | `#E2E8F0` | Structural dividers & borders |
-| `--text-heading` | `#FFFFFF` | `#0F172A` | Primary titles and high-contrast labels |
-| `--text-primary` | `#F8FAFC` | `#1E293B` | High-contrast body text |
-| `--text-secondary` | `#94A3B8` | `#475569` | Secondary descriptive captions |
-| `--accent-blue` | `#2563EB` | `#2563EB` | Interactive links and primary actions |
-| `--accent-cyan` | `#38BDF8` | `#0284C7` | Telemetry badges and nautical highlights |
+| Token | Hex / Value | Usage |
+|---|---|---|
+| `--bg-page` | `#F3F1EC` (Warm Stone) | Main workspace and light band canvas |
+| `--bg-surface` | `#FFFFFF` | Hairline cards and structured manifest containers |
+| `--bg-surface-elevated` | `#FAF8F4` | Secondary panels, table headers, callout boxes |
+| `--bg-sidebar` | `#141413` (Deep Obsidian) | Persistent navigation sidebar and dark editorial bands |
+| `--border-color` | `rgba(20, 20, 19, 0.12)` | Hairline borders and structural dividers |
+| `--text-primary` | `#141413` | Primary editorial and body text on light surfaces |
+| `--text-secondary` | `#4A4843` | Secondary descriptions and metadata |
+| `--text-muted` | `#6B6760` | Captions, table metadata, and muted labels |
+| `--accent-blue` (Amber) | `#9A4E1C` (light) / `#D4914A` (dark) | Primary interactive accent and focus ring |
 
 ### Typography
-- **Primary Body & Headings**: `Inter` (weights 400, 500, 600, 700, 800) bundled via Vite.
-- **Monospace Identifiers**: `JetBrains Mono` for tracking numbers (`CTG-SEA-2026-...`), UN/LOCODEs, coordinates, and ISO currency codes.
+- **Display Headlines & Key KPI Figures:** `Fraunces` (weights 400, 500) for editorial statements, section headings, and primary metrics.
+- **Interface & Body Copy:** `Inter` (weights 400, 500, 600) with `tabular-nums`.
+- **Monospace Identifiers:** `JetBrains Mono` exclusively for tracking numbers (`CTG-SEA-2026-...`), ISO 6346 container IDs, IATA AWBs, UN/LOCODEs, coordinates, and currency rates.
 
 ---
 
 ## 2. Navigation Architecture & Responsive Sidebar
 
-CargoTrace features an enterprise maritime navigation hierarchy grouped strictly into four domain areas:
+The portal organizes navigation into four role-scoped domain groups:
 
 ### Navigation Groups & Role Scoping
-1. **Operations**:
-   - `Global View` (`/dashboard`): 3D Earth Globe / 2D Leaflet interactive overview and KPIs.
-   - `Shipments` (`/shipments`): Ocean waybill directory, lifecycle progression, and filters.
-   - `Exceptions` (`/exceptions`): Incident logging and resolution (scoped to `admin` and `operator`). Displays live badge of open exception count.
-2. **Intelligence**:
-   - `Seaport Weather` (`/weather`): Live Open-Meteo atmospheric & marine wave telemetry, rule-based STS crane advisory, and comparison matrix.
-   - `Currency FX` (`/currency`): Global reference rates via ExchangeRate-API, 30-day ECB historical trend chart, combobox, and portfolio value breakdown.
-   - `Maritime News` (`/news`): Multi-feed RSS parser (gCaptain & Maritime Executive) with OpenGraph thumbnails, search, and shipment corridor match tags.
-3. **Master Data** (`admin` & `operator` only):
-   - `Carriers` (`/carriers`): Pure maritime shipping lines (Maersk, MSC, CMA CGM, COSCO, Hapag-Lloyd, ONE).
-   - `Locations` (`/locations`): Seaport container terminals with UN/LOCODEs and coordinates.
+1. **Operations:**
+   - `Global View` (`/dashboard`): Illuminated 3D NASA Blue Marble Globe / 2D Warm Daylight Leaflet map and live KPIs.
+   - `Shipments` (`/shipments`): Multimodal waybill manifest across SEA, AIR, and ROAD with filters, CSV import/export, and lifecycle controls.
+   - `Exceptions` (`/exceptions`): Incident logging and resolution (`admin` and `operator`), with open-count badge.
+   - `Freight Quotes` (`/quotes`): Multimodal freight tariff estimation, customer submissions, and operator review.
+   - `Invoices` (`/invoices`): Commercial invoicing, PDF receipt generation, and Stripe/Midtrans sandbox settlement.
+2. **Intelligence:**
+   - `Location Weather` (`/weather`): Live Open-Meteo atmospheric & marine wave telemetry and rule-based STS crane wind advisories.
+   - `Currency FX` (`/currency`): Multi-currency reference rates via ExchangeRate-API, 30-day ECB historical chart, and scoped portfolio breakdown.
+   - `Freight News` (`/news`): Multi-feed multimodal RSS syndication across Sea, Air, and Road publishers with corridor matching.
+3. **Master Data & Account:**
+   - `Carriers` (`/carriers`): Multimodal ocean, air, and road carriers.
+   - `Locations` (`/locations`): Seaports (UN/LOCODE), airports (IATA), depots, and border crossings.
+   - `Trade Profile` (`/account/trade-profile`): Customer B2B KYB onboarding and verification status.
 4. **Administration** (`admin` only):
-   - `Audit Logs` (`/audit-logs`): Immutable operational ledger of all updates.
-   - `Users` (`/admin/users`): Multi-tenant role management (`admin`, `operator`, `customer`).
-   - `Delay Thresholds` (`/admin/settings`): Runtime configurable hours for LOW and MEDIUM delay severity.
+   - `Audit Logs` (`/audit-logs`): Immutable operational change ledger.
+   - `Users` (`/admin/users`): Role management (`admin`, `operator`, `customer`) and KYB verification controls.
+   - `Delay Thresholds` (`/admin/settings`): Per-mode configurable hours for LOW and MEDIUM delay severity.
 
 ### Responsive Behaviors
-- **Desktop Expanded**: Fixed `w-64` sidebar with full section headings, brand title, and icon labels.
-- **Desktop Collapsed (Icon Rail)**: Collapses to `w-20` icon rail with centered icons, tooltips, and compact badges. State is preserved in `localStorage('cargotrace_sidebar_collapsed')` and applied before DOM paint to prevent layout shifts.
-- **Mobile Drawer**: Slide-out drawer with backdrop overlay triggered by the header hamburger button.
-- **Header Bar**: Minimalist sticky header with theme switch pill, desktop sidebar rail toggle, user profile badge, and unread notification popover.
+- **Desktop Expanded:** Fixed `w-64` Deep Obsidian sidebar with grouped links and user footer.
+- **Desktop Collapsed (Icon Rail):** Collapses to `w-20` icon rail (`localStorage('cargotrace_sidebar_collapsed')`).
+- **Mobile Drawer (`390px`):** Slide-out drawer toggled by the topbar button (`>= 44px` tap targets).
 
 ---
 
 ## 3. Geospatial & Visual Modules (`resources/js/`)
 
-1. **`map.js`**: Leaflet.js map orchestration using OpenStreetMap tile infrastructure (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`). Applies CSS inversion and hue-rotation filter to tile panes in dark mode without altering marker or geodesic arc rendering.
-2. **`globe.js`**: Interactive 3D WebGL Earth globe rendered with Three.js / Three-Globe. Textures are self-hosted locally under `/images/globe/` (`earth-blue-marble.jpg`, `earth-night.jpg`, `earth-topology.png`).
-3. **`charts.js`**: Responsive Chart.js visualizers for container status distribution, carrier volume breakdowns, and 30-day currency historical trends.
-4. **`app.js`**: Central application bootstrap providing `window.CargoTrace` namespace, theme synchronization, and sidebar state handlers.
+1. **`map.js`**: Leaflet.js map orchestration using Warm Daylight OpenStreetMap tiles (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) styled with calm desaturated slate-blue oceans (`#B9CDD7`) and warm stone continents for crisp country/port label legibility and high-contrast route polylines.
+2. **`globe.js`**: Interactive 3D WebGL Earth globe rendered with `globe.gl` / `three` using self-hosted NASA Blue Marble (`public/images/globe/earth-blue-marble.jpg`) and Earth topology (`public/images/globe/earth-topology.png`) textures with balanced ambient/directional hemisphere lighting.
+3. **`charts.js`**: Responsive Chart.js visualizers for shipment status distribution, mode mix, carrier volume breakdowns, and 30-day ECB currency historical trends.
+4. **`app.js` / `ui.js` / `tracking.js`**: Application bootstrap, sidebar rail persistence, mobile navigation drawer controls, and public tracking lookup handlers.
 
 ---
 
 ## 4. Reusable Blade Components (`resources/views/components/`)
 
-- `<x-card>`: Surface card with dual-theme border and responsive elevation.
+- `<x-brand-logo />`: Isometric Container Monogram `N` SVG mark.
+- `<x-card>`: Hairline surface card (`theme-card`).
+- `<x-mode-icon />` & `<x-mode-badge />`: Multimodal SEA / AIR / ROAD icon and label badges.
 - `<x-data-source-badge>`: Truthful provenance indicator (`LIVE`, `CACHED`, or `SIMULATED`).
-- `<x-status-stepper>`: Visual horizontal/vertical milestone stepper (`CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED`).
-- `<x-empty-state>`: Standardized empty state container with icon and call to action.
+- `<x-status-stepper>`: Visual milestone stepper (`CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED`).
+- `<x-empty-state>`: Standardized empty state container with call to action.
