@@ -7,7 +7,7 @@
     <meta name="map-tile-url" content="{{ config('cargotrace.map.tile_url') }}">
     <meta name="map-tile-attribution" content="{{ config('cargotrace.map.attribution') }}">
 
-    <title>{{ $title ?? __('Nusa Freight: Global spice freight by sea, air and road') }}</title>
+    <title>{{ $title ?? __('Nusa Freight: Global multimodal freight by sea, air and road') }}</title>
 
     <!-- Editorial Typography: Fraunces (Display), Inter (Interface), JetBrains Mono (Codes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,12 +92,12 @@
 
                 <!-- Quiet Footer Attribution -->
                 <footer class="pt-4 border-t border-[#141413]/10 text-xs text-[#6B6760] text-center lg:text-left">
-                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'Nusa Freight') }} &bull; {{ __('Global spice freight by sea, air and road') }}</span>
+                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'Nusa Freight') }} &bull; {{ __('Global multimodal freight by sea, air and road') }}</span>
                 </footer>
             </div>
 
             <!-- Right Column: Golden-Hour Maritime Terminal Photography (Desktop Split) -->
-            <aside class="hidden lg:flex lg:col-span-6 xl:col-span-7 relative bg-[#141413] overflow-hidden flex-col justify-end p-12 xl:p-16" aria-label="{{ __('Container terminal operations supporting multimodal Indonesian spice exports') }}">
+            <aside class="hidden lg:flex lg:col-span-6 xl:col-span-7 relative bg-[#141413] overflow-hidden flex-col justify-end p-12 xl:p-16" aria-label="{{ __('Container terminal operations supporting global multimodal freight corridors') }}">
                 <img
                     src="{{ asset($authHeroImage) }}"
                     alt="{{ __('Golden-hour container port terminal with gantry cranes and cargo vessels loading export shipments') }}"
@@ -113,7 +113,7 @@
                 <div class="relative z-10 max-w-lg space-y-4 text-[#F3F1EC]">
                     <p class="font-mono text-xs text-[#D4914A]">IDJKT &middot; IDSUB &middot; IDBLW</p>
                     <p class="font-display text-3xl xl:text-4xl font-normal tracking-[-0.02em] leading-[1.15]">
-                        {{ __('Indonesian spice freight, tracked from port to buyer') }}
+                        {{ __('Multimodal cargo logistics, tracked from origin to delivery') }}
                     </p>
                     <div class="flex flex-wrap items-center gap-5 pt-2 text-xs text-[#B5B0A6]">
                         <span class="inline-flex items-center gap-1.5">

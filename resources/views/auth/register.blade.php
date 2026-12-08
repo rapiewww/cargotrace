@@ -9,7 +9,7 @@
             {{ __('Create Shipper Account') }}
         </h1>
         <p class="text-sm text-[#4A4843] leading-relaxed">
-            {{ __('Track sea, air, and road spice consignments with multi-currency visibility.') }}
+            {{ __('Track sea, air, and road consignments with multi-currency visibility.') }}
         </p>
     </div>
 
@@ -65,7 +65,7 @@
                     name="company_name"
                     autocomplete="organization"
                     value="{{ old('company_name') }}"
-                    placeholder="Nusantara Spice Export"
+                    placeholder="Nusantara Global Logistics"
                     class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white border border-[#141413]/15 text-[#141413] placeholder-[#6B6760] text-sm focus:outline-none focus:border-[#9A4E1C] transition-colors"
                 >
             </div>

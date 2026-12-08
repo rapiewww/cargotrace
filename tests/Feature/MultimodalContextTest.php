@@ -354,7 +354,7 @@ test('currency defaults use seeded currencies and portfolio value by currency is
 });
 
 test('landing, login, and README share consistent multimodal tagline', function () {
-    $tagline = 'Global spice freight by sea, air and road';
+    $tagline = 'Global multimodal freight by sea, air and road';
 
     $this->get('/')->assertOk()->assertSee($tagline);
     $this->get('/login')->assertOk()->assertSee($tagline);

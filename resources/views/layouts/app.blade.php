@@ -7,7 +7,7 @@
     <meta name="map-tile-url" content="{{ config('cargotrace.map.tile_url') }}">
     <meta name="map-tile-attribution" content="{{ config('cargotrace.map.attribution') }}">
 
-    <title>{{ $title ?? __('Nusa Freight: Multimodal Freight & Spice Tracking') }}</title>
+    <title>{{ $title ?? __('Nusa Freight: Multimodal Freight & Cargo Tracking') }}</title>
 
     <!-- Editorial Typography: Fraunces (Display), Inter (Interface), JetBrains Mono (Codes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

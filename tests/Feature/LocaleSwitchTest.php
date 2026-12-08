@@ -22,7 +22,7 @@ test('default locale is English and landing page renders English navigation and 
     $response->assertStatus(200);
     expect(App::getLocale())->toBe('en');
     $response->assertSee('<html lang="en"', false);
-    $response->assertSee('Global spice freight by sea, air and road');
+    $response->assertSee('Global multimodal freight by sea, air and road');
     $response->assertSee('Track Shipment');
     $response->assertSee('Sign In / Portal');
     $response->assertSee('href="'.route('locale.switch', 'id').'"', false);
@@ -38,7 +38,7 @@ test('switching to Indonesian persists in session, redirects back, and renders I
     $landingResponse->assertStatus(200);
     expect(App::getLocale())->toBe('id');
     $landingResponse->assertSee('<html lang="id"', false);
-    $landingResponse->assertSee('Kargo rempah global melalui laut, udara, dan darat');
+    $landingResponse->assertSee('Logistik kargo multimoda global melalui laut, udara, dan darat');
     $landingResponse->assertSee('Lacak Pengiriman');
     $landingResponse->assertSee('Masuk / Portal');
     $landingResponse->assertSee('Kargo Laut');
@@ -86,7 +86,7 @@ test('switching back to English restores default English UI copy', function () {
     $response->assertStatus(200);
     expect(App::getLocale())->toBe('en');
     $response->assertSee('<html lang="en"', false);
-    $response->assertSee('Global spice freight by sea, air and road');
+    $response->assertSee('Global multimodal freight by sea, air and road');
     $response->assertSee('Sign In / Portal');
 
     $admin = User::where('role', 'admin')->firstOrFail();
@@ -112,7 +112,7 @@ test('invalid locale codes are rejected with 404 and invalid session values fall
     $fallbackResponse->assertStatus(200);
     expect(App::getLocale())->toBe('en');
     $fallbackResponse->assertSee('<html lang="en"', false);
-    $fallbackResponse->assertSee('Global spice freight by sea, air and road');
+    $fallbackResponse->assertSee('Global multimodal freight by sea, air and road');
 });
 
 test('en and id translation dictionaries have identical keys, matching placeholders, and full coverage', function () {

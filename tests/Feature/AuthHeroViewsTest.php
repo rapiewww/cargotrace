@@ -20,7 +20,7 @@ test('login and register pages render curated editorial split shell without them
             ->assertSee('bg-[#F3F1EC]', false)
             ->assertSee('bg-[#141413]', false)
             ->assertSee('font-display', false)
-            ->assertSee('Nusa Freight &bull; Global spice freight by sea, air and road', false)
+            ->assertSee('Nusa Freight &bull; Global multimodal freight by sea, air and road', false)
             ->assertDontSee('id="login-theme-toggle"', false)
             ->assertDontSee('id="register-theme-toggle"', false)
             ->assertDontSee('Quick Demo Access', false)

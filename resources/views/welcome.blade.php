@@ -122,19 +122,19 @@
 
     <main id="main-content">
         <!-- 1. EDITORIAL HERO (Light Warm Stone Band, Centered Fraunces + Tracking Bar + Cargo Terminal Photo) -->
-        <section class="pt-14 sm:pt-20 lg:pt-24 pb-0 bg-[#F3F1EC]">
+        <section class="pt-12 sm:pt-20 lg:pt-24 pb-0 bg-[#F3F1EC]">
             <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
-                <div class="max-w-3xl mx-auto text-center space-y-6">
-                    <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-[-0.025em] text-[#141413] leading-[1.06]">
-                        {{ __('Indonesian spice freight, tracked from port to buyer') }}
+                <div class="max-w-3xl mx-auto text-center space-y-5 sm:space-y-6">
+                    <h1 class="font-display text-[32px] sm:text-5xl lg:text-[62px] font-normal tracking-[-0.025em] text-[#141413] leading-[1.08]">
+                        {{ __('Multimodal cargo logistics, tracked from origin to delivery') }}
                     </h1>
                     <p class="text-sm sm:text-base text-[#4A4843] max-w-xl mx-auto leading-relaxed">
-                        {{ __('Track nutmeg, cloves, patchouli oil and more from Indonesian origins to buyers worldwide.') }}
+                        {{ __('Monitor ocean containers, air waybills, and road haulage across every handover with rule-based ETA and live corridor telemetry.') }}
                     </p>
                 </div>
 
                 <!-- Centered Public Tracking Form -->
-                <div class="max-w-xl mx-auto mt-9 sm:mt-11">
+                <div class="max-w-xl mx-auto mt-8 sm:mt-11">
                     <form
                         action="javascript:void(0);"
                         onsubmit="if(window.handlePublicTrack){window.handlePublicTrack();}else{var q=document.getElementById('public-track-input').value.trim();if(q){window.location.href='/track/'+encodeURIComponent(q);}}"
@@ -155,7 +155,7 @@
                                     aria-describedby="public-track-error"
                                     value="{{ request('tracking') }}"
                                     placeholder="{{ __('Enter tracking number, container or AWB') }}"
-                                    class="w-full min-h-[44px] px-3 py-2 bg-transparent text-[#141413] placeholder-[#6B6760] text-xs sm:text-[13px] font-mono focus:outline-none"
+                                    class="w-full min-h-[44px] px-3 py-2 bg-transparent text-[#141413] placeholder-[#6B6760] placeholder:font-sans placeholder:text-sm sm:placeholder:text-[13px] text-base sm:text-[13px] font-mono focus:outline-none"
                                 >
                             </div>
                             <button
@@ -171,13 +171,13 @@
                     </form>
 
                     @if($sampleTrackingNumbers->isNotEmpty())
-                        <div class="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs text-[#6B6760]">
-                            <span>{{ __('Sample consignments:') }}</span>
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs text-[#6B6760]">
+                            <span class="px-1">{{ __('Sample consignments:') }}</span>
                             @foreach($sampleTrackingNumbers as $sampleNum)
                                 <button
                                     type="button"
                                     onclick="window.fillTrack ? window.fillTrack(@js($sampleNum)) : (window.location.href='/track/'+encodeURIComponent(@js($sampleNum)))"
-                                    class="font-mono text-[#4A4843] hover:text-[#9A4E1C] underline underline-offset-4 decoration-[#141413]/20 hover:decoration-[#9A4E1C] transition-colors cursor-pointer py-1"
+                                    class="min-h-[44px] px-2.5 inline-flex items-center rounded-md font-mono text-xs text-[#4A4843] hover:text-[#9A4E1C] underline underline-offset-4 decoration-[#141413]/20 hover:decoration-[#9A4E1C] transition-colors cursor-pointer"
                                 >
                                     {{ $sampleNum }}
                                 </button>
@@ -188,8 +188,8 @@
             </div>
 
             <!-- Wide Framed Cargo Terminal Photograph (Full-Width Editorial Anchor) -->
-            <div class="mt-12 sm:mt-16 max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-10">
-                <figure class="relative overflow-hidden sm:rounded-t-2xl bg-[#141413]">
+            <div class="mt-10 sm:mt-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+                <figure class="relative overflow-hidden rounded-t-xl sm:rounded-t-2xl bg-[#141413]">
                     <img
                         src="{{ asset($heroImage) }}"
                         alt="{{ __('Golden-hour container port terminal with gantry cranes and cargo vessels loading export shipments') }}"
@@ -198,18 +198,18 @@
                         fetchpriority="high"
                         loading="eager"
                         decoding="sync"
-                        class="w-full h-[280px] sm:h-[440px] lg:h-[560px] object-cover object-center block"
+                        class="w-full h-[240px] sm:h-[420px] lg:h-[540px] object-cover object-center block"
                     >
                     <figcaption class="sr-only">
-                        {{ __('Container terminal operations supporting multimodal Indonesian spice exports') }}
+                        {{ __('Container terminal operations supporting global multimodal freight corridors') }}
                     </figcaption>
                 </figure>
             </div>
         </section>
 
-        <!-- 2. DARK EDITORIAL BAND: MULTIMODAL CORRIDORS & OPERATIONAL METRICS (#141413) -->
-        <section id="corridors" class="bg-[#141413] text-[#F3F1EC] py-20 sm:py-28">
-            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 space-y-20 sm:space-y-24">
+        <!-- 2. DARK EDITORIAL BAND: MULTIMODAL CORRIDORS, 3-PHOTO STRIP & OPERATIONAL METRICS (#141413) -->
+        <section id="corridors" class="bg-[#141413] text-[#F3F1EC] py-16 sm:py-24 lg:py-28">
+            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 space-y-16 sm:space-y-24">
                 <!-- Editorial Statement -->
                 <div class="max-w-2xl mx-auto text-center space-y-5">
                     <h2 class="font-display text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.12] text-[#F3F1EC]">
@@ -219,14 +219,25 @@
                         {{ __('Nusa Freight records consignment progress at every handover point across sea, air, and road corridors.') }}
                     </p>
                     <p class="text-xs font-mono text-[#D4914A] pt-1">
-                        {{ __('Nutmeg') }} &middot; {{ __('Cloves') }} &middot; {{ __('Patchouli oil') }} &middot; {{ __('Cassia') }} &middot; {{ __('Vanilla') }}
+                        {{ __('Containerized freight') }} &middot; {{ __('Industrial equipment') }} &middot; {{ __('Electronics') }} &middot; {{ __('Cold-chain cargo') }} &middot; {{ __('Bulk commodities') }}
                     </p>
                 </div>
 
-                <!-- 3-Column Hairline Multimodal Corridors (No Heavy Card Shadows, Icon + Label Always) -->
+                <!-- 3-Column Multimodal Corridors with Uniform Editorial Photography Strip -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 border-t border-b border-[#F3F1EC]/12 divide-y lg:divide-y-0 lg:divide-x divide-[#F3F1EC]/12">
                     <!-- Sea Freight -->
-                    <article class="py-8 lg:py-10 lg:pr-10 space-y-5">
+                    <article class="py-8 lg:py-10 lg:px-8 space-y-5">
+                        <figure class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#1C1B19] border border-[#F3F1EC]/12">
+                            <img
+                                src="{{ asset('images/corridor-sea.jpg') }}"
+                                alt="{{ __('Container vessel docked under port gantry cranes at sunset') }}"
+                                width="1024"
+                                height="682"
+                                loading="lazy"
+                                decoding="async"
+                                class="w-full h-full object-cover object-[center_62%] block"
+                            >
+                        </figure>
                         <div class="flex items-center justify-between gap-3">
                             <div class="inline-flex items-center gap-2.5 text-[#F3F1EC]">
                                 <x-mode-icon mode="SEA" class="w-4 h-4 text-[#D4914A] shrink-0" />
@@ -237,7 +248,7 @@
                             </span>
                         </div>
                         <p class="text-sm text-[#B5B0A6] leading-relaxed">
-                            {{ __('FCL and LCL container exports from Tanjung Priok, Tanjung Perak, and Belawan to European, Middle Eastern, and US seaports.') }}
+                            {{ __('FCL and LCL container shipments routed across major international seaports with ISO 6346 container verification and bill of lading milestones.') }}
                         </p>
                         <div class="pt-3 border-t border-[#F3F1EC]/10 space-y-1">
                             <span class="text-xs text-[#8E897F] block">{{ __('Delay rule thresholds') }}</span>
@@ -248,7 +259,18 @@
                     </article>
 
                     <!-- Air Freight -->
-                    <article class="py-8 lg:py-10 lg:px-10 space-y-5">
+                    <article class="py-8 lg:py-10 lg:px-8 space-y-5">
+                        <figure class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#1C1B19] border border-[#F3F1EC]/12">
+                            <img
+                                src="{{ asset('images/corridor-air.jpg') }}"
+                                alt="{{ __('Cargo aircraft and ULD freight carts on airport apron at dusk') }}"
+                                width="1024"
+                                height="1024"
+                                loading="lazy"
+                                decoding="async"
+                                class="w-full h-full object-cover object-[center_56%] block"
+                            >
+                        </figure>
                         <div class="flex items-center justify-between gap-3">
                             <div class="inline-flex items-center gap-2.5 text-[#F3F1EC]">
                                 <x-mode-icon mode="AIR" class="w-4 h-4 text-[#D4914A] shrink-0" />
@@ -259,7 +281,7 @@
                             </span>
                         </div>
                         <p class="text-sm text-[#B5B0A6] leading-relaxed">
-                            {{ __('High-value essential oil drums and sample lots dispatched via IATA air waybill through Soekarno-Hatta and regional cargo hubs.') }}
+                            {{ __('Time-critical cargo, electronics, and palletized ULD shipments dispatched via 11-digit IATA air waybills across global airport cargo hubs.') }}
                         </p>
                         <div class="pt-3 border-t border-[#F3F1EC]/10 space-y-1">
                             <span class="text-xs text-[#8E897F] block">{{ __('Delay rule thresholds') }}</span>
@@ -270,7 +292,18 @@
                     </article>
 
                     <!-- Road Freight -->
-                    <article class="py-8 lg:py-10 lg:pl-10 space-y-5">
+                    <article class="py-8 lg:py-10 lg:px-8 space-y-5">
+                        <figure class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#1C1B19] border border-[#F3F1EC]/12">
+                            <img
+                                src="{{ asset('images/corridor-road.jpg') }}"
+                                alt="{{ __('Flatbed container haulage truck operating at Makassar container terminal') }}"
+                                width="1024"
+                                height="682"
+                                loading="lazy"
+                                decoding="async"
+                                class="w-full h-full object-cover object-[center_70%] block"
+                            >
+                        </figure>
                         <div class="flex items-center justify-between gap-3">
                             <div class="inline-flex items-center gap-2.5 text-[#F3F1EC]">
                                 <x-mode-icon mode="ROAD" class="w-4 h-4 text-[#D4914A] shrink-0" />
@@ -281,7 +314,7 @@
                             </span>
                         </div>
                         <p class="text-sm text-[#B5B0A6] leading-relaxed">
-                            {{ __('Overland drayage and regional depot transfers linking collection warehouses in Java and Sumatra to export gateways.') }}
+                            {{ __('Overland container drayage, cross-border trucking, and regional depot transfers tracked with CMR consignment notes and fleet identifiers.') }}
                         </p>
                         <div class="pt-3 border-t border-[#F3F1EC]/10 space-y-1">
                             <span class="text-xs text-[#8E897F] block">{{ __('Delay rule thresholds') }}</span>
@@ -299,27 +332,27 @@
                             {{ __('Current records in the Nusa Freight database') }}
                         </p>
                     </div>
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-[#F3F1EC]/12 text-center">
-                        <div class="px-4 space-y-2">
-                            <div class="font-display text-4xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-4 lg:gap-0 lg:divide-x divide-[#F3F1EC]/12 text-center">
+                        <div class="px-2 sm:px-4 space-y-2">
+                            <div class="font-display text-3xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
                                 {{ number_format($totalShipments) }}
                             </div>
                             <div class="text-xs text-[#8E897F]">{{ __('Total consignments') }}</div>
                         </div>
-                        <div class="px-4 space-y-2">
-                            <div class="font-display text-4xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
+                        <div class="px-2 sm:px-4 space-y-2">
+                            <div class="font-display text-3xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
                                 {{ number_format($activeShipments->count()) }}
                             </div>
                             <div class="text-xs text-[#8E897F]">{{ __('Active in transit') }}</div>
                         </div>
-                        <div class="px-4 space-y-2">
-                            <div class="font-display text-4xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
+                        <div class="px-2 sm:px-4 space-y-2">
+                            <div class="font-display text-3xl sm:text-5xl font-normal text-[#F3F1EC] tabular-nums">
                                 {{ number_format($locations->count()) }}
                             </div>
                             <div class="text-xs text-[#8E897F]">{{ __('Ports, airports and depots') }}</div>
                         </div>
-                        <div class="px-4 space-y-2">
-                            <div class="font-display text-4xl sm:text-5xl font-normal text-[#D4914A] tabular-nums">
+                        <div class="px-2 sm:px-4 space-y-2">
+                            <div class="font-display text-3xl sm:text-5xl font-normal text-[#D4914A] tabular-nums">
                                 {{ number_format($onTimePercentage, 1) }}%
                             </div>
                             <div class="text-xs text-[#8E897F]">{{ __('Delivered on schedule') }}</div>
@@ -330,9 +363,9 @@
         </section>
 
         <!-- 3. LIGHT EDITORIAL BAND: LIVE CONSIGNMENT RECORD & OPERATIONAL CAPABILITIES (#F3F1EC) -->
-        <section id="record" class="bg-[#F3F1EC] text-[#141413] py-20 sm:py-28 border-b border-[#141413]/10">
+        <section id="record" class="bg-[#F3F1EC] text-[#141413] py-16 sm:py-24 lg:py-28 border-b border-[#141413]/10">
             <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
                     <!-- Left Column: Calm Editorial Narrative + 2x2 Hairline Capabilities -->
                     <div class="lg:col-span-5 space-y-10">
                         <div class="space-y-4">
@@ -371,16 +404,16 @@
                             </div>
                         </div>
 
-                        <div class="pt-1 flex flex-wrap items-center gap-4">
+                        <div class="pt-1 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                             @auth
-                                <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full text-[13px] font-medium bg-[#141413] text-[#F3F1EC] hover:bg-[#9A4E1C] transition-colors">
+                                <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 rounded-full text-[13px] font-medium bg-[#141413] text-[#F3F1EC] hover:bg-[#9A4E1C] transition-colors">
                                     {{ __('Open the portal') }}
                                 </a>
                             @else
-                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full text-[13px] font-medium bg-[#141413] text-[#F3F1EC] hover:bg-[#9A4E1C] transition-colors">
+                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 rounded-full text-[13px] font-medium bg-[#141413] text-[#F3F1EC] hover:bg-[#9A4E1C] transition-colors">
                                     {{ __('Sign in') }}
                                 </a>
-                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-[13px] font-medium border border-[#141413]/20 text-[#141413] hover:border-[#141413] transition-colors">
+                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-5 rounded-full text-[13px] font-medium border border-[#141413]/20 text-[#141413] hover:border-[#141413] transition-colors">
                                     {{ __('Create shipper account') }}
                                 </a>
                             @endauth
@@ -416,15 +449,15 @@
                                             <span class="w-1.5 h-1.5 rounded-full {{ $feat->is_delayed ? 'bg-[#B06A2B]' : 'bg-[#3D6B52]' }}"></span>
                                             {{ $feat->status_display_label ?? $feat->status }}
                                         </span>
-                                        <a href="{{ url('/track/'.$feat->tracking_number) }}" class="block text-xs font-medium text-[#9A4E1C] hover:underline underline-offset-4">
+                                        <a href="{{ url('/track/'.$feat->tracking_number) }}" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:block text-xs font-medium text-[#9A4E1C] hover:underline underline-offset-4">
                                             {{ __('View public tracking page') }}
                                         </a>
                                     </div>
                                 </div>
 
                                 <!-- Route Strip -->
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-[#141413]/10">
-                                    <div class="space-y-0.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pb-6 border-b border-[#141413]/10 divide-y sm:divide-y-0 divide-[#141413]/8">
+                                    <div class="space-y-0.5 pt-3 first:pt-0 sm:pt-0">
                                         <span class="text-xs text-[#6B6760] block">{{ __('Origin') }}</span>
                                         <span class="font-mono text-sm font-medium text-[#141413] block">
                                             {{ $feat->originLocation?->display_code ?? 'IDJKT' }}
@@ -433,7 +466,7 @@
                                             {{ $feat->originLocation?->name ?? __('Origin hub') }}
                                         </span>
                                     </div>
-                                    <div class="space-y-0.5">
+                                    <div class="space-y-0.5 pt-3 sm:pt-0">
                                         <span class="text-xs text-[#6B6760] block">{{ __('Current checkpoint') }}</span>
                                         <span class="font-mono text-sm font-medium text-[#9A4E1C] block">
                                             {{ $feat->currentLocation?->display_code ?? $feat->originLocation?->display_code ?? 'IN TRANSIT' }}
@@ -442,7 +475,7 @@
                                             {{ $feat->currentLocation?->name ?? __('In transit') }}
                                         </span>
                                     </div>
-                                    <div class="space-y-0.5 sm:text-right">
+                                    <div class="space-y-0.5 pt-3 sm:pt-0 sm:text-right">
                                         <span class="text-xs text-[#6B6760] block">{{ __('Destination') }}</span>
                                         <span class="font-mono text-sm font-medium text-[#141413] block">
                                             {{ $feat->destinationLocation?->display_code ?? 'NLRTM' }}
@@ -488,7 +521,7 @@
                         @else
                             <div class="bg-white border border-[#141413]/12 rounded-2xl p-8 text-center space-y-2">
                                 <p class="text-sm font-medium text-[#141413]">{{ __('No active consignments recorded yet') }}</p>
-                                <p class="text-xs text-[#6B6760]">{{ __('Sign in to register the first spice consignment and generate its public tracking timeline.') }}</p>
+                                <p class="text-xs text-[#6B6760]">{{ __('Sign in to register the first consignment and generate its public tracking timeline.') }}</p>
                             </div>
                         @endif
                     </div>
@@ -497,7 +530,7 @@
         </section>
 
         <!-- 4. DARK EDITORIAL BAND: GLOBAL TRADE NETWORK MAP (#141413) -->
-        <section id="network" class="bg-[#141413] text-[#F3F1EC] py-20 sm:py-28 border-b border-[#F3F1EC]/10">
+        <section id="network" class="bg-[#141413] text-[#F3F1EC] py-16 sm:py-24 lg:py-28 border-b border-[#F3F1EC]/10">
             <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
                 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                     <div class="space-y-3 max-w-2xl">
@@ -505,7 +538,7 @@
                             {{ __('Global freight network') }}
                         </h2>
                         <p class="text-sm text-[#B5B0A6] leading-relaxed">
-                            {{ __('Sea, air, and road corridors connecting Indonesian spice origins with seaports, airports, and regional depots worldwide.') }}
+                            {{ __('Sea, air, and road corridors connecting origin terminals with international seaports, cargo airports, and regional depots.') }}
                         </p>
                     </div>
 
@@ -534,7 +567,7 @@
 
                 <!-- Interactive Leaflet Corridor Map -->
                 <div class="relative rounded-2xl overflow-hidden border border-[#F3F1EC]/12 bg-[#1C1B19]">
-                    <div id="landing-world-map" class="w-full h-[360px] sm:h-[460px] lg:h-[520px] z-10"></div>
+                    <div id="landing-world-map" class="w-full h-[320px] sm:h-[440px] lg:h-[520px] z-10"></div>
                     @if(empty($mapShipments))
                         <div class="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none">
                             <div class="px-4 py-3 rounded-lg bg-[#1C1B19] border border-[#F3F1EC]/14 text-xs text-[#B5B0A6]">
@@ -545,19 +578,62 @@
                 </div>
             </div>
         </section>
+
+        <!-- 5. CLOSING EDITORIAL CTA BANNER (Warm Stone Stage Framing Docked Obsidian Split -> Footer) -->
+        <section aria-labelledby="closing-cta-heading" class="bg-[#F3F1EC] pt-14 sm:pt-20 lg:pt-24 pb-0">
+            <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12">
+                <div class="rounded-t-2xl overflow-hidden bg-[#0F0F0E] border-t border-x border-[#141413]/12 grid grid-cols-1 lg:grid-cols-12">
+                    <div class="order-2 lg:order-1 lg:col-span-5 p-6 sm:p-10 xl:p-14 flex flex-col justify-center gap-7 text-[#F3F1EC]">
+                        <div class="space-y-4">
+                            <h2 id="closing-cta-heading" class="font-display text-2xl sm:text-3xl lg:text-[36px] font-normal tracking-[-0.02em] leading-[1.14] text-[#F3F1EC]">
+                                {{ __('Move every shipment with clearer operational context') }}
+                            </h2>
+                            <p class="text-sm text-[#B5B0A6] leading-relaxed">
+                                {{ __('Coordinate bookings, checkpoint logs, exception workflows, and freight quotations for sea, air, and road consignments in one workspace.') }}
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full text-[13px] font-medium bg-[#F3F1EC] text-[#141413] hover:bg-[#D4914A] transition-colors">
+                                    {{ __('Open operations dashboard') }}
+                                </a>
+                            @else
+                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-full text-[13px] font-medium bg-[#F3F1EC] text-[#141413] hover:bg-[#D4914A] transition-colors">
+                                    {{ __('Sign in to portal') }}
+                                </a>
+                                <a href="{{ route('register') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-[13px] font-medium border border-[#F3F1EC]/20 text-[#F3F1EC] hover:border-[#F3F1EC]/50 transition-colors">
+                                    {{ __('Create shipper account') }}
+                                </a>
+                            @endauth
+                        </div>
+                    </div>
+                    <figure class="order-1 lg:order-2 lg:col-span-7 relative bg-[#141413] h-[280px] sm:h-[380px] lg:h-[500px]">
+                        <img
+                            src="{{ asset('images/closing-multimodal-port.jpg') }}"
+                            alt="{{ __('Sunset over container shipping port with cargo vessel at berth and aircraft climbing overhead') }}"
+                            width="685"
+                            height="1024"
+                            loading="lazy"
+                            decoding="async"
+                            class="w-full h-full object-cover object-[center_76%] lg:object-[center_78%] block"
+                        >
+                    </figure>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- 5. EDITORIAL DARK FOOTER (#0F0F0E) -->
-    <footer id="standards" class="bg-[#0F0F0E] text-[#8E897F] pt-16 sm:pt-20 pb-10">
+    <!-- 6. EDITORIAL DARK FOOTER (#0F0F0E) -->
+    <footer id="standards" class="bg-[#0F0F0E] text-[#8E897F] pt-16 sm:pt-20 pb-10 border-t border-[#F3F1EC]/10">
         <div class="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 space-y-14">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
                 <!-- Scope Summary -->
                 <div class="md:col-span-5 space-y-4">
                     <p class="font-display text-2xl font-normal text-[#F3F1EC] leading-snug max-w-sm">
-                        {{ __('Global spice freight by sea, air and road') }}
+                        {{ __('Global multimodal freight by sea, air and road') }}
                     </p>
                     <p class="text-xs text-[#B5B0A6] leading-relaxed max-w-md">
-                        {{ __('Multimodal visibility platform for Indonesian spice and essential oil exports across sea, air, and road corridors.') }}
+                        {{ __('Multimodal freight visibility and logistics operations platform managing ocean, air, and overland cargo from booking to final delivery.') }}
                     </p>
                     <p class="text-xs text-[#8E897F]">
                         {{ __('Individual University Web Programming Capstone Project') }} &middot; Laravel, Blade &amp; Tailwind CSS
@@ -590,23 +666,28 @@
                 <!-- Quick Navigation -->
                 <div class="md:col-span-3 space-y-3">
                     <h3 class="text-xs font-medium text-[#F3F1EC]">{{ __('Quick navigation') }}</h3>
-                    <ul class="space-y-2 text-xs text-[#B5B0A6]">
-                        <li><a href="#corridors" class="hover:text-[#F3F1EC] transition-colors">{{ __('Freight modes') }}</a></li>
-                        <li><a href="#record" class="hover:text-[#F3F1EC] transition-colors">{{ __('Timeline') }}</a></li>
-                        <li><a href="#network" class="hover:text-[#F3F1EC] transition-colors">{{ __('Network map') }}</a></li>
-                        <li><a href="{{ route('login') }}" class="text-[#D4914A] hover:text-[#F3F1EC] transition-colors">{{ __('Sign in') }}</a></li>
-                        <li><a href="{{ route('register') }}" class="hover:text-[#F3F1EC] transition-colors">{{ __('Create Shipper Account') }}</a></li>
+                    <ul class="space-y-0.5 sm:space-y-2 text-xs text-[#B5B0A6]">
+                        <li><a href="#corridors" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1 hover:text-[#F3F1EC] transition-colors">{{ __('Freight modes') }}</a></li>
+                        <li><a href="#record" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1 hover:text-[#F3F1EC] transition-colors">{{ __('Timeline') }}</a></li>
+                        <li><a href="#network" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1 hover:text-[#F3F1EC] transition-colors">{{ __('Network map') }}</a></li>
+                        <li><a href="{{ route('login') }}" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1 text-[#D4914A] hover:text-[#F3F1EC] transition-colors">{{ __('Sign in') }}</a></li>
+                        <li><a href="{{ route('register') }}" class="inline-flex items-center min-h-[44px] sm:min-h-0 sm:py-1 hover:text-[#F3F1EC] transition-colors">{{ __('Create Shipper Account') }}</a></li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Subtle Oversized Editorial Wordmark (Inspired by Dribbble Architectural Footer) -->
-            <div class="pt-8 border-t border-[#F3F1EC]/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="font-display text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[#F3F1EC]/90 leading-none">
-                    {{ config('app.name', 'Nusa Freight') }}
+            <!-- Subtle Oversized Editorial Wordmark & Photo Credits -->
+            <div class="pt-8 border-t border-[#F3F1EC]/10 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div class="font-display text-3xl sm:text-5xl font-normal tracking-[-0.03em] text-[#F3F1EC]/90 leading-none">
+                        {{ config('app.name', 'Nusa Freight') }}
+                    </div>
+                    <p class="text-xs text-[#8E897F]">
+                        &copy; {{ date('Y') }} {{ config('app.name', 'Nusa Freight') }} &bull; {{ __('Global multimodal freight by sea, air and road') }}
+                    </p>
                 </div>
-                <p class="text-xs text-[#8E897F]">
-                    &copy; {{ date('Y') }} {{ config('app.name', 'Nusa Freight') }} &bull; {{ __('Global spice freight by sea, air and road') }}
+                <p class="text-[11px] text-[#8E897F]">
+                    {{ __('Photography via Pexels: Matthis Volquardsen, Brett Sayles, Defrino Maasy, and Lucas Agustín.') }}
                 </p>
             </div>
         </div>

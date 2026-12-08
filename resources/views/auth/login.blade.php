@@ -9,7 +9,7 @@
             {{ __('Operations Sign In') }}
         </h1>
         <p class="text-sm text-[#4A4843] leading-relaxed">
-            {{ __('Global spice freight by sea, air and road.') }}
+            {{ __('Global multimodal freight by sea, air and road.') }}
         </p>
     </div>
 

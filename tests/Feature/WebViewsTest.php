@@ -19,7 +19,7 @@ test('public landing page loads successfully with hero and metrics', function ()
 
     $response->assertStatus(200);
     $response->assertSee('Nusa Freight');
-    $response->assertSee('Global spice freight by sea, air and road');
+    $response->assertSee('Global multimodal freight by sea, air and road');
     $response->assertSee('Track Shipment');
     $response->assertSee('Sign In / Portal');
     $response->assertDontSee('>CargoTrace<', false);
@@ -264,17 +264,17 @@ test('nusa freight branding is rendered consistently across public, auth, and po
 
     $landing = $this->get('/');
     $landing->assertStatus(200)
-        ->assertSee('<title>Nusa Freight: Global spice freight by sea, air and road</title>', false)
+        ->assertSee('<title>Nusa Freight: Global multimodal freight by sea, air and road</title>', false)
         ->assertSee('Nusa Freight records consignment progress at every handover point across sea, air, and road corridors.')
-        ->assertSee('Nusa Freight &bull; Global spice freight by sea, air and road', false)
+        ->assertSee('Nusa Freight &bull; Global multimodal freight by sea, air and road', false)
         ->assertDontSee('>CargoTrace<', false)
         ->assertDontSee('CargoTrace records consignment progress');
 
     $login = $this->get('/login');
     $login->assertStatus(200)
-        ->assertSee('<title>Nusa Freight: Global spice freight by sea, air and road</title>', false)
+        ->assertSee('<title>Nusa Freight: Global multimodal freight by sea, air and road</title>', false)
         ->assertSee('Nusa Freight')
-        ->assertSee('Nusa Freight &bull; Global spice freight by sea, air and road', false)
+        ->assertSee('Nusa Freight &bull; Global multimodal freight by sea, air and road', false)
         ->assertDontSee('>CargoTrace<', false);
 
     $register = $this->get('/register');
@@ -290,7 +290,7 @@ test('nusa freight branding is rendered consistently across public, auth, and po
 
     $dashboard = $this->actingAs($admin)->get('/dashboard');
     $dashboard->assertStatus(200)
-        ->assertSee('<title>Nusa Freight: Multimodal Freight &amp; Spice Tracking</title>', false)
+        ->assertSee('<title>Nusa Freight: Multimodal Freight &amp; Cargo Tracking</title>', false)
         ->assertSee('Nusa Freight Operations')
         ->assertSee('Nusa Freight • Multimodal Freight Visibility Platform')
         ->assertDontSee('>CargoTrace<', false);
@@ -299,11 +299,11 @@ test('nusa freight branding is rendered consistently across public, auth, and po
     $this->from('/')->get(route('locale.switch', 'id'))->assertRedirect('/');
     $this->get('/')
         ->assertStatus(200)
-        ->assertSee('<title>Nusa Freight: Kargo rempah global melalui laut, udara, dan darat</title>', false)
+        ->assertSee('<title>Nusa Freight: Logistik kargo multimoda global melalui laut, udara, dan darat</title>', false)
         ->assertSee('Nusa Freight mencatat progres konsinyasi di setiap titik serah terima pada koridor laut, udara, dan darat.');
 
     $this->actingAs($admin)->get('/dashboard')
         ->assertStatus(200)
-        ->assertSee('<title>Nusa Freight: Pelacakan Kargo Multimoda &amp; Rempah</title>', false)
+        ->assertSee('<title>Nusa Freight: Pelacakan Kargo &amp; Logistik Multimoda</title>', false)
         ->assertSee('Nusa Freight • Platform Visibilitas Kargo Multimoda');
 });

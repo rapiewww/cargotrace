@@ -1,4 +1,4 @@
-# CargoTrace: Global spice freight by sea, air and road
+# CargoTrace / Nusa Freight: Global multimodal freight by sea, air and road
 
 [![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat&logo=php&logoColor=white)](https://php.net)
@@ -9,7 +9,7 @@
 
 > **Academic Capstone Project**  
 > Course: Web Programming / Final Individual Project  
-> Domain: Global spice freight by sea, air and road (Indonesian spices and essential oils)  
+> Domain: Global multimodal freight by sea, air and road (containerized, air cargo, and overland logistics)  
 > Local Dev URL: `http://cargotrace.test` (Laravel Herd) or `http://localhost:8000` (Docker)
 
 ---
@@ -313,6 +313,10 @@ This project strictly adheres to the Anti-Slop design guidelines (`.claude/skill
 - **Cinematic Maritime Photography:**
   - *Dark Theme Hero & Login Panel:* Container terminal gantry cranes at dusk (`public/images/backgrounds/bg-dark.webp`), photography courtesy of Unsplash under the Unsplash License (free to use for commercial and non-commercial purposes).
   - *Light Theme Hero Panel:* Daytime container vessel berthing (`public/images/backgrounds/hero-light.webp`), royalty-free maritime photography from Unsplash.
+  - *Sea Freight Corridor (`public/images/corridor-sea.jpg`):* Port with cranes and container ship at sunset by **Matthis Volquardsen** via [Pexels](https://www.pexels.com/photo/port-with-cranes-2326876/).
+  - *Air Freight Corridor (`public/images/corridor-air.jpg`):* Cargo aircraft and apron freight handling at dusk by **Brett Sayles** via [Pexels](https://www.pexels.com/photo/photo-of-airplanes-at-airport-3140204/).
+  - *Road Freight Corridor (`public/images/corridor-road.jpg`):* Container haulage truck at Makassar container terminal by **Defrino Maasy** via [Pexels](https://www.pexels.com/photo/container-terminal-at-port-of-makassar-indonesia-32771783/).
+  - *Closing Editorial CTA Banner (`public/images/closing-multimodal-port.jpg`):* Sunset over shipping port with vessel and aircraft by **Lucas Agustín** via [Pexels](https://www.pexels.com/photo/sunset-over-barcelona-shipping-port-with-plane-37258508/).
 - **Design & Layout Inspirations:**
   - *Axis Logistics / CargoWise TMS:* Operational density, monospace bill of lading formatting, and split-screen milestone tracking.
   - *GlobalLink Maritime:* Visual hierarchy for waypoint progression and UN/LOCODE seaport labeling.
@@ -325,4 +329,4 @@ This project strictly adheres to the Anti-Slop design guidelines (`.claude/skill
 
 ---
 
-&copy; 2026 CargoTrace &bull; Global spice freight by sea, air and road
+&copy; 2026 CargoTrace &bull; Global multimodal freight by sea, air and road

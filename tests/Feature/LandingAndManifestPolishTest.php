@@ -21,6 +21,10 @@ test('landing page renders curated editorial hero, multimodal corridors, and no 
 
     $response->assertStatus(200)
         ->assertSee('images/hero-sunset-terminal.jpg', false)
+        ->assertSee('images/corridor-sea.jpg', false)
+        ->assertSee('images/corridor-air.jpg', false)
+        ->assertSee('images/corridor-road.jpg', false)
+        ->assertSee('images/closing-multimodal-port.jpg', false)
         ->assertSee('bg-[#F3F1EC]', false)
         ->assertSee('bg-[#141413]', false)
         ->assertSee('font-display', false)
@@ -28,7 +32,7 @@ test('landing page renders curated editorial hero, multimodal corridors, and no 
         ->assertSee('Sea Freight')
         ->assertSee('Air Freight')
         ->assertSee('Road Freight')
-        ->assertSee('Indonesian spice freight, tracked from port to buyer')
+        ->assertSee('Multimodal cargo logistics, tracked from origin to delivery')
         ->assertDontSee('🚢')
         ->assertDontSee('✈️')
         ->assertDontSee('🚚');
@@ -46,12 +50,14 @@ test('landing page renders editorial capabilities, featured record, standards fo
     $response = $this->get('/');
 
     $response->assertStatus(200)
-        // Commodities & operational capabilities
-        ->assertSee('Nutmeg')
-        ->assertSee('Cloves')
-        ->assertSee('Patchouli oil')
-        ->assertSee('Cassia')
-        ->assertSee('Vanilla')
+        // Cargo categories, operational capabilities & closing CTA banner
+        ->assertSee('Containerized freight')
+        ->assertSee('Industrial equipment')
+        ->assertSee('Electronics')
+        ->assertSee('Cold-chain cargo')
+        ->assertSee('Bulk commodities')
+        ->assertSee('Move every shipment with clearer operational context')
+        ->assertSee('Matthis Volquardsen')
         ->assertSee('Automated ETA and delay rules')
         ->assertSee('Port, airport and depot weather')
         ->assertSee('Multi-currency FX valuation')
@@ -78,9 +84,10 @@ test('landing page renders editorial capabilities, featured record, standards fo
 
     $idResponse = $this->get('/');
     $idResponse->assertStatus(200)
-        ->assertSee('Pala')
-        ->assertSee('Cengkeh')
-        ->assertSee('Minyak nilam')
+        ->assertSee('Logistik kargo multimoda, terlacak dari asal hingga tujuan')
+        ->assertSee('Kargo peti kemas')
+        ->assertSee('Peralatan industri')
+        ->assertSee('Kelola setiap pengiriman dengan konteks operasional yang jelas')
         ->assertSee('Standar logistik yang didukung')
         ->assertDontSee('—');
 });
