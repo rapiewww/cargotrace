@@ -92,7 +92,7 @@
                 <div class="p-4 rounded-lg bg-[#FAF8F4] border border-[#141413]/10 text-xs space-y-1">
                     <span class="font-medium theme-heading block">{{ $quote->commodity_description }}</span>
                     <span class="font-mono text-[11px] theme-text-secondary block">
-                        {{ __('HS Code:') }} {{ $quote->hs_code ?? '-' }} &bull; {{ __('Packaging:') }} {{ $quote->packaging ?? '-' }} &bull; {{ __('Qty:') }} {{ $quote->quantity }} &bull; {{ $quote->is_hazardous ? __('DG / Essential Oil Handling') : __('Non-Hazardous') }}
+                        {{ __('HS Code:') }} {{ $quote->hs_code ?? '-' }} &bull; {{ __('Packaging:') }} {{ $quote->packaging ?? '-' }} &bull; {{ __('Qty:') }} {{ $quote->quantity }} &bull; {{ $quote->is_hazardous ? __('Dangerous Goods (DG) Handling') : __('Non-Hazardous') }}
                     </span>
                     @if($quote->customer_notes)
                         <p class="theme-text-secondary pt-1">{{ __('Customer Notes:') }} {{ $quote->customer_notes }}</p>
@@ -111,12 +111,12 @@
                         <dd class="theme-heading tabular-nums">{{ number_format((float) $quote->insurance_amount, $decimals) }} {{ $quote->currency_code }}</dd>
                     </div>
                     <div class="flex justify-between py-1.5 border-b theme-border">
-                        <dt class="font-sans theme-text-secondary">{{ __('Export Customs & Phytosanitary Handling') }}</dt>
+                        <dt class="font-sans theme-text-secondary">{{ __('Export Documentation & Customs Handling') }}</dt>
                         <dd class="theme-heading tabular-nums">{{ number_format((float) $quote->customs_handling_amount, $decimals) }} {{ $quote->currency_code }}</dd>
                     </div>
                     @if((float) $quote->hazmat_surcharge_amount > 0)
                         <div class="flex justify-between py-1.5 border-b theme-border">
-                            <dt class="font-sans theme-text-secondary">{{ __('Essential Oil / DG Surcharge') }}</dt>
+                            <dt class="font-sans theme-text-secondary">{{ __('Hazmat / DG Surcharge') }}</dt>
                             <dd class="theme-heading tabular-nums">{{ number_format((float) $quote->hazmat_surcharge_amount, $decimals) }} {{ $quote->currency_code }}</dd>
                         </div>
                     @endif
@@ -200,7 +200,7 @@
                         @csrf
                         <div class="space-y-1.5">
                             <label for="reject-reason" class="text-xs text-[#9E3B3B] font-medium block">{{ __('Decline Quote Reason') }}</label>
-                            <input id="reject-reason" type="text" name="rejection_reason" required placeholder="{{ __('e.g. Embargoed lane or missing phytosanitary permit') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9E3B3B] focus:outline-none">
+                            <input id="reject-reason" type="text" name="rejection_reason" required placeholder="{{ __('e.g. Embargoed lane or incomplete export documentation') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9E3B3B] focus:outline-none">
                         </div>
                         <button type="submit" class="w-full min-h-[44px] py-2 rounded-lg bg-[#FAF0F0] hover:bg-[#9E3B3B] text-[#9E3B3B] hover:text-white border border-[#9E3B3B]/25 font-medium text-xs transition-colors cursor-pointer">
                             {{ __('Decline Quote') }}

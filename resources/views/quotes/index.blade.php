@@ -13,7 +13,7 @@
                 </span>
             </div>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1">
-                {{ __('Request multimodal spice & botanical rate estimates, review operator approvals, and convert confirmed bookings.') }}
+                {{ __('Request multimodal freight rate estimates, review operator approvals, and convert confirmed bookings.') }}
             </p>
         </div>
 
@@ -125,7 +125,7 @@
                             <td class="py-4 px-4 max-w-xs">
                                 <span class="font-medium theme-heading block truncate">{{ $q->commodity_description }}</span>
                                 <span class="text-[11px] font-mono theme-text-muted">
-                                    {{ $q->hs_code ? 'HS '.$q->hs_code : __('General Spice Cargo') }}
+                                    {{ $q->hs_code ? 'HS '.$q->hs_code : __('General Cargo') }}
                                 </span>
                             </td>
                             @if(! $user->isCustomer())

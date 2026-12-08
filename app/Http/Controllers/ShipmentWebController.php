@@ -321,7 +321,7 @@ class ShipmentWebController extends Controller
         if (empty($items) && ! empty($validated['container_number'])) {
             $items[] = [
                 'container_number' => $validated['container_number'],
-                'description' => 'Spice Cargo Consignment',
+                'description' => 'General Cargo Consignment',
                 'quantity' => 1,
                 'weight_kg' => 1000,
                 'volume_cbm' => 10,

@@ -22,7 +22,7 @@ class CommercialPdfBuilder
         // Header Banner
         $lines[] = '0.078 0.078 0.075 rg 40 735 515 65 re f';
         $lines[] = self::textCmd(56, 774, 'F2', 16, 'NUSA FREIGHT', [0.953, 0.945, 0.925]);
-        $lines[] = self::textCmd(56, 754, 'F1', 9, 'Multimodal Spice & Essential Oil Export Visibility', [0.710, 0.690, 0.651]);
+        $lines[] = self::textCmd(56, 754, 'F1', 9, 'Global Multimodal Freight & Logistics Operations', [0.710, 0.690, 0.651]);
         $lines[] = self::textCmd(355, 774, 'F2', 12, $docTitle, [0.831, 0.569, 0.290]);
         $lines[] = self::textCmd(355, 754, 'F3', 10, 'Doc: '.$docNumber, [0.953, 0.945, 0.925]);
 

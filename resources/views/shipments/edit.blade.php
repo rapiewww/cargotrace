@@ -204,7 +204,7 @@
                     <div class="space-y-1.5">
                         <label for="cargo_type" class="text-xs theme-text-secondary font-medium block">{{ __('Cargo Type') }} <span class="text-[#9A4E1C]">*</span></label>
                         <select name="cargo_type" id="cargo_type" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
-                            @foreach(['SPICES_BULK', 'ESSENTIAL_OILS', 'FCL', 'LCL', 'AIR_FREIGHT', 'REEFER', 'BULK'] as $ct)
+                            @foreach(['FCL', 'LCL', 'REEFER', 'AIR_FREIGHT', 'FTL', 'GENERAL_CARGO', 'BULK', 'SPICES_BULK', 'ESSENTIAL_OILS'] as $ct)
                                 <option value="{{ $ct }}" {{ old('cargo_type', $shipment->cargo_type) === $ct ? 'selected' : '' }}>{{ $ct }}</option>
                             @endforeach
                         </select>

@@ -72,7 +72,7 @@
                 </div>
                 <div class="space-y-1.5">
                     <label for="create-user-business" class="text-xs theme-text-secondary font-medium block">{{ __('Business Type') }}</label>
-                    <input id="create-user-business" type="text" name="business_type" value="{{ old('business_type') }}" placeholder="Spice Exporter" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
+                    <input id="create-user-business" type="text" name="business_type" value="{{ old('business_type') }}" placeholder="Global Freight Shipper" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none">
                 </div>
             </div>
 

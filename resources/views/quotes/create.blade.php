@@ -47,18 +47,18 @@
                         </div>
                     @endif
 
-                    <!-- Spice / Essential Oil Presets -->
+                    <!-- Multimodal Cargo Presets -->
                     <div class="p-3.5 rounded-lg theme-card-elevated border theme-border space-y-2">
-                        <span class="text-[11px] font-medium theme-text-secondary block">{{ __('Commodity Presets (Indonesian Spice & Botanical Trade)') }}</span>
+                        <span class="text-[11px] font-medium theme-text-secondary block">{{ __('Cargo Load Presets (Sea, Air & Road)') }}</span>
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" data-preset="nutmeg" class="preset-btn px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
-                                {{ __('Banda Nutmeg (SEA Reefer)') }}
+                            <button type="button" data-preset="sea_fcl" class="preset-btn min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
+                                {{ __('Industrial Electronics (SEA FCL)') }}
                             </button>
-                            <button type="button" data-preset="patchouli" class="preset-btn px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
-                                {{ __('Aceh Patchouli Oil (AIR Hazmat)') }}
+                            <button type="button" data-preset="air_hazmat" class="preset-btn min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
+                                {{ __('Cold-Chain Diagnostics (AIR Hazmat)') }}
                             </button>
-                            <button type="button" data-preset="cloves" class="preset-btn px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
-                                {{ __('Lampung Black Pepper (SEA FCL)') }}
+                            <button type="button" data-preset="road_ftl" class="preset-btn min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-[#141413]/14 hover:border-[#9A4E1C] text-xs theme-heading transition-colors cursor-pointer">
+                                {{ __('CNC Machinery Assemblies (ROAD FTL)') }}
                             </button>
                         </div>
                     </div>
@@ -118,11 +118,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="sm:col-span-2 space-y-1.5">
                             <label for="quote-commodity" class="text-xs theme-text-secondary font-medium block">{{ __('Commodity Description') }} <span class="text-[#9A4E1C]">*</span></label>
-                            <input id="quote-commodity" type="text" name="commodity_description" required value="{{ old('commodity_description', 'Whole Banda Nutmeg Grade A') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
+                            <input id="quote-commodity" type="text" name="commodity_description" required value="{{ old('commodity_description', 'Palletized Industrial Electronics') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                         </div>
                         <div class="space-y-1.5">
                             <label for="quote-hs-code" class="text-xs theme-text-secondary font-medium block">{{ __('HS Code') }}</label>
-                            <input id="quote-hs-code" type="text" name="hs_code" value="{{ old('hs_code', '0908.11') }}" placeholder="0908.11" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:outline-none">
+                            <input id="quote-hs-code" type="text" name="hs_code" value="{{ old('hs_code', '8504.40') }}" placeholder="8504.40" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border font-mono focus:border-[#9A4E1C] focus:outline-none">
                         </div>
                     </div>
 
@@ -160,20 +160,20 @@
                         </div>
                         <div class="space-y-1.5">
                             <label for="quote-packaging" class="text-xs theme-text-secondary font-medium block">{{ __('Packaging') }}</label>
-                            <input id="quote-packaging" type="text" name="packaging" value="{{ old('packaging', 'Vacuum Foil Cartons') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
+                            <input id="quote-packaging" type="text" name="packaging" value="{{ old('packaging', 'ISPM-15 Euro Pallets') }}" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between gap-4 pt-1">
                         <label class="flex items-center gap-2 theme-text-primary cursor-pointer">
                             <input id="quote-hazardous" type="checkbox" name="is_hazardous" value="1" {{ old('is_hazardous') ? 'checked' : '' }} class="rounded theme-input border theme-border accent-[#9A4E1C]">
-                            <span>{{ __('Essential Oil / Hazardous Botanical Handling (DG Surcharge)') }}</span>
+                            <span>{{ __('Dangerous Goods / Hazmat Handling (DG Surcharge)') }}</span>
                         </label>
                     </div>
 
                     <div class="space-y-1.5">
                         <label for="quote-notes" class="text-xs theme-text-secondary font-medium block">{{ __('Special Instructions (Optional)') }}</label>
-                        <textarea id="quote-notes" name="customer_notes" rows="2" placeholder="{{ __('e.g. Phytosanitary certificate, temperature log, or consignee contact...') }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none"></textarea>
+                        <textarea id="quote-notes" name="customer_notes" rows="2" placeholder="{{ __('e.g. Customs packing list, temperature log, or consignee contact...') }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none"></textarea>
                     </div>
 
                     <div class="pt-4 border-t theme-border flex flex-wrap items-center justify-between gap-3">
@@ -220,11 +220,11 @@
                             <dd id="est-insurance" class="theme-heading tabular-nums"></dd>
                         </div>
                         <div class="flex items-center justify-between py-1.5 border-b theme-border">
-                            <dt class="font-sans theme-text-secondary">{{ __('Export Customs & Phyto Handling') }}</dt>
+                            <dt class="font-sans theme-text-secondary">{{ __('Export Documentation & Customs') }}</dt>
                             <dd id="est-customs" class="theme-heading tabular-nums"></dd>
                         </div>
                         <div class="flex items-center justify-between py-1.5 border-b theme-border">
-                            <dt class="font-sans theme-text-secondary">{{ __('Hazmat / Essential Oil Surcharge') }}</dt>
+                            <dt class="font-sans theme-text-secondary">{{ __('Hazmat / DG Surcharge') }}</dt>
                             <dd id="est-hazmat" class="theme-heading tabular-nums"></dd>
                         </div>
                     </dl>
@@ -342,35 +342,35 @@ document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const p = btn.dataset.preset;
-            if (p === 'nutmeg') {
-                modeSelect.value = 'SEA';
-                syncLocationOptions(false);
-                document.getElementById('quote-cargo-type').value = 'REEFER';
-                document.getElementById('quote-commodity').value = 'Whole Banda Nutmeg & Mace Grade A (Humidity Controlled)';
-                document.getElementById('quote-hs-code').value = '0908.11';
-                document.getElementById('quote-weight').value = '14200';
-                document.getElementById('quote-volume').value = '26.5';
-                document.getElementById('quote-declared-value').value = '92000';
-                document.getElementById('quote-hazardous').checked = false;
-            } else if (p === 'patchouli') {
-                modeSelect.value = 'AIR';
-                syncLocationOptions(false);
-                document.getElementById('quote-cargo-type').value = 'AIR_FREIGHT';
-                document.getElementById('quote-commodity').value = 'Aceh Patchouli Essential Oil (Epoxy-Lined Drums)';
-                document.getElementById('quote-hs-code').value = '3301.29';
-                document.getElementById('quote-weight').value = '1280';
-                document.getElementById('quote-volume').value = '3.2';
-                document.getElementById('quote-declared-value').value = '84500';
-                document.getElementById('quote-hazardous').checked = true;
-            } else {
+            if (p === 'sea_fcl') {
                 modeSelect.value = 'SEA';
                 syncLocationOptions(false);
                 document.getElementById('quote-cargo-type').value = 'FCL';
-                document.getElementById('quote-commodity').value = 'Lampung FAQ Black Pepper (20ft FCL)';
-                document.getElementById('quote-hs-code').value = '0904.11';
-                document.getElementById('quote-weight').value = '18000';
+                document.getElementById('quote-commodity').value = 'Palletized Power Inverters & Control Units (20ft FCL)';
+                document.getElementById('quote-hs-code').value = '8504.40';
+                document.getElementById('quote-weight').value = '12500';
                 document.getElementById('quote-volume').value = '28.0';
-                document.getElementById('quote-declared-value').value = '64000';
+                document.getElementById('quote-declared-value').value = '94000';
+                document.getElementById('quote-hazardous').checked = false;
+            } else if (p === 'air_hazmat') {
+                modeSelect.value = 'AIR';
+                syncLocationOptions(false);
+                document.getElementById('quote-cargo-type').value = 'AIR_FREIGHT';
+                document.getElementById('quote-commodity').value = 'Temperature-Controlled Diagnostic Reagents (ULD)';
+                document.getElementById('quote-hs-code').value = '3002.15';
+                document.getElementById('quote-weight').value = '960';
+                document.getElementById('quote-volume').value = '3.4';
+                document.getElementById('quote-declared-value').value = '78500';
+                document.getElementById('quote-hazardous').checked = true;
+            } else {
+                modeSelect.value = 'ROAD';
+                syncLocationOptions(false);
+                document.getElementById('quote-cargo-type').value = 'FTL';
+                document.getElementById('quote-commodity').value = 'Precision CNC Spindle & Servo Assemblies';
+                document.getElementById('quote-hs-code').value = '8466.93';
+                document.getElementById('quote-weight').value = '8400';
+                document.getElementById('quote-volume').value = '22.0';
+                document.getElementById('quote-declared-value').value = '52000';
                 document.getElementById('quote-hazardous').checked = false;
             }
             runEstimate();

@@ -23,7 +23,7 @@
                 {{ __('Freight News') }}
             </h1>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1">
-                {{ __('Global industry bulletins covering ocean shipping, air cargo capacity, road haulage corridors, and spice trade hubs.') }}
+                {{ __('Global industry bulletins covering ocean shipping, air cargo capacity, road haulage corridors, and international trade hubs.') }}
             </p>
         </div>
 

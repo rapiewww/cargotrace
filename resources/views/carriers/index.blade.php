@@ -13,7 +13,7 @@
                 </span>
             </div>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1">
-                {{ __('Ocean shipping lines, air cargo carriers, and regional road hauliers operating across global spice trade lanes.') }}
+                {{ __('Ocean shipping lines, air cargo carriers, and regional road hauliers operating across global multimodal trade lanes.') }}
             </p>
         </div>
 

@@ -48,7 +48,7 @@ class InvoiceService
                 ],
                 [
                     'code' => 'CUS-DOC',
-                    'description' => 'Export Phytosanitary, COO & Customs Clearance Handling',
+                    'description' => 'Export Documentation, COO & Customs Clearance Handling',
                     'amount' => round((float) $quote->customs_handling_amount, $decimals),
                 ],
             ];
@@ -56,7 +56,7 @@ class InvoiceService
             if ((float) $quote->hazmat_surcharge_amount > 0) {
                 $lineItems[] = [
                     'code' => 'HZ-OIL',
-                    'description' => 'Essential Oil / Hazardous Botanical Handling Surcharge',
+                    'description' => 'Dangerous Goods (DG) / Hazmat Handling Surcharge',
                     'amount' => round((float) $quote->hazmat_surcharge_amount, $decimals),
                 ];
             }

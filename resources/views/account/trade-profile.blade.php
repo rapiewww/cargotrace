@@ -79,13 +79,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
                     <label for="trade-company-name" class="text-xs theme-text-secondary font-medium block">{{ __('Legal Company Name') }}</label>
-                    <input id="trade-company-name" type="text" name="company_name" value="{{ old('company_name', $user->company_name) }}" placeholder="PT Rempah Nusantara Sejahtera" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
+                    <input id="trade-company-name" type="text" name="company_name" value="{{ old('company_name', $user->company_name) }}" placeholder="PT Nusantara Global Logistik" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                 </div>
                 <div class="space-y-1.5">
                     <label for="trade-business-type" class="text-xs theme-text-secondary font-medium block">{{ __('Business Category') }}</label>
                     <select id="trade-business-type" name="business_type" class="w-full min-h-[44px] px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none">
                         <option value="">{{ __('Select category') }}</option>
-                        @foreach(['Spice Exporter', 'Wholesale Importer', 'Fragrance House', 'Botanical Processor', 'Trading House'] as $cat)
+                        @foreach(['Manufacturer / Exporter', 'Wholesale Importer', '3PL / Freight Buyer', 'Cold-Chain Distributor', 'Trading House', 'Spice Exporter'] as $cat)
                             <option value="{{ $cat }}" {{ old('business_type', $user->business_type) === $cat ? 'selected' : '' }}>{{ __($cat) }}</option>
                         @endforeach
                     </select>

@@ -179,13 +179,15 @@
                     <div class="space-y-1.5">
                         <label for="cargo_type" class="text-xs theme-text-secondary font-medium block">{{ __('Cargo Type') }} <span class="text-[#9A4E1C]">*</span></label>
                         <select name="cargo_type" id="cargo_type" required class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border text-xs truncate focus:border-[#9A4E1C] focus:ring-1 focus:ring-[#9A4E1C]/30 focus:outline-none transition-colors">
-                            @php $oldCargoType = old('cargo_type', 'SPICES_BULK'); @endphp
-                            <option value="SPICES_BULK" {{ $oldCargoType === 'SPICES_BULK' ? 'selected' : '' }}>{{ __('Spices (Bulk / Dry Cargo)') }}</option>
-                            <option value="ESSENTIAL_OILS" {{ $oldCargoType === 'ESSENTIAL_OILS' ? 'selected' : '' }}>{{ __('Essential Oils (Fragrance Grade)') }}</option>
+                            @php $oldCargoType = old('cargo_type', 'FCL'); @endphp
                             <option value="FCL" {{ $oldCargoType === 'FCL' ? 'selected' : '' }}>{{ __('FCL (Full Container Load)') }}</option>
                             <option value="LCL" {{ $oldCargoType === 'LCL' ? 'selected' : '' }}>{{ __('LCL (Less Container Load)') }}</option>
-                            <option value="AIR_FREIGHT" {{ $oldCargoType === 'AIR_FREIGHT' ? 'selected' : '' }}>{{ __('Priority Air Express') }}</option>
                             <option value="REEFER" {{ $oldCargoType === 'REEFER' ? 'selected' : '' }}>{{ __('Reefer (Temperature-Controlled)') }}</option>
+                            <option value="AIR_FREIGHT" {{ $oldCargoType === 'AIR_FREIGHT' ? 'selected' : '' }}>{{ __('Priority Air Express') }}</option>
+                            <option value="FTL" {{ $oldCargoType === 'FTL' ? 'selected' : '' }}>{{ __('FTL (Dedicated Road Truck)') }}</option>
+                            <option value="GENERAL_CARGO" {{ $oldCargoType === 'GENERAL_CARGO' ? 'selected' : '' }}>{{ __('General / Palletized Cargo') }}</option>
+                            <option value="SPICES_BULK" {{ $oldCargoType === 'SPICES_BULK' ? 'selected' : '' }}>{{ __('Bulk Agricultural / Dry Cargo') }}</option>
+                            <option value="ESSENTIAL_OILS" {{ $oldCargoType === 'ESSENTIAL_OILS' ? 'selected' : '' }}>{{ __('Drummed Liquids / Oils') }}</option>
                         </select>
                     </div>
 
@@ -251,16 +253,16 @@
 
                 @php
                     $oldItems = old('items', [[
-                        'description' => 'Nutmeg & Clove Essential Oils',
-                        'sku' => '3301.29',
+                        'description' => 'Palletized Industrial Electronics',
+                        'sku' => '8504.40',
                         'quantity' => 10,
                         'weight_kg' => 1200,
                         'volume_cbm' => 4.5,
                     ]]);
                     if (!is_array($oldItems) || count($oldItems) === 0) {
                         $oldItems = [[
-                            'description' => 'Nutmeg & Clove Essential Oils',
-                            'sku' => '3301.29',
+                            'description' => 'Palletized Industrial Electronics',
+                            'sku' => '8504.40',
                             'quantity' => 10,
                             'weight_kg' => 1200,
                             'volume_cbm' => 4.5,
