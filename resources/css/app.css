@@ -328,33 +328,33 @@ html.light .leaflet-control-attribution a {
     background-color: var(--bg-surface) !important;
 }
 
-/* Curated Editorial Obsidian Leaflet Maps (Landing, 2D Dashboard Map, Public Tracking Map, Shipment Route Map) */
+/* Curated Warm Daylight Editorial Cartography for Leaflet Maps (Landing, 2D Dashboard Map, Public Tracking Map, Shipment Route Map) */
 #landing-world-map.leaflet-container,
 #globe-2d-canvas.leaflet-container,
 #public-tracking-map.leaflet-container,
 #shipment-route-map.leaflet-container {
-    background: #141413 !important;
+    background: #B9CDD7 !important;
     font-family: var(--font-sans) !important;
 }
 #landing-world-map .leaflet-tile-pane,
 #globe-2d-canvas .leaflet-tile-pane,
 #public-tracking-map .leaflet-tile-pane,
 #shipment-route-map .leaflet-tile-pane {
-    filter: grayscale(100%) invert(100%) brightness(0.82) contrast(1.08) sepia(12%) !important;
+    filter: saturate(0.62) contrast(0.98) brightness(0.98) sepia(6%) !important;
 }
 #landing-world-map .leaflet-control-attribution,
 #globe-2d-canvas .leaflet-control-attribution,
 #public-tracking-map .leaflet-control-attribution,
 #shipment-route-map .leaflet-control-attribution {
-    background: rgba(20, 20, 19, 0.85) !important;
-    color: #8E897F !important;
+    background: rgba(243, 241, 236, 0.92) !important;
+    color: #4A4843 !important;
     font-size: 10px !important;
 }
 #landing-world-map .leaflet-control-attribution a,
 #globe-2d-canvas .leaflet-control-attribution a,
 #public-tracking-map .leaflet-control-attribution a,
 #shipment-route-map .leaflet-control-attribution a {
-    color: #B5B0A6 !important;
+    color: #9A4E1C !important;
 }
 #landing-world-map .leaflet-popup-content-wrapper,
 #globe-2d-canvas .leaflet-popup-content-wrapper,

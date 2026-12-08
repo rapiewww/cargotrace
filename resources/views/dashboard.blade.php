@@ -146,12 +146,12 @@
 
     <!-- TOP SECTION: Deep Obsidian Global View (3D Earth Globe / 2D Map) + Main Statistics -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <!-- LEFT 9 COLS: Deep Obsidian "Global View" Focal Stage -->
-        <div id="dashboard-map-shell" data-map-data-url="{{ route('dashboard.map-data') }}" class="xl:col-span-9 relative rounded-2xl bg-[#141413] text-[#F3F1EC] border border-[#141413]/15 overflow-hidden flex flex-col justify-between min-h-[540px]">
+        <!-- LEFT 9 COLS: Maritime Night-Slate "Global View" Focal Stage -->
+        <div id="dashboard-map-shell" data-map-data-url="{{ route('dashboard.map-data') }}" class="xl:col-span-9 relative rounded-2xl bg-[#131B26] text-[#F3F1EC] border border-[#141413]/15 overflow-hidden flex flex-col justify-between min-h-[540px]">
             <!-- Top Controls Overlay: Title, Status, Delay Popover, Coordinates + Filter Tabs & Legend -->
             <div class="relative z-20 p-5 sm:p-6 flex flex-col xl:flex-row xl:items-start justify-between gap-4 pointer-events-none">
                 <!-- Left Title & Compact Delay Popover -->
-                <div class="space-y-2 max-w-sm shrink-0 pointer-events-auto font-sans bg-[#141413]/85 backdrop-blur-sm rounded-xl p-3 xl:bg-transparent xl:backdrop-blur-none xl:p-0">
+                <div class="space-y-2 max-w-sm shrink-0 pointer-events-auto font-sans bg-[#141413]/88 backdrop-blur-sm rounded-xl p-3.5 border border-[#F3F1EC]/12">
                     <div>
                         <div class="flex items-center gap-2.5">
                             <h1 class="font-display text-2xl sm:text-3xl font-normal text-[#F3F1EC] tracking-[-0.02em]">
@@ -281,23 +281,23 @@
                     <!-- Legend Pill (Mode geometry + Delay severity + Markers) -->
                     <div class="px-3 py-1.5 rounded-lg bg-[#1C1B19]/85 border border-[#F3F1EC]/10 text-[10px] text-[#B5B0A6] flex flex-wrap items-center justify-start xl:justify-end gap-x-3 gap-y-1 max-w-full">
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 bg-[#D8D1C5] rounded inline-block"></span>
+                            <span class="w-3 h-0.5 bg-[#52A87E] rounded inline-block"></span>
                             <x-mode-icon mode="SEA" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Sea (Solid arc)') }}</span>
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 border-b-2 border-dashed border-[#D8D1C5] inline-block"></span>
+                            <span class="w-3 h-0.5 border-b-2 border-dashed border-[#52A87E] inline-block"></span>
                             <x-mode-icon mode="AIR" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Air (Dashed high arc)') }}</span>
                         </span>
                         <span class="flex items-center gap-1">
-                            <span class="w-3 h-0.5 bg-[#D8D1C5] rounded inline-block"></span>
+                            <span class="w-3 h-0.5 bg-[#52A87E] rounded inline-block"></span>
                             <x-mode-icon mode="ROAD" class="w-3 h-3 text-[#B5B0A6]" />
                             <span>{{ __('Road (Straight line)') }}</span>
                         </span>
                         <span class="w-px h-3 bg-[#F3F1EC]/15 hidden sm:inline-block"></span>
                         <span class="flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-[#D8D1C5] inline-block"></span> {{ __('On time') }}
+                            <span class="w-2 h-2 rounded-full bg-[#52A87E] inline-block"></span> {{ __('On time') }}
                         </span>
                         <span class="flex items-center gap-1">
                             <span class="w-2 h-2 rounded-full bg-[#C89B5A] inline-block"></span> {{ __('Low') }}
@@ -323,7 +323,7 @@
             <div id="globe-3d-canvas" class="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing"></div>
 
             <!-- 2D Leaflet Map Canvas (Alternative) -->
-            <div id="globe-2d-canvas" data-map-data-url="{{ route('dashboard.map-data') }}" role="region" aria-label="{{ __('2D Leaflet shipment route map') }}" class="absolute inset-0 w-full h-full z-10 hidden bg-[#141413]"></div>
+            <div id="globe-2d-canvas" data-map-data-url="{{ route('dashboard.map-data') }}" role="region" aria-label="{{ __('2D Leaflet shipment route map') }}" class="absolute inset-0 w-full h-full z-10 hidden bg-[#B9CDD7]"></div>
 
             <!-- Empty / Loading / Error States Inside Map -->
             <div id="map-empty-state" role="status" aria-live="polite" class="{{ count($mapData['shipments'] ?? []) === 0 ? '' : 'hidden ' }}absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none">

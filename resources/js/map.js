@@ -142,14 +142,25 @@ export function getBezierCurve(start, end, numPoints = 64, mode = 'SEA') {
 }
 
 /**
- * Map delay severity and active exception status to Muted Editorial cartography colors.
+ * Map delay severity and active exception status to 3D / dark-stage cartography colors.
  */
 export function getSeverityColor(delaySeverity, hasException = false) {
     const sev = String(delaySeverity || 'NONE').toUpperCase();
-    if (hasException || sev === 'HIGH') return '#C96565';
-    if (sev === 'MEDIUM') return '#D4914A';
-    if (sev === 'LOW') return '#C89B5A';
-    return '#D8D1C5';
+    if (hasException || sev === 'HIGH') return '#F06868';
+    if (sev === 'MEDIUM') return '#F29244';
+    if (sev === 'LOW') return '#EAB66A';
+    return '#6FD6A3';
+}
+
+/**
+ * High-contrast route stroke colors for Warm Daylight 2D Leaflet OpenStreetMap tiles.
+ */
+export function getLeafletSeverityColor(delaySeverity, hasException = false) {
+    const sev = String(delaySeverity || 'NONE').toUpperCase();
+    if (hasException || sev === 'HIGH') return '#B92B2B';
+    if (sev === 'MEDIUM') return '#C45114';
+    if (sev === 'LOW') return '#B06A18';
+    return '#1F6E54';
 }
 
 /**
@@ -298,12 +309,12 @@ export function initWorldMap(containerId, options = {}) {
     normalized.locations.forEach(loc => {
         try {
             const marker = L.circleMarker([loc.lat, loc.lng], {
-                radius: 3.8,
-                fillColor: '#B5B0A6',
-                color: '#141413',
-                weight: 1.4,
+                radius: 4.0,
+                fillColor: '#334155',
+                color: '#FFFFFF',
+                weight: 1.5,
                 opacity: 1,
-                fillOpacity: 0.85,
+                fillOpacity: 0.9,
             }).addTo(map);
 
             marker.bindPopup(`
@@ -321,11 +332,12 @@ export function initWorldMap(containerId, options = {}) {
     normalized.routes.forEach(route => {
         try {
             const geometry = computeRouteGeometry(route, { numPoints: 64 });
-            const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
+            const strokeColor = getLeafletSeverityColor(route.delay_severity, route.has_exception);
+            const popupSeverityColor = getSeverityColor(route.delay_severity, route.has_exception);
             const isAlert = route.is_delayed || route.has_exception;
             const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.1 : (route.mode === 'AIR' ? 1.6 : 1.8);
-            const opacity = isAlert ? 0.90 : 0.55;
+            const weight = route.mode === 'ROAD' ? 2.6 : (route.mode === 'AIR' ? 2.2 : 2.4);
+            const opacity = isAlert ? 0.94 : 0.82;
             const modeLabel = route.mode === 'AIR' ? 'Air' : (route.mode === 'ROAD' ? 'Road' : 'Sea');
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
@@ -338,7 +350,7 @@ export function initWorldMap(containerId, options = {}) {
                         <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 9999px; background: rgba(243, 241, 236, 0.08); color: #F3F1EC; border: 1px solid rgba(243, 241, 236, 0.14);">${getModeSvg(route.mode, 11)} <span>${modeLabel}</span></span>
                     </div>
                     <div style="color: #B5B0A6; margin-top: 4px;">${escapeHtml(origName)} &rarr; ${escapeHtml(destName)}</div>
-                    <div style="margin-top: 4px; font-weight: 600; color: ${isAlert ? strokeColor : '#73A588'};">
+                    <div style="margin-top: 4px; font-weight: 600; color: ${isAlert ? popupSeverityColor : '#73A588'};">
                         ${escapeHtml(route.status_label)} (${escapeHtml(severityText)})
                     </div>
                 </div>
@@ -354,21 +366,21 @@ export function initWorldMap(containerId, options = {}) {
 
                 const ringColor = getMarkerRingColor();
                 const origMarker = L.circleMarker(coords.originLatLng, {
-                    radius: 4.5,
-                    fillColor: '#F3F1EC',
+                    radius: 5,
+                    fillColor: '#FFFFFF',
                     color: ringColor,
-                    weight: 1.8,
+                    weight: 2.0,
                     opacity: 1,
-                    fillOpacity: 0.95,
+                    fillOpacity: 1,
                 }).bindPopup(popupHtml);
 
                 const destMarker = L.circleMarker(coords.destinationLatLng, {
-                    radius: 4.5,
+                    radius: 5,
                     fillColor: '#D4914A',
                     color: ringColor,
-                    weight: 1.8,
+                    weight: 2.0,
                     opacity: 1,
-                    fillOpacity: 0.95,
+                    fillOpacity: 1,
                 }).bindPopup(popupHtml);
 
                 const items = [polyline, origMarker, destMarker];
@@ -442,10 +454,10 @@ export function initShipmentRouteMap(containerId, shipment) {
     const orig = route.originMeta;
     const dest = route.destinationMeta;
     const curr = route.currentMeta;
-    const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
+    const strokeColor = getLeafletSeverityColor(route.delay_severity, route.has_exception);
     const isAlert = route.is_delayed || route.has_exception;
     const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-    const weight = route.mode === 'ROAD' ? 2.6 : 2.2;
+    const weight = route.mode === 'ROAD' ? 2.8 : 2.4;
 
     const routeBounds = L.latLngBounds(geometry.points);
     if (geometry.currentLatLng) {
@@ -463,7 +475,7 @@ export function initShipmentRouteMap(containerId, shipment) {
                 color: strokeColor,
                 weight,
                 dashArray,
-                opacity: isAlert ? 0.92 : 0.72,
+                opacity: isAlert ? 0.94 : 0.82,
             }).addTo(map);
         } catch (err) {
             console.error('[CargoTrace Map] Failed to render shipment route polyline:', err);
@@ -472,7 +484,7 @@ export function initShipmentRouteMap(containerId, shipment) {
         try {
             L.circleMarker(coords.originLatLng, {
                 radius: 5.5,
-                fillColor: '#F3F1EC',
+                fillColor: '#FFFFFF',
                 color: '#141413',
                 weight: 2,
                 fillOpacity: 1,
@@ -497,9 +509,9 @@ export function initShipmentRouteMap(containerId, shipment) {
             try {
                 const marker = L.circleMarker(coords.currentLatLng, {
                     radius: 6.5,
-                    fillColor: isAlert ? strokeColor : '#73A588',
-                    color: '#141413',
-                    weight: 2,
+                    fillColor: isAlert ? strokeColor : '#1F6E54',
+                    color: '#FFFFFF',
+                    weight: 2.2,
                     fillOpacity: 1,
                 }).addTo(map).bindPopup(`<b>Current Location:</b> ${escapeHtml(curr.name || curr.location_name || 'Checkpoint')} (${escapeHtml(curr.code || curr.display_code || curr.unlocode || '')})`, popupOptions);
                 if (openCurrentPopup) {

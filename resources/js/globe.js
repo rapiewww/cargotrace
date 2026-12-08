@@ -1,5 +1,6 @@
 import Globe from 'globe.gl';
 import L from 'leaflet';
+import { AmbientLight, DirectionalLight } from 'three';
 import {
     computeGlobeArcAltitude,
     computeRouteGeometry,
@@ -9,6 +10,7 @@ import {
 } from './geo';
 import {
     createMap,
+    getLeafletSeverityColor,
     getModeSvg,
     getSeverityColor,
     getSeverityLabel,
@@ -148,15 +150,15 @@ function buildShipmentPopupHtml(route, pointRole, locationName, locationCode = '
 }
 
 /**
- * Get image textures and atmosphere colors for the Deep Obsidian Globe stage
+ * Get illuminated NASA Blue Marble textures and crisp atmosphere colors for the 3D Globe stage.
  */
 function getGlobeThemeConfig() {
     return {
-        globeImage: '/images/globe/earth-obsidian.jpg',
+        globeImage: '/images/globe/earth-blue-marble.jpg',
         bumpImage: '/images/globe/earth-topology.png',
-        atmosphereColor: '#8E897F',
-        atmosphereAltitude: 0.10,
-        labelColor: 'rgba(216, 209, 197, 0.82)',
+        atmosphereColor: '#6E9BC5',
+        atmosphereAltitude: 0.14,
+        labelColor: 'rgba(248, 246, 241, 0.94)',
     };
 }
 
@@ -171,6 +173,16 @@ export function updateMaritimeGlobeTheme(theme) {
         .atmosphereColor(cfg.atmosphereColor)
         .atmosphereAltitude(cfg.atmosphereAltitude)
         .labelColor(() => cfg.labelColor);
+
+    try {
+        if (typeof globeInstance.lights === 'function') {
+            const dirLight = new DirectionalLight(0xfff8ed, 1.15);
+            dirLight.position.set(18, 24, 16);
+            globeInstance.lights([new AmbientLight(0xffffff, 2.45), dirLight]);
+        }
+    } catch (e) {
+        // Fallback to globe.gl default lights
+    }
 
     renderGlobeData(currentDataset);
 }
@@ -198,12 +210,12 @@ function renderGlobeData(dataset) {
             const isAlert = route.is_delayed || route.has_exception;
 
             const arcAltitude = computeGlobeArcAltitude(route.mode, route.origin, route.destination);
-            const arcStroke = isAlert ? (route.mode === 'ROAD' ? 0.28 : 0.34) : (route.mode === 'ROAD' ? 0.18 : 0.22);
+            const arcStroke = isAlert ? (route.mode === 'ROAD' ? 0.34 : 0.42) : (route.mode === 'ROAD' ? 0.24 : 0.30);
             const arcDashLength = route.mode === 'AIR' ? 0.25 : 1.0;
             const arcDashGap = route.mode === 'AIR' ? 0.12 : 0;
 
-            const startAlpha = isAlert ? 0.78 : 0.36;
-            const endAlpha = isAlert ? 0.94 : 0.58;
+            const startAlpha = isAlert ? 0.86 : 0.70;
+            const endAlpha = isAlert ? 0.98 : 0.92;
 
             const origCode = getLocCode(route.originMeta) || 'ORI';
             const destCode = getLocCode(route.destinationMeta) || 'DST';
@@ -258,15 +270,15 @@ function renderGlobeData(dataset) {
         country: loc.country,
         lat: loc.lat,
         lng: loc.lng,
-        size: 0.34,
-        color: '#B5B0A6',
+        size: 0.30,
+        color: '#F3F1EC',
     }));
 
     const labelsData = pointsData.map(p => ({
         lat: p.lat,
         lng: p.lng,
         text: p.code,
-        size: 0.95,
+        size: 0.62,
     }));
 
     runLayerSafely('3D globe layer commit', () => {
@@ -379,7 +391,7 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .pointLng('lng')
         .pointColor('color')
         .pointAltitude(0.004)
-        .pointRadius(0.34)
+        .pointRadius(0.30)
         .pointLabel(d => `
             <div style="font-family: 'Inter', sans-serif; background: #1C1B19; border: 1px solid rgba(243,241,236,0.14); border-radius: 8px; padding: 6px 10px; color: #F3F1EC; font-size: 11px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
                 <div style="font-weight: 600; color: #D4914A;">${escapeHtml(d.name)}</div>
@@ -390,9 +402,9 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .labelLng('lng')
         .labelText('text')
         .labelSize('size')
-        .labelDotRadius(0.22)
+        .labelDotRadius(0.20)
         .labelColor(() => themeCfg.labelColor)
-        .labelResolution(2)
+        .labelResolution(3)
         .ringLat('lat')
         .ringLng('lng')
         .ringColor('color')
@@ -400,6 +412,16 @@ export function initMaritimeGlobe(containerId, options = {}) {
         .ringMaxRadius(1.1)
         .ringPropagationSpeed(prefersReducedMotion() ? 0 : 1.0)
         .ringRepeatPeriod(2000);
+
+    try {
+        if (typeof globeInstance.lights === 'function') {
+            const dirLight = new DirectionalLight(0xfff8ed, 1.15);
+            dirLight.position.set(18, 24, 16);
+            globeInstance.lights([new AmbientLight(0xffffff, 2.45), dirLight]);
+        }
+    } catch (e) {
+        // Fallback to globe.gl default lights
+    }
 
     renderGlobeData(currentDataset);
 
@@ -450,12 +472,12 @@ function renderLeaflet2DData(dataset) {
     routes.forEach(route => {
         runLayerSafely(`2D route ${route.tracking_number || route.id || 'unknown'}`, () => {
             const geometry = computeRouteGeometry(route, { numPoints: 64 });
-            const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
+            const strokeColor = getLeafletSeverityColor(route.delay_severity, route.has_exception);
             const isAlert = route.is_delayed || route.has_exception;
 
             const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.2 : (route.mode === 'AIR' ? 1.7 : 1.9);
-            const opacity = isAlert ? 0.90 : 0.55;
+            const weight = route.mode === 'ROAD' ? 2.6 : (route.mode === 'AIR' ? 2.2 : 2.4);
+            const opacity = isAlert ? 0.94 : 0.82;
 
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
@@ -475,12 +497,12 @@ function renderLeaflet2DData(dataset) {
 
                 const originMarker = runLayerSafely(`origin marker ${route.tracking_number}`, () => {
                     const marker = L.circleMarker(coords.originLatLng, {
-                        radius: 4.5,
-                        fillColor: '#F3F1EC',
+                        radius: 5,
+                        fillColor: '#FFFFFF',
                         color: markerRingColor,
-                        weight: 1.8,
+                        weight: 2.0,
                         opacity: 1,
-                        fillOpacity: 0.95,
+                        fillOpacity: 1,
                     }).addTo(leafletRouteLayer);
                     marker.bindPopup(buildShipmentPopupHtml(
                         route,
@@ -493,12 +515,12 @@ function renderLeaflet2DData(dataset) {
 
                 const destinationMarker = runLayerSafely(`destination marker ${route.tracking_number}`, () => {
                     const marker = L.circleMarker(coords.destinationLatLng, {
-                        radius: 4.5,
+                        radius: 5,
                         fillColor: '#D4914A',
                         color: markerRingColor,
-                        weight: 1.8,
+                        weight: 2.0,
                         opacity: 1,
-                        fillOpacity: 0.95,
+                        fillOpacity: 1,
                     }).addTo(leafletRouteLayer);
                     marker.bindPopup(buildShipmentPopupHtml(
                         route,
@@ -513,10 +535,10 @@ function renderLeaflet2DData(dataset) {
                 if (coords.currentLatLng && route.currentMeta) {
                     currentMarker = runLayerSafely(`current marker ${route.tracking_number}`, () => {
                         const marker = L.circleMarker(coords.currentLatLng, {
-                            radius: 6.2,
-                            fillColor: isAlert ? strokeColor : '#73A588',
-                            color: markerRingColor,
-                            weight: 2.0,
+                            radius: 6.5,
+                            fillColor: isAlert ? strokeColor : '#1F6E54',
+                            color: '#FFFFFF',
+                            weight: 2.2,
                             opacity: 1,
                             fillOpacity: 1,
                         }).addTo(leafletRouteLayer);
@@ -802,7 +824,17 @@ export async function setMapFilter(filterKey) {
 
     if (!mapDataUrl) {
         currentDataset = filterDatasetClientSide(initialDataset, key);
-        renderGlobeData(currentDataset);
+        try {
+        if (typeof globeInstance.lights === 'function') {
+            const dirLight = new DirectionalLight(0xfff8ed, 1.15);
+            dirLight.position.set(18, 24, 16);
+            globeInstance.lights([new AmbientLight(0xffffff, 2.45), dirLight]);
+        }
+    } catch (e) {
+        // Fallback to globe.gl default lights
+    }
+
+    renderGlobeData(currentDataset);
         renderLeaflet2DData(currentDataset);
         if (currentMode === '2D' && leafletMapInstance) {
             leafletMapInstance.invalidateSize({ animate: false });
@@ -846,7 +878,17 @@ export async function setMapFilter(filterKey) {
         const payload = json && json.data ? json.data : json;
         currentDataset = normalizeMapDataset({ initialData: payload });
 
-        renderGlobeData(currentDataset);
+        try {
+        if (typeof globeInstance.lights === 'function') {
+            const dirLight = new DirectionalLight(0xfff8ed, 1.15);
+            dirLight.position.set(18, 24, 16);
+            globeInstance.lights([new AmbientLight(0xffffff, 2.45), dirLight]);
+        }
+    } catch (e) {
+        // Fallback to globe.gl default lights
+    }
+
+    renderGlobeData(currentDataset);
         renderLeaflet2DData(currentDataset);
 
         if (currentMode === '2D' && leafletMapInstance) {
@@ -859,7 +901,17 @@ export async function setMapFilter(filterKey) {
         }
         setErrorState(true);
         currentDataset = filterDatasetClientSide(initialDataset, key);
-        renderGlobeData(currentDataset);
+        try {
+        if (typeof globeInstance.lights === 'function') {
+            const dirLight = new DirectionalLight(0xfff8ed, 1.15);
+            dirLight.position.set(18, 24, 16);
+            globeInstance.lights([new AmbientLight(0xffffff, 2.45), dirLight]);
+        }
+    } catch (e) {
+        // Fallback to globe.gl default lights
+    }
+
+    renderGlobeData(currentDataset);
         renderLeaflet2DData(currentDataset);
         if (currentMode === '2D' && leafletMapInstance) {
             leafletMapInstance.invalidateSize({ animate: false });
