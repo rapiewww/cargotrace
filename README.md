@@ -351,6 +351,7 @@ This project strictly adheres to the Anti-Slop design guidelines (`.claude/skill
 - **Academic Integrity Statement:** This platform was developed as an individual university final project for Web Programming.
 - **Anti-Slop Design Community:** Built strictly following the design ethos and delivery gates of the open-source **Anti-Slop Guidelines** (`.claude/skills/anti-slop/antislop.md`) for dignified typography, zero synthetic marketing claims, dual-theme parity, and accessible contrast.
 - **Cinematic Maritime Photography:**
+  - *Landing & Auth Hero Terminal (`public/images/hero-sunset-terminal.jpg`):* Large industrial container terminal district by **K** via [Pexels](https://www.pexels.com/photo/large-industrial-district-of-modern-city-6572481/).
   - *Dark Theme Hero & Login Panel:* Container terminal gantry cranes at dusk (`public/images/backgrounds/bg-dark.webp`), photography courtesy of Unsplash under the Unsplash License (free to use for commercial and non-commercial purposes).
   - *Light Theme Hero Panel:* Daytime container vessel berthing (`public/images/backgrounds/hero-light.webp`), royalty-free maritime photography from Unsplash.
   - *Sea Freight Corridor (`public/images/corridor-sea.jpg`):* Port with cranes and container ship at sunset by **Matthis Volquardsen** via [Pexels](https://www.pexels.com/photo/port-with-cranes-2326876/).
