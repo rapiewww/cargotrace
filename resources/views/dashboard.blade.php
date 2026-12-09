@@ -149,9 +149,9 @@
         <!-- LEFT 9 COLS: Maritime Night-Slate "Global View" Focal Stage -->
         <div id="dashboard-map-shell" data-map-data-url="{{ route('dashboard.map-data') }}" class="xl:col-span-9 relative rounded-2xl bg-[#131B26] text-[#F3F1EC] border border-[#141413]/15 overflow-hidden flex flex-col justify-between min-h-[540px]">
             <!-- Top Controls Overlay: Title, Status, Delay Popover, Coordinates + Filter Tabs & Legend -->
-            <div class="relative z-20 p-5 sm:p-6 flex flex-col xl:flex-row xl:items-start justify-between gap-4 pointer-events-none">
+            <div class="relative z-20 p-3.5 sm:p-6 flex flex-col xl:flex-row xl:items-start justify-between gap-2.5 sm:gap-4 pointer-events-none">
                 <!-- Left Title & Compact Delay Popover -->
-                <div class="space-y-2 max-w-sm shrink-0 pointer-events-auto font-sans bg-[#141413]/88 backdrop-blur-sm rounded-xl p-3.5 border border-[#F3F1EC]/12">
+                <div class="space-y-1.5 sm:space-y-2 max-w-sm shrink-0 pointer-events-auto font-sans bg-[#141413]/88 backdrop-blur-sm rounded-xl p-3 sm:p-3.5 border border-[#F3F1EC]/12">
                     <div>
                         <div class="flex items-center gap-2.5">
                             <h1 class="font-display text-2xl sm:text-3xl font-normal text-[#F3F1EC] tracking-[-0.02em]">
@@ -207,8 +207,8 @@
                             </details>
                         </div>
 
-                        <!-- Camera Center Coordinates Display -->
-                        <div class="text-[11px] text-[#8E897F] pt-2 font-sans">
+                        <!-- Camera Center Coordinates Display (Desktop/Tablet) -->
+                        <div class="hidden sm:block text-[11px] text-[#8E897F] pt-2 font-sans">
                             {{ __('Map center (lat, lng):') }} <span id="map-coord-lat" class="font-mono text-[#D4914A] font-medium">18.000000</span>, <span id="map-coord-lng" class="font-mono text-[#D4914A] font-medium">110.000000</span>
                         </div>
                     </div>
@@ -278,8 +278,24 @@
                         </button>
                     </div>
 
-                    <!-- Legend Pill (Mode geometry + Delay severity + Markers) -->
-                    <div class="px-3 py-1.5 rounded-lg bg-[#1C1B19]/85 border border-[#F3F1EC]/10 text-[10px] text-[#B5B0A6] flex flex-wrap items-center justify-start xl:justify-end gap-x-3 gap-y-1 max-w-full">
+                    <!-- Compact Mobile Legend Toggle -->
+                    <details class="sm:hidden relative">
+                        <summary class="px-2.5 py-1 rounded-lg bg-[#1C1B19]/90 border border-[#F3F1EC]/12 text-[11px] font-medium text-[#B5B0A6] hover:text-[#F3F1EC] cursor-pointer inline-flex items-center gap-1.5 list-none">
+                            <span class="w-2 h-2 rounded-full bg-[#52A87E] inline-block"></span>
+                            <span>{{ __('Map legend') }}</span>
+                        </summary>
+                        <div class="mt-1.5 p-2.5 rounded-lg bg-[#1C1B19]/95 border border-[#F3F1EC]/14 text-[10px] text-[#B5B0A6] flex flex-wrap items-center gap-x-3 gap-y-1.5 shadow-xl">
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-[#52A87E] rounded inline-block"></span> {{ __('Sea') }}</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 border-b-2 border-dashed border-[#52A87E] inline-block"></span> {{ __('Air') }}</span>
+                            <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-[#52A87E] rounded inline-block"></span> {{ __('Road') }}</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#52A87E] inline-block"></span> {{ __('On time') }}</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#D4914A] inline-block"></span> {{ __('Delayed') }}</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#C96565] inline-block"></span> {{ __('Exception') }}</span>
+                        </div>
+                    </details>
+
+                    <!-- Legend Pill (Desktop/Tablet) -->
+                    <div class="hidden sm:flex px-3 py-1.5 rounded-lg bg-[#1C1B19]/85 border border-[#F3F1EC]/10 text-[10px] text-[#B5B0A6] flex-wrap items-center justify-start xl:justify-end gap-x-3 gap-y-1 max-w-full">
                         <span class="flex items-center gap-1">
                             <span class="w-3 h-0.5 bg-[#52A87E] rounded inline-block"></span>
                             <x-mode-icon mode="SEA" class="w-3 h-3 text-[#B5B0A6]" />
@@ -320,10 +336,10 @@
             </div>
 
             <!-- 3D Earth Globe Canvas (Default) -->
-            <div id="globe-3d-canvas" class="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing"></div>
+            <div id="globe-3d-canvas" class="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing transition-opacity duration-200"></div>
 
             <!-- 2D Leaflet Map Canvas (Alternative) -->
-            <div id="globe-2d-canvas" data-map-data-url="{{ route('dashboard.map-data') }}" role="region" aria-label="{{ __('2D Leaflet shipment route map') }}" class="absolute inset-0 w-full h-full z-10 hidden bg-[#141413]"></div>
+            <div id="globe-2d-canvas" data-map-data-url="{{ route('dashboard.map-data') }}" role="region" aria-label="{{ __('2D Leaflet shipment route map') }}" class="absolute inset-0 w-full h-full z-10 hidden bg-[#141413] transition-opacity duration-200"></div>
 
             <!-- Empty / Loading / Error States Inside Map -->
             <div id="map-empty-state" role="status" aria-live="polite" class="{{ count($mapData['shipments'] ?? []) === 0 ? '' : 'hidden ' }}absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none">

@@ -594,6 +594,7 @@ export function initWorldMap(containerId, options = {}) {
                         weight,
                         dashArray,
                         opacity,
+                        className: dashArray ? 'ct-route-animated' : '',
                     }).bindPopup(popupHtml).addTo(layerObj);
 
                     addPinToLayer(layerKey, layerObj, coords.originLatLng, 'light');

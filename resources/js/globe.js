@@ -494,6 +494,7 @@ function renderLeaflet2DData(dataset) {
                         weight,
                         dashArray,
                         opacity,
+                        className: dashArray ? 'ct-route-animated' : '',
                     }).addTo(leafletRouteLayer);
                     line.bindPopup(buildShipmentPopupHtml(route, 'Route', routeLabel));
                     return line;

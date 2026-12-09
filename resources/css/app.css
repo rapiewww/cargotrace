@@ -359,6 +359,19 @@ html.light .leaflet-control-attribution a {
 .ct-wireframe-pin:hover {
     transform: scale(1.1);
 }
+@keyframes ct-route-flow {
+    to {
+        stroke-dashoffset: -22;
+    }
+}
+.ct-route-animated {
+    animation: ct-route-flow 1.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ct-route-animated {
+        animation: none !important;
+    }
+}
 .ct-country-label-wrapper {
     background: transparent !important;
     border: none !important;
