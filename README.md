@@ -35,7 +35,7 @@ International freight operations span ocean container lines, air cargo freighter
 - **Multimodal Sea, Air & Road Freight Domain:** Tracks sea containers (ISO 6346 & B/L across UN/LOCODE seaports), air cargo (11-digit mod-7 AWB across IATA airports), and road haulage (vehicle plate & CMR across depots and borders) for general containerized cargo, industrial equipment, electronics, cold-chain goods, and bulk commodities.
 - **Per-Mode Deterministic Delay & ETA Engine:** Rigorous, reproducible schedule variance calculation (AIR 3h/12h, ROAD 6h/24h, SEA 12h/48h) with automated customer alerts.
 - **B2B KYB Onboarding, Freight Quotations & Invoicing:** Verified shipper trade profile onboarding, distance-and-mode freight rate estimation, operator quote approval, commercial PDF invoicing, and Stripe/Midtrans sandbox webhook settlement.
-- **Curated Warm Stone & Deep Obsidian Editorial UI:** Single curated design system (`#F3F1EC` workspace, `#141413` sidebar and stage, `#9A4E1C`/`#D4914A` accent) paired with an illuminated NASA Blue Marble 3D Globe and Warm Daylight OpenStreetMap 2D cartography.
+- **Curated Warm Stone & Deep Obsidian Editorial UI:** Single curated design system (`#F3F1EC` workspace, `#141413` sidebar and stage, `#9A4E1C`/`#D4914A` accent) paired with an illuminated NASA Blue Marble 3D Globe, Dark Wireframe Vector 2D world maps (`world-atlas` + `topojson-client`), and Warm Daylight OpenStreetMap detail route maps.
 - **Responsive Grouped Sidebar:** Grouped operations, intelligence (Location Weather, Currency FX, Freight News), master data, and administration navigation with an icon rail collapse mode (`w-20` / `w-64`).
 - **Multi-Tenant Role-Based Access Control (RBAC):** Distinct permission boundaries and automated query scoping for `admin`, `operator`, and `customer` personas.
 - **Truthful Telemetry Provenance:** Explicit provenance badges (`LIVE`, `CACHED`, or `SIMULATED`) and context-only external feeds (`context only, not a delay prediction`).
@@ -290,7 +290,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (258 tests, 11,606 assertions)
+# Run complete test suite (258 tests, 11,616 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -364,6 +364,7 @@ This project strictly adheres to the Anti-Slop design guidelines (`.claude/skill
 - **Third-Party Services & Open Data:**
   - **Open-Meteo & Marine API:** Atmospheric and oceanic wave metrics licensed under [CC BY 4.0](https://open-meteo.com).
   - **OpenStreetMap & Nominatim:** Geographic map tiles and geocoding &copy; [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL.
+  - **Natural Earth (`world-atlas`, `topojson-client`, `d3-geo`):** Public-domain vector country borders and geographic projection utilities (ISC License) powering the Dark Wireframe 2D world maps.
   - **ExchangeRate-API & Frankfurter:** Multi-currency spot rates and ECB historical time-series data.
   - **Freight RSS News Feeds:** Syndicated industry editorial excerpts across sea, air, and road courtesy of *gCaptain*, *The Maritime Executive*, *Splash247*, *World Cargo News*, *Container News*, *Seatrade Maritime*, *Hellenic Shipping News*, *Air Cargo News*, *Air Cargo Week*, *FreightWaves*, *Transport Topics*, *Commercial Carrier Journal*, and *Supply Chain Dive*.
 - **AI Tool Assistance:** Generative AI tools (Claude Code / Antigravity) were used in a pair-programming capacity for boilerplate scaffolding, unit test suites, and documentation refinement under developer direction and rigorous verification.
