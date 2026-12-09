@@ -566,8 +566,8 @@
                 </div>
 
                 <!-- Interactive Leaflet Corridor Map -->
-                <div class="relative rounded-2xl overflow-hidden border border-[#F3F1EC]/12 bg-[#1C1B19]">
-                    <div id="landing-world-map" class="w-full h-[320px] sm:h-[440px] lg:h-[520px] z-10"></div>
+                <div class="relative rounded-2xl overflow-hidden border border-[#F3F1EC]/12 bg-[#141413]">
+                    <div id="landing-world-map" class="w-full h-[320px] sm:h-[440px] lg:h-[520px] z-10 bg-[#141413]"></div>
                     @if(empty($mapShipments))
                         <div class="absolute inset-0 z-20 flex items-center justify-center p-6 pointer-events-none">
                             <div class="px-4 py-3 rounded-lg bg-[#1C1B19] border border-[#F3F1EC]/14 text-xs text-[#B5B0A6]">

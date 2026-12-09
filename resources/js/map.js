@@ -1,4 +1,7 @@
 import L from 'leaflet';
+import { geoArea, geoCentroid } from 'd3-geo';
+import { feature } from 'topojson-client';
+import countriesAtlas from 'world-atlas/countries-110m.json';
 import {
     computeGlobeArcAltitude,
     computeRouteGeometry,
@@ -176,7 +179,196 @@ export function getSeverityLabel(delaySeverity, hasException = false) {
 }
 
 /**
- * Shared map factory using config-driven OpenStreetMap tiles.
+ * Build GeoJSON world country features (excluding Antarctica) with -360 / +360 wrapped copies
+ * so Leaflet worldCopyJump panning always renders continuous wireframe borders.
+ */
+let cachedWorldWireframeGeoJson = null;
+
+function unwrapAndShiftRingCoords(ring, lngOffset) {
+    if (!Array.isArray(ring) || ring.length === 0) return [];
+    const result = [];
+    let prevLng = Number(ring[0][0]) + lngOffset;
+    result.push([prevLng, Number(ring[0][1])]);
+
+    for (let i = 1; i < ring.length; i++) {
+        let lng = Number(ring[i][0]) + lngOffset;
+        const lat = Number(ring[i][1]);
+        while (lng - prevLng > 180) lng -= 360;
+        while (lng - prevLng < -180) lng += 360;
+        result.push([lng, lat]);
+        prevLng = lng;
+    }
+    return result;
+}
+
+function shiftGeometryCoords(geometry, lngOffset) {
+    if (!geometry) return geometry;
+    if (geometry.type === 'Polygon') {
+        return {
+            ...geometry,
+            coordinates: geometry.coordinates.map(ring => unwrapAndShiftRingCoords(ring, lngOffset)),
+        };
+    }
+    if (geometry.type === 'MultiPolygon') {
+        return {
+            ...geometry,
+            coordinates: geometry.coordinates.map(poly => poly.map(ring => unwrapAndShiftRingCoords(ring, lngOffset))),
+        };
+    }
+    return geometry;
+}
+
+export function getWorldWireframeGeoJson() {
+    if (cachedWorldWireframeGeoJson) return cachedWorldWireframeGeoJson;
+
+    const geo = feature(countriesAtlas, countriesAtlas.objects.countries);
+    const baseFeatures = (geo.features || []).filter(f => String(f.id) !== '010');
+    const wrappedFeatures = [];
+
+    [-360, 0, 360].forEach(offset => {
+        baseFeatures.forEach(f => {
+            wrappedFeatures.push({
+                type: 'Feature',
+                id: `${f.id}_${offset}`,
+                properties: f.properties,
+                geometry: shiftGeometryCoords(f.geometry, offset),
+            });
+        });
+    });
+
+    cachedWorldWireframeGeoJson = {
+        type: 'FeatureCollection',
+        features: wrappedFeatures,
+    };
+
+    return cachedWorldWireframeGeoJson;
+}
+
+/**
+ * Add vector wireframe world borders to a Leaflet map on a non-interactive basemap pane.
+ */
+export function addWireframeBasemap(map) {
+    if (!map) return null;
+
+    if (!map.getPane('wireframeBasemap')) {
+        const pane = map.createPane('wireframeBasemap');
+        pane.style.zIndex = '200';
+    }
+
+    if (!map.getPane('wireframeLabels')) {
+        const labelPane = map.createPane('wireframeLabels');
+        labelPane.style.zIndex = '250';
+        labelPane.style.pointerEvents = 'none';
+    }
+
+    const geoJsonData = getWorldWireframeGeoJson();
+
+    const layer = L.geoJSON(geoJsonData, {
+        pane: 'wireframeBasemap',
+        interactive: true,
+        style: {
+            color: 'rgba(243, 241, 236, 0.24)',
+            weight: 0.8,
+            opacity: 1,
+            fillColor: '#1A1918',
+            fillOpacity: 1,
+        },
+        onEachFeature: (feat, featLayer) => {
+            const name = feat?.properties?.name;
+            if (name) {
+                featLayer.bindTooltip(escapeHtml(name), {
+                    sticky: true,
+                    direction: 'top',
+                    opacity: 0.95,
+                    className: 'ct-country-tooltip',
+                });
+            }
+        },
+    }).addTo(map);
+
+    // Precompute label metadata once from base features (offset 0), sorted largest-first
+    const baseFeatures = (geoJsonData.features || []).filter(f => String(f.id).endsWith('_0'));
+    const countryLabels = baseFeatures
+        .map(f => {
+            const name = f?.properties?.name;
+            if (!name) return null;
+            const [lng, lat] = geoCentroid(f);
+            if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -60 || lat > 78) return null;
+            const area = geoArea(f);
+            const shortName = name === 'United States of America' ? 'United States'
+                : (name === 'Russian Federation' ? 'Russia' : name);
+            return { name: shortName, lat, lng, area };
+        })
+        .filter(Boolean)
+        .sort((a, b) => b.area - a.area);
+
+    const labelLayerGroup = L.layerGroup().addTo(map);
+
+    const renderCountryLabels = () => {
+        labelLayerGroup.clearLayers();
+        const zoom = map.getZoom();
+        const minArea = zoom >= 4 ? 0 : (zoom >= 3 ? 0.004 : 0.015);
+        const minLatGap = zoom >= 4 ? 3.5 : (zoom >= 3 ? 7 : 13);
+        const minLngGap = zoom >= 4 ? 7 : (zoom >= 3 ? 13 : 22);
+        const placed = [];
+
+        countryLabels.forEach(item => {
+            if (item.area < minArea) return;
+            const overlaps = placed.some(p => Math.abs(p.lat - item.lat) < minLatGap && Math.abs(p.lng - item.lng) < minLngGap);
+            if (overlaps) return;
+            placed.push(item);
+
+            [-360, 0, 360].forEach(offset => {
+                L.marker([item.lat, item.lng + offset], {
+                    pane: 'wireframeLabels',
+                    interactive: false,
+                    icon: L.divIcon({
+                        className: 'ct-country-label-wrapper',
+                        iconSize: [120, 16],
+                        iconAnchor: [60, 8],
+                        html: `<span class="ct-country-label">${escapeHtml(item.name)}</span>`,
+                    }),
+                }).addTo(labelLayerGroup);
+            });
+        });
+    };
+
+    renderCountryLabels();
+    map.on('zoomend', renderCountryLabels);
+
+    return layer;
+}
+
+/**
+ * Create a circular editorial pin icon matching the dark wireframe map aesthetic.
+ */
+export function createWireframePinIcon(mode = 'SEA', options = {}) {
+    const {
+        variant = 'light', // 'light' | 'sage' | 'amber' | 'crimson'
+        size = 26,
+    } = options;
+
+    const palette = {
+        light: { bg: '#F3F1EC', fg: '#141413', ring: '#141413' },
+        sage: { bg: '#D8DEC8', fg: '#141413', ring: '#141413' },
+        amber: { bg: '#D4914A', fg: '#141413', ring: '#141413' },
+        crimson: { bg: '#C96565', fg: '#F3F1EC', ring: '#141413' },
+    };
+
+    const colors = palette[variant] || palette.light;
+    const iconSize = Math.round(size * 0.5);
+
+    return L.divIcon({
+        className: 'ct-wireframe-pin-wrapper',
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -(size / 2 + 4)],
+        html: `<div class="ct-wireframe-pin" style="width:${size}px;height:${size}px;background:${colors.bg};color:${colors.fg};border-color:${colors.ring};">${getModeSvg(mode, iconSize)}</div>`,
+    });
+}
+
+/**
+ * Shared map factory using config-driven OpenStreetMap tiles or vector wireframe basemap.
  */
 export function createMap(elementId, options = {}) {
     const el = document.getElementById(elementId);
@@ -191,7 +383,7 @@ export function createMap(elementId, options = {}) {
         }
     }
 
-    const { tileOverrides, ...leafletOptions } = options;
+    const { tileOverrides, vectorWireframe = false, ...leafletOptions } = options;
 
     const map = L.map(elementId, {
         center: leafletOptions.center || [22, 18],
@@ -207,14 +399,23 @@ export function createMap(elementId, options = {}) {
 
     el._leaflet_map = map;
 
-    const currentTheme = document.documentElement.getAttribute('data-theme')
-        || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+    if (vectorWireframe) {
+        if (map.attributionControl) {
+            map.attributionControl.setPrefix(false);
+        }
+        map._wireframeLayer = addWireframeBasemap(map);
+        map._isVectorWireframe = true;
+    } else {
+        const currentTheme = document.documentElement.getAttribute('data-theme')
+            || (document.documentElement.classList.contains('light') ? 'light' : 'dark');
 
-    const tileConfig = getTileLayerConfig(currentTheme, tileOverrides);
-    const tileLayer = L.tileLayer(tileConfig.url, tileConfig.options).addTo(map);
+        const tileConfig = getTileLayerConfig(currentTheme, tileOverrides);
+        const tileLayer = L.tileLayer(tileConfig.url, tileConfig.options).addTo(map);
 
-    map._activeTileLayer = tileLayer;
-    map._tileOverrides = tileOverrides || {};
+        map._activeTileLayer = tileLayer;
+        map._tileOverrides = tileOverrides || {};
+    }
+
     activeMaps.add(map);
 
     return map;
@@ -226,11 +427,13 @@ export function createMap(elementId, options = {}) {
 export function updateAllMapsTheme(theme) {
     activeMaps.forEach(map => {
         try {
-            const tileConfig = getTileLayerConfig(theme, map._tileOverrides || {});
-            if (map && map._activeTileLayer) {
-                map.removeLayer(map._activeTileLayer);
-                const newLayer = L.tileLayer(tileConfig.url, tileConfig.options).addTo(map);
-                map._activeTileLayer = newLayer;
+            if (!map._isVectorWireframe) {
+                const tileConfig = getTileLayerConfig(theme, map._tileOverrides || {});
+                if (map && map._activeTileLayer) {
+                    map.removeLayer(map._activeTileLayer);
+                    const newLayer = L.tileLayer(tileConfig.url, tileConfig.options).addTo(map);
+                    map._activeTileLayer = newLayer;
+                }
             }
             if (map && typeof map._onThemeChange === 'function') {
                 map._onThemeChange(theme);
@@ -280,7 +483,8 @@ export function initWorldMap(containerId, options = {}) {
         maxBounds: [[-82, -540], [82, 540]],
         maxBoundsViscosity: 0.7,
         zoomControl: interactive,
-        attributionControl: true,
+        attributionControl: false,
+        vectorWireframe: true,
         worldCopyJump: true,
         scrollWheelZoom: interactive ? 'center' : false,
     });
@@ -303,18 +507,16 @@ export function initWorldMap(containerId, options = {}) {
         ROAD: layerRoad,
     };
 
-    const getMarkerRingColor = () => '#141413';
-
-    // Plot normalized locations
+    // Plot normalized locations as subtle editorial dots
     normalized.locations.forEach(loc => {
         try {
             const marker = L.circleMarker([loc.lat, loc.lng], {
-                radius: 4.0,
-                fillColor: '#334155',
-                color: '#FFFFFF',
-                weight: 1.5,
+                radius: 3.0,
+                fillColor: '#6B6760',
+                color: '#141413',
+                weight: 1.0,
                 opacity: 1,
-                fillOpacity: 0.9,
+                fillOpacity: 0.75,
             }).addTo(map);
 
             marker.bindPopup(`
@@ -328,20 +530,32 @@ export function initWorldMap(containerId, options = {}) {
         }
     });
 
-    // Plot normalized continuous routes with matching origin/destination markers
+    const placedPinKeysByLayer = {
+        ALL: new Set(),
+        DELAYED: new Set(),
+        EXCEPTIONS: new Set(),
+        SEA: new Set(),
+        AIR: new Set(),
+        ROAD: new Set(),
+    };
+
+    // Plot normalized continuous routes with circular editorial icon pins
     normalized.routes.forEach(route => {
         try {
             const geometry = computeRouteGeometry(route, { numPoints: 64 });
-            const strokeColor = getLeafletSeverityColor(route.delay_severity, route.has_exception);
-            const popupSeverityColor = getSeverityColor(route.delay_severity, route.has_exception);
+            const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
             const isAlert = route.is_delayed || route.has_exception;
-            const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.6 : (route.mode === 'AIR' ? 2.2 : 2.4);
-            const opacity = isAlert ? 0.94 : 0.82;
+            const dashArray = route.mode === 'AIR' ? '6, 5' : null;
+            const weight = route.mode === 'ROAD' ? 2.0 : 1.7;
+            const opacity = isAlert ? 0.88 : 0.72;
             const modeLabel = route.mode === 'AIR' ? 'Air' : (route.mode === 'ROAD' ? 'Road' : 'Sea');
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
             const severityText = getSeverityLabel(route.delay_severity, route.has_exception);
+
+            const pinVariant = route.has_exception || String(route.delay_severity || '').toUpperCase() === 'HIGH'
+                ? 'crimson'
+                : (route.is_delayed ? 'amber' : 'sage');
 
             const popupHtml = `
                 <div style="font-family: 'Inter', sans-serif; font-size: 11px;">
@@ -350,47 +564,40 @@ export function initWorldMap(containerId, options = {}) {
                         <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 9999px; background: rgba(243, 241, 236, 0.08); color: #F3F1EC; border: 1px solid rgba(243, 241, 236, 0.14);">${getModeSvg(route.mode, 11)} <span>${modeLabel}</span></span>
                     </div>
                     <div style="color: #B5B0A6; margin-top: 4px;">${escapeHtml(origName)} &rarr; ${escapeHtml(destName)}</div>
-                    <div style="margin-top: 4px; font-weight: 600; color: ${isAlert ? popupSeverityColor : '#73A588'};">
+                    <div style="margin-top: 4px; font-weight: 600; color: ${isAlert ? strokeColor : '#73A588'};">
                         ${escapeHtml(route.status_label)} (${escapeHtml(severityText)})
                     </div>
                 </div>
             `;
 
+            const addPinToLayer = (layerKey, layerObj, latLng, variant) => {
+                const key = `${latLng[0].toFixed(1)},${latLng[1].toFixed(1)}`;
+                if (placedPinKeysByLayer[layerKey].has(key)) return;
+                placedPinKeysByLayer[layerKey].add(key);
+
+                L.marker(latLng, {
+                    icon: createWireframePinIcon(route.mode, { variant, size: 24 }),
+                }).bindPopup(popupHtml).addTo(layerObj);
+            };
+
             const addRouteLayers = (coords) => {
-                const polyline = L.polyline(coords.points, {
-                    color: strokeColor,
-                    weight,
-                    dashArray,
-                    opacity,
-                }).bindPopup(popupHtml);
+                const targetLayers = [['ALL', layerAll]];
+                if (route.is_delayed) targetLayers.push(['DELAYED', layerDelayed]);
+                if (route.has_exception) targetLayers.push(['EXCEPTIONS', layerExceptions]);
+                if (route.mode === 'SEA') targetLayers.push(['SEA', layerSea]);
+                if (route.mode === 'AIR') targetLayers.push(['AIR', layerAir]);
+                if (route.mode === 'ROAD') targetLayers.push(['ROAD', layerRoad]);
 
-                const ringColor = getMarkerRingColor();
-                const origMarker = L.circleMarker(coords.originLatLng, {
-                    radius: 5,
-                    fillColor: '#FFFFFF',
-                    color: ringColor,
-                    weight: 2.0,
-                    opacity: 1,
-                    fillOpacity: 1,
-                }).bindPopup(popupHtml);
+                targetLayers.forEach(([layerKey, layerObj]) => {
+                    L.polyline(coords.points, {
+                        color: strokeColor,
+                        weight,
+                        dashArray,
+                        opacity,
+                    }).bindPopup(popupHtml).addTo(layerObj);
 
-                const destMarker = L.circleMarker(coords.destinationLatLng, {
-                    radius: 5,
-                    fillColor: '#D4914A',
-                    color: ringColor,
-                    weight: 2.0,
-                    opacity: 1,
-                    fillOpacity: 1,
-                }).bindPopup(popupHtml);
-
-                const items = [polyline, origMarker, destMarker];
-                items.forEach(item => {
-                    item.addTo(layerAll);
-                    if (route.is_delayed) item.addTo(layerDelayed);
-                    if (route.has_exception) item.addTo(layerExceptions);
-                    if (route.mode === 'SEA') item.addTo(layerSea);
-                    if (route.mode === 'AIR') item.addTo(layerAir);
-                    if (route.mode === 'ROAD') item.addTo(layerRoad);
+                    addPinToLayer(layerKey, layerObj, coords.originLatLng, 'light');
+                    addPinToLayer(layerKey, layerObj, coords.destinationLatLng, pinVariant);
                 });
             };
 

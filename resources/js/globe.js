@@ -10,7 +10,7 @@ import {
 } from './geo';
 import {
     createMap,
-    getLeafletSeverityColor,
+    createWireframePinIcon,
     getModeSvg,
     getSeverityColor,
     getSeverityLabel,
@@ -467,17 +467,21 @@ function renderLeaflet2DData(dataset) {
     routeRegistry.clear();
 
     const routes = dataset.routes || [];
-    const markerRingColor = '#141413';
+    const placedPinKeys = new Set();
 
     routes.forEach(route => {
         runLayerSafely(`2D route ${route.tracking_number || route.id || 'unknown'}`, () => {
             const geometry = computeRouteGeometry(route, { numPoints: 64 });
-            const strokeColor = getLeafletSeverityColor(route.delay_severity, route.has_exception);
+            const strokeColor = getSeverityColor(route.delay_severity, route.has_exception);
             const isAlert = route.is_delayed || route.has_exception;
 
-            const dashArray = route.mode === 'AIR' ? '7, 5' : null;
-            const weight = route.mode === 'ROAD' ? 2.6 : (route.mode === 'AIR' ? 2.2 : 2.4);
-            const opacity = isAlert ? 0.94 : 0.82;
+            const dashArray = route.mode === 'AIR' ? '6, 5' : null;
+            const weight = route.mode === 'ROAD' ? 2.0 : 1.7;
+            const opacity = isAlert ? 0.9 : 0.76;
+
+            const pinVariant = route.has_exception || String(route.delay_severity || '').toUpperCase() === 'HIGH'
+                ? 'crimson'
+                : (route.is_delayed ? 'amber' : 'sage');
 
             const origName = route.originMeta?.short_name || route.originMeta?.name || 'Origin';
             const destName = route.destinationMeta?.short_name || route.destinationMeta?.name || 'Destination';
@@ -496,14 +500,20 @@ function renderLeaflet2DData(dataset) {
                 });
 
                 const originMarker = runLayerSafely(`origin marker ${route.tracking_number}`, () => {
-                    const marker = L.circleMarker(coords.originLatLng, {
-                        radius: 5,
-                        fillColor: '#FFFFFF',
-                        color: markerRingColor,
-                        weight: 2.0,
-                        opacity: 1,
-                        fillOpacity: 1,
-                    }).addTo(leafletRouteLayer);
+                    const key = `orig:${coords.originLatLng[0].toFixed(1)},${coords.originLatLng[1].toFixed(1)}`;
+                    const marker = placedPinKeys.has(key)
+                        ? L.circleMarker(coords.originLatLng, {
+                            radius: 3.5,
+                            fillColor: '#F3F1EC',
+                            color: '#141413',
+                            weight: 1.5,
+                            opacity: 1,
+                            fillOpacity: 1,
+                        }).addTo(leafletRouteLayer)
+                        : L.marker(coords.originLatLng, {
+                            icon: createWireframePinIcon(route.mode, { variant: 'light', size: 24 }),
+                        }).addTo(leafletRouteLayer);
+                    placedPinKeys.add(key);
                     marker.bindPopup(buildShipmentPopupHtml(
                         route,
                         'Origin',
@@ -514,14 +524,20 @@ function renderLeaflet2DData(dataset) {
                 });
 
                 const destinationMarker = runLayerSafely(`destination marker ${route.tracking_number}`, () => {
-                    const marker = L.circleMarker(coords.destinationLatLng, {
-                        radius: 5,
-                        fillColor: '#D4914A',
-                        color: markerRingColor,
-                        weight: 2.0,
-                        opacity: 1,
-                        fillOpacity: 1,
-                    }).addTo(leafletRouteLayer);
+                    const key = `dest:${coords.destinationLatLng[0].toFixed(1)},${coords.destinationLatLng[1].toFixed(1)}`;
+                    const marker = placedPinKeys.has(key)
+                        ? L.circleMarker(coords.destinationLatLng, {
+                            radius: 4,
+                            fillColor: '#D4914A',
+                            color: '#141413',
+                            weight: 1.5,
+                            opacity: 1,
+                            fillOpacity: 1,
+                        }).addTo(leafletRouteLayer)
+                        : L.marker(coords.destinationLatLng, {
+                            icon: createWireframePinIcon(route.mode, { variant: pinVariant, size: 24 }),
+                        }).addTo(leafletRouteLayer);
+                    placedPinKeys.add(key);
                     marker.bindPopup(buildShipmentPopupHtml(
                         route,
                         'Destination',
@@ -534,13 +550,8 @@ function renderLeaflet2DData(dataset) {
                 let currentMarker = null;
                 if (coords.currentLatLng && route.currentMeta) {
                     currentMarker = runLayerSafely(`current marker ${route.tracking_number}`, () => {
-                        const marker = L.circleMarker(coords.currentLatLng, {
-                            radius: 6.5,
-                            fillColor: isAlert ? strokeColor : '#1F6E54',
-                            color: '#FFFFFF',
-                            weight: 2.2,
-                            opacity: 1,
-                            fillOpacity: 1,
+                        const marker = L.marker(coords.currentLatLng, {
+                            icon: createWireframePinIcon(route.mode, { variant: pinVariant, size: 26 }),
                         }).addTo(leafletRouteLayer);
 
                         const currName = route.currentMeta.location_name || route.currentMeta.name || 'Latest checkpoint';
@@ -634,11 +645,9 @@ export function initRoutes2DMap(containerId, options = {}) {
         maxBounds: [[-82, -540], [82, 540]],
         maxBoundsViscosity: 0.7,
         zoomControl: false,
+        attributionControl: false,
+        vectorWireframe: true,
         worldCopyJump: true,
-        tileOverrides: {
-            tileUrl: dataset.meta?.tile_url,
-            attribution: dataset.meta?.tile_attribution,
-        },
     });
 
     if (!map) return null;

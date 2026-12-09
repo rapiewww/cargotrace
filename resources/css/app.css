@@ -328,30 +328,86 @@ html.light .leaflet-control-attribution a {
     background-color: var(--bg-surface) !important;
 }
 
-/* Curated Warm Daylight Editorial Cartography for Leaflet Maps (Landing, 2D Dashboard Map, Public Tracking Map, Shipment Route Map) */
+/* Dark Wireframe Vector Cartography for World & 2D Dashboard Maps */
 #landing-world-map.leaflet-container,
-#globe-2d-canvas.leaflet-container,
+#globe-2d-canvas.leaflet-container {
+    background: #141413 !important;
+    font-family: var(--font-sans) !important;
+}
+#landing-world-map .leaflet-control-zoom a {
+    background-color: #1C1B19 !important;
+    color: #F3F1EC !important;
+    border-color: rgba(243, 241, 236, 0.14) !important;
+}
+#landing-world-map .leaflet-control-zoom a:hover {
+    background-color: #2A2926 !important;
+    color: #D4914A !important;
+}
+.ct-wireframe-pin-wrapper {
+    background: transparent !important;
+    border: none !important;
+}
+.ct-wireframe-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1.5px solid #141413;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease;
+}
+.ct-wireframe-pin:hover {
+    transform: scale(1.1);
+}
+.ct-country-label-wrapper {
+    background: transparent !important;
+    border: none !important;
+    pointer-events: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+.ct-country-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(243, 241, 236, 0.42);
+    white-space: nowrap;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(20, 20, 19, 0.9);
+    user-select: none;
+    pointer-events: none;
+}
+.ct-country-tooltip {
+    background-color: #1C1B19 !important;
+    color: #F3F1EC !important;
+    border: 1px solid rgba(243, 241, 236, 0.16) !important;
+    border-radius: 6px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+}
+.ct-country-tooltip::before {
+    display: none !important;
+}
+
+/* Curated Warm Daylight Editorial Cartography for Detail Leaflet Maps (Public Tracking Map, Shipment Route Map) */
 #public-tracking-map.leaflet-container,
 #shipment-route-map.leaflet-container {
     background: #B9CDD7 !important;
     font-family: var(--font-sans) !important;
 }
-#landing-world-map .leaflet-tile-pane,
-#globe-2d-canvas .leaflet-tile-pane,
 #public-tracking-map .leaflet-tile-pane,
 #shipment-route-map .leaflet-tile-pane {
     filter: saturate(0.62) contrast(0.98) brightness(0.98) sepia(6%) !important;
 }
-#landing-world-map .leaflet-control-attribution,
-#globe-2d-canvas .leaflet-control-attribution,
 #public-tracking-map .leaflet-control-attribution,
 #shipment-route-map .leaflet-control-attribution {
     background: rgba(243, 241, 236, 0.92) !important;
     color: #4A4843 !important;
     font-size: 10px !important;
 }
-#landing-world-map .leaflet-control-attribution a,
-#globe-2d-canvas .leaflet-control-attribution a,
 #public-tracking-map .leaflet-control-attribution a,
 #shipment-route-map .leaflet-control-attribution a {
     color: #9A4E1C !important;
@@ -365,6 +421,7 @@ html.light .leaflet-control-attribution a {
     border: 1px solid rgba(243, 241, 236, 0.14) !important;
     border-radius: 8px !important;
     box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.45) !important;
+    max-width: min(280px, calc(100vw - 48px)) !important;
 }
 #landing-world-map .leaflet-popup-tip,
 #globe-2d-canvas .leaflet-popup-tip,
