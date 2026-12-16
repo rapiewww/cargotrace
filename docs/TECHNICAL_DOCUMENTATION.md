@@ -449,7 +449,7 @@ Standardized multimodal hub directory (seaports, airports, depots, and border cr
 | `latitude` | `DECIMAL(10,7)`| No | None | - | Latitude coordinate |
 | `longitude` | `DECIMAL(10,7)`| No | None | - | Longitude coordinate |
 | `timezone` | `VARCHAR(100)` | No | None | - | IANA standard timezone identifier |
-| `weather_snapshot` | `JSON` | Yes | `NULL` | - | Cached OpenWeather observation |
+| `weather_snapshot` | `JSON` | Yes | `NULL` | - | Cached Open-Meteo atmospheric observation |
 | `news_snapshot` | `JSON` | Yes | `NULL` | - | Cached port traffic / strike news dispatch |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | - | Record creation timestamp |
 | `updated_at` | `TIMESTAMP` | Yes | `NULL` | - | Record update timestamp |
@@ -530,7 +530,7 @@ Chronological milestone audit trail recording movements and checkpoints.
 | `description` | `TEXT` | Yes | `NULL` | - | Detailed checkpoint observations |
 | `latitude` | `DECIMAL(10,7)`| Yes | `NULL` | - | Event geographic latitude coordinate |
 | `longitude` | `DECIMAL(10,7)`| Yes | `NULL` | - | Event geographic longitude coordinate |
-| `weather_snapshot` | `JSON` | Yes | `NULL` | - | Point-in-time OpenWeather atmospheric telemetry |
+| `weather_snapshot` | `JSON` | Yes | `NULL` | - | Point-in-time Open-Meteo atmospheric observation |
 | `occurred_at` | `DATETIME` | No | None | Index | Actual physical occurrence time |
 | `created_by` | `BIGINT UNSIGNED` | Yes | `NULL` | Foreign Key (`users.id` on delete set null) | Operator who verified and logged event |
 | `created_at` | `TIMESTAMP` | Yes | `NULL` | - | Record creation timestamp |
@@ -771,7 +771,7 @@ For academic evaluation and multi-role testing in this individual university pro
    - Dates: Expected departure in 2 days; expected arrival in 18 days.
 3. **Inspect Automatic FX Conversion:** Submit the form. Notice `converted_value_usd` is automatically converted using the live/cached exchange rate matrix.
 4. **Log Milestones:** On the shipment detail page (`/shipments/{id}`), progress status from `BOOKED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT`.
-   - Observe the OpenWeather atmospheric snapshot automatically captured at Singapore seaport coordinates.
+   - Observe the Open-Meteo atmospheric snapshot automatically captured at Singapore seaport coordinates.
 
 ### Scenario B: Unannounced Severe Schedule Delay & Escalation
 1. **Trigger Delay:** From `/shipments/{id}/edit`, update `estimated_arrival_at` to 48 hours after `expected_arrival_at`. Provide reason: *"Severe typhonic weather in Indian Ocean"*.

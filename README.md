@@ -140,7 +140,7 @@ All live third-party services in CargoTrace operate keyless without requiring AP
 
 1. **Open-Meteo API**:
    - **Endpoints**: `https://api.open-meteo.com/v1/forecast` and `https://marine-api.open-meteo.com/v1/marine`
-   - **Coverage**: Atmospheric temperature, wind speed, rainfall, relative humidity, and visibility across ports, airports, and depots; oceanic wave height, wave period, wave direction, and swell height for seaports only (context only, not a delay prediction).
+   - **Coverage**: Atmospheric temperature, wind speed, rainfall, relative humidity, and visibility across ports, airports, and depots. Shipment creation and tracking checkpoints store these Open-Meteo observations with source metadata. Oceanic wave height, wave period, wave direction, and swell height are available for seaports only (context only, not a delay prediction).
    - **Terms & Attribution**: Free for non-commercial and commercial use with attribution. Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://open-meteo.com).
 2. **ExchangeRate-API**:
    - **Endpoint**: `https://open.er-api.com/v6/latest/USD`
@@ -290,7 +290,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (262 tests, 11,732 assertions)
+# Run complete test suite (262 tests, 11,735 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -312,7 +312,7 @@ php artisan test --filter=DeploymentAndSecurityTest
 
 **Verification Results:**
 - **262 passed tests** (100% green)
-- **11,732 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, seeded current-location consistency, truthful recorded-checkpoint copy, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **11,735 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, seeded current-location consistency, Open-Meteo weather snapshots on shipment creation and checkpoints, truthful recorded-checkpoint copy, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 

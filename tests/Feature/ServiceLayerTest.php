@@ -16,6 +16,8 @@ use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 
@@ -140,6 +142,18 @@ test('ExternalIntegrationService handles weather, currency, news, and geocoding 
 });
 
 test('ShipmentService enforces strict status transitions and handles currency conversion', function () {
+    Cache::flush();
+    Http::fake([
+        'api.open-meteo.com/v1/forecast*' => Http::response([
+            'current' => [
+                'temperature_2m' => 27.2,
+                'relative_humidity_2m' => 70,
+                'weather_code' => 1,
+                'wind_speed_10m' => 12.0,
+            ],
+        ], 200),
+    ]);
+
     $shipmentService = app(ShipmentService::class);
     $customer = User::where('email', 'customer@cargotrace.test')->first();
     $carrier = Carrier::first();
@@ -175,6 +189,8 @@ test('ShipmentService enforces strict status transitions and handles currency co
         ->and($shipment->converted_value_usd)->toBeGreaterThan(0)
         ->and($shipment->items)->toHaveCount(1)
         ->and($shipment->trackingEvents)->toHaveCount(1);
+
+    expect($shipment->trackingEvents->first()->weather_snapshot['source'])->toBe('Open-Meteo Weather API');
 
     // Status transition: CREATED -> BOOKED
     $shipmentService->updateStatus($shipment, 'BOOKED');
@@ -215,6 +231,18 @@ test('ShipmentService enforces strict status transitions and handles currency co
 });
 
 test('TrackingService validates chronological timestamps and attaches live weather', function () {
+    Cache::flush();
+    Http::fake([
+        'api.open-meteo.com/v1/forecast*' => Http::response([
+            'current' => [
+                'temperature_2m' => 26.4,
+                'relative_humidity_2m' => 68,
+                'weather_code' => 2,
+                'wind_speed_10m' => 10.0,
+            ],
+        ], 200),
+    ]);
+
     $trackingService = app(TrackingService::class);
     $shipment = Shipment::where('status', 'CREATED')->first();
     $location = Location::where('unlocode', 'DXB')->first();
@@ -230,6 +258,8 @@ test('TrackingService validates chronological timestamps and attaches live weath
 
     expect($event1)->not->toBeNull()
         ->and($event1->weather_snapshot)->toBeArray()
+        ->and($event1->weather_snapshot['source'])->toBe('Open-Meteo Weather API')
+        ->and($event1->weather_snapshot['data_source'])->toBe('live')
         ->and($shipment->fresh()->status)->toBe('BOOKED');
 
     // 2. Chronological violation (older timestamp than latest event)

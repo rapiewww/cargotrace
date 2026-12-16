@@ -30,6 +30,7 @@ class ShipmentService
 
     public function __construct(
         protected ExternalIntegrationService $externalService,
+        protected WeatherService $weatherService,
         protected AuditService $auditService,
         protected EtaService $etaService
     ) {}
@@ -163,7 +164,7 @@ class ShipmentService
             $origin = Location::find($shipment->origin_location_id);
             $weather = null;
             if ($origin) {
-                $weather = $this->externalService->getWeatherByCoordinates(
+                $weather = $this->weatherService->getPortWeather(
                     (float) $origin->latitude,
                     (float) $origin->longitude,
                     $origin->name

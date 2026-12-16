@@ -13,7 +13,7 @@ use Illuminate\Validation\ValidationException;
 class TrackingService
 {
     public function __construct(
-        protected ExternalIntegrationService $externalService,
+        protected WeatherService $weatherService,
         protected ShipmentService $shipmentService,
         protected EtaService $etaService,
         protected AuditService $auditService
@@ -47,7 +47,7 @@ class TrackingService
 
         $weatherSnapshot = null;
         if ($latitude !== null && $longitude !== null) {
-            $weatherSnapshot = $this->externalService->getWeatherByCoordinates($latitude, $longitude, $locationName);
+            $weatherSnapshot = $this->weatherService->getPortWeather($latitude, $longitude, $locationName);
         }
 
         return DB::transaction(function () use (

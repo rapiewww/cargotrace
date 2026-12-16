@@ -6,8 +6,8 @@
 **Database Driver:** SQLite (`:memory:`) with `RefreshDatabase`  
 **Overall Result:** **PASSED (100% Green)**  
 **Total Tests:** **262 Passed** (0 Failed, 0 Skipped, 0 Incomplete)
-**Total Assertions:** **11,732 Verified Assertions**
-**Total Suite Duration:** 43.772 seconds
+**Total Assertions:** **11,735 Verified Assertions**
+**Total Suite Duration:** 43.878 seconds
 
 ---
 
@@ -41,7 +41,7 @@
 | `tests/Feature/NotificationsPageTest.php` | Notification list, mark-as-read & unread badge counters |
 | `tests/Feature/PaymentWebhookAndSettlementTest.php` | Stripe & Midtrans signed settlement, quote checkout guard & existing shipment booking |
 | `tests/Feature/SeedInvariantsTest.php` | 48-shipment synthetic dataset consistency, current-location agreement, chronological events & codes |
-| `tests/Feature/ServiceLayerTest.php` | Service layer business logic, atomic tracking events, status transitions & milestone progression |
+| `tests/Feature/ServiceLayerTest.php` | Service layer business logic, Open-Meteo event snapshots, atomic tracking events, status transitions & milestone progression |
 | `tests/Feature/ShipmentContainerSearchTest.php` | Global search by ISO 6346 container number, AWB, CMR & tracking number |
 | `tests/Feature/ShipmentCsvExportTest.php` | Multimodal consignment CSV streaming & column header formatting |
 | `tests/Feature/ShipmentCsvImportTest.php` | Multi-row CSV parsing, ISO 6346 validation, preview & atomic rollback |
@@ -60,7 +60,7 @@
 ## 2. Raw Pest Test Execution Output
 
 ```json
-{"tool":"pest","result":"passed","tests":262,"passed":262,"assertions":11732,"duration_ms":43772}
+{"tool":"pest","result":"passed","tests":262,"passed":262,"assertions":11735,"duration_ms":43878}
 ```
 
 ---
