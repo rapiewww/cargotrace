@@ -311,8 +311,8 @@ php artisan test --filter=DeploymentAndSecurityTest
 ```
 
 **Verification Results:**
-- **260 passed tests** (100% green)
-- **11,622 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **261 passed tests** (100% green)
+- **11,628 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 

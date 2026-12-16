@@ -1,9 +1,11 @@
 <?php
 
+use App\Models\AuditLog;
 use App\Models\Carrier;
 use App\Models\Location;
 use App\Models\Notification;
 use App\Models\Shipment;
+use App\Models\TrackingEvent;
 use App\Models\User;
 use App\Policies\ShipmentPolicy;
 use App\Services\AuditService;
@@ -237,6 +239,34 @@ test('TrackingService validates chronological timestamps and attaches live weath
         'title' => 'Time traveler event',
         'occurred_at' => Carbon::now()->subDays(2)->toIso8601String(),
     ]))->toThrow(ValidationException::class);
+});
+
+test('TrackingService rolls back an event when its shipment status transition is rejected', function () {
+    $trackingService = app(TrackingService::class);
+    $shipment = Shipment::where('status', 'CREATED')->firstOrFail();
+    $eventCount = $shipment->trackingEvents()->count();
+    $trackingAuditCount = AuditLog::where('action', 'TRACKING_EVENT_ADDED')
+        ->where('auditable_type', (new TrackingEvent)->getMorphClass())
+        ->where('auditable_id', $shipment->id)
+        ->count();
+    $notificationCount = Notification::where('shipment_id', $shipment->id)->count();
+    $currentLocationId = $shipment->current_location_id;
+
+    expect(fn () => $trackingService->addTrackingEvent($shipment, [
+        'status' => 'IN_TRANSIT',
+        'title' => 'Invalid lifecycle skip',
+        'occurred_at' => now()->addDay()->toIso8601String(),
+    ]))->toThrow(ValidationException::class);
+
+    $shipment->refresh();
+    expect($shipment->status)->toBe('CREATED')
+        ->and($shipment->current_location_id)->toBe($currentLocationId)
+        ->and($shipment->trackingEvents()->count())->toBe($eventCount)
+        ->and(AuditLog::where('action', 'TRACKING_EVENT_ADDED')
+            ->where('auditable_type', (new TrackingEvent)->getMorphClass())
+            ->where('auditable_id', $shipment->id)
+            ->count())->toBe($trackingAuditCount)
+        ->and(Notification::where('shipment_id', $shipment->id)->count())->toBe($notificationCount);
 });
 
 test('ExceptionService reports, records tracking event, and handles resolution', function () {

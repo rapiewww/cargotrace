@@ -5,9 +5,9 @@
 **PHP Runtime:** PHP 8.5 (CLI)  
 **Database Driver:** SQLite (`:memory:`) with `RefreshDatabase`  
 **Overall Result:** **PASSED (100% Green)**  
-**Total Tests:** **260 Passed** (0 Failed, 0 Skipped, 0 Incomplete)
-**Total Assertions:** **11,622 Verified Assertions**
-**Total Suite Duration:** 43.431 seconds
+**Total Tests:** **261 Passed** (0 Failed, 0 Skipped, 0 Incomplete)
+**Total Assertions:** **11,628 Verified Assertions**
+**Total Suite Duration:** 43.792 seconds
 
 ---
 
@@ -41,7 +41,7 @@
 | `tests/Feature/NotificationsPageTest.php` | Notification list, mark-as-read & unread badge counters |
 | `tests/Feature/PaymentWebhookAndSettlementTest.php` | Stripe & Midtrans signed settlement, quote checkout guard & existing shipment booking |
 | `tests/Feature/SeedInvariantsTest.php` | 48-shipment synthetic dataset consistency, chronological events & codes |
-| `tests/Feature/ServiceLayerTest.php` | Service layer business logic, state transitions & milestone progression |
+| `tests/Feature/ServiceLayerTest.php` | Service layer business logic, atomic tracking events, status transitions & milestone progression |
 | `tests/Feature/ShipmentContainerSearchTest.php` | Global search by ISO 6346 container number, AWB, CMR & tracking number |
 | `tests/Feature/ShipmentCsvExportTest.php` | Multimodal consignment CSV streaming & column header formatting |
 | `tests/Feature/ShipmentCsvImportTest.php` | Multi-row CSV parsing, ISO 6346 validation, preview & atomic rollback |
@@ -60,7 +60,7 @@
 ## 2. Raw Pest Test Execution Output
 
 ```json
-{"tool":"pest","result":"passed","tests":260,"passed":260,"assertions":11622,"duration_ms":43431}
+{"tool":"pest","result":"passed","tests":261,"passed":261,"assertions":11628,"duration_ms":43792}
 ```
 
 ---
@@ -76,7 +76,9 @@
    - `Iso6346RuleTest` and `AwbRuleTest` validate container check-digit weighting and 11-digit Air Waybill serial modulo-7 check digits.
 4. **Commercial Estimates, Invoicing & Signed Webhooks:**
    - `FreightQuotationAndBillingTest` verifies tariff calculation and estimate-only approval without invoice or shipment creation. `PaymentWebhookAndSettlementTest` verifies Stripe/Midtrans signatures, blocks checkout for legacy quote-only invoices, and keeps settlement booking tied to existing shipments.
-5. **Localization & Editorial UI Parity:**
+5. **Atomic Tracking History:**
+   - `ServiceLayerTest` verifies that a rejected shipment status transition rolls back the tracking event, audit entry, and related state changes.
+6. **Localization & Editorial UI Parity:**
    - `LocaleSwitchTest` guarantees identical key ordering between `lang/en.json` and `lang/id.json` across every `__()` string in `resources/views/` and `app/`.
-6. **Security Hardening:**
+7. **Security Hardening:**
    - `DeploymentAndSecurityTest` enforces login rate limiting, security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `HSTS`), and `/up` healthcheck operation.
