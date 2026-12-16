@@ -679,9 +679,7 @@ export function initShipmentRouteMap(containerId, shipment) {
         });
     }
 
-    let primaryCurrentMarker = null;
-
-    const drawSingleCopy = (coords, openCurrentPopup = false) => {
+    const drawSingleCopy = (coords) => {
         try {
             L.polyline(coords.points, {
                 color: strokeColor,
@@ -726,38 +724,15 @@ export function initShipmentRouteMap(containerId, shipment) {
                     weight: 2.2,
                     fillOpacity: 1,
                 }).addTo(map).bindPopup(`<b>Current Location:</b> ${escapeHtml(curr.name || curr.location_name || 'Checkpoint')} (${escapeHtml(curr.code || curr.display_code || curr.unlocode || '')})`, popupOptions);
-                if (openCurrentPopup) {
-                    primaryCurrentMarker = marker;
-                }
             } catch (err) {
                 console.error('[CargoTrace Map] Failed to render shipment current marker:', err);
             }
         }
     };
 
-    drawSingleCopy(geometry, true);
+    drawSingleCopy(geometry);
     if (geometry.mirrored) {
         drawSingleCopy(geometry.mirrored, false);
-    }
-
-    if (primaryCurrentMarker) {
-        requestAnimationFrame(() => {
-            map.invalidateSize({ animate: false });
-            setTimeout(() => {
-                if (primaryCurrentMarker) {
-                    const pt = map.latLngToContainerPoint(primaryCurrentMarker.getLatLng());
-                    const size = map.getSize();
-                    const popup = primaryCurrentMarker.getPopup();
-                    if (popup && size.x > 0) {
-                        const dx = pt.x < 150 ? Math.ceil(150 - pt.x) : (pt.x > size.x - 150 ? Math.floor(size.x - 150 - pt.x) : 0);
-                        if (dx !== 0) {
-                            popup.options.offset = L.point(dx, 0);
-                        }
-                    }
-                    primaryCurrentMarker.openPopup();
-                }
-            }, 80);
-        });
     }
 
     attachContainerResizeObserver(el, map);
