@@ -162,10 +162,10 @@ erDiagram
     shipments ||--o{ tracking_events : "chronicles checkpoint history"
     shipments ||--o{ shipment_exceptions : "encounters operational disruptions"
     shipments ||--o{ notifications : "generates schedule alerts"
-    shipments ||--o{ freight_quotes : "converted from quote"
+    shipments ||--o{ freight_quotes : "optional operational link"
     shipments ||--o{ invoices : "billed on commercial invoice"
 
-    freight_quotes ||--o| invoices : "issues invoice"
+    freight_quotes ||--o| invoices : "legacy invoice link"
     invoices ||--o{ payment_transactions : "settled via gateway"
 
     users {
@@ -648,7 +648,7 @@ Customer freight rate quotation requests, deterministic tariff breakdowns, and o
 ---
 
 ### Table 12: `invoices`
-Commercial freight invoices and official receipts linked to approved quotes or shipments.
+Commercial freight invoices and official receipts linked to shipments. The nullable quote reference supports legacy records.
 | Column | Type | Nullable | Default | Constraints / Enum | Purpose & Description |
 |---|---|---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | No | Auto | Primary Key | Invoice identifier |
@@ -847,7 +847,7 @@ All API endpoints are prefixed with `/api` (except the root `/up` healthcheck) a
 | `GET` | `/api/quotes` | `auth:sanctum` | Policy-Scoped | List freight quotations (customers see own quotes only). |
 | `POST` | `/api/quotes` | `auth:sanctum` | Authenticated | Submit a freight quotation request. |
 | `GET` | `/api/quotes/{quote}` | `auth:sanctum` | Policy-Scoped | Retrieve detailed quote breakdown and tariff lines. |
-| `POST` | `/api/quotes/{quote}/approve` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Approve submitted quote and issue commercial invoice. |
+| `POST` | `/api/quotes/{quote}/approve` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Approve a submitted estimate. This does not issue an invoice or create a shipment. |
 | `POST` | `/api/quotes/{quote}/reject` | `auth:sanctum`, `role:admin,operator` | Admin, Operator | Reject quote with documented reason. |
 | `GET` | `/api/invoices` | `auth:sanctum` | Policy-Scoped | List commercial invoices (scoped to customer for customer role). |
 | `GET` | `/api/invoices/{invoice}` | `auth:sanctum` | Policy-Scoped | Retrieve invoice totals, line items, and payment transactions. |

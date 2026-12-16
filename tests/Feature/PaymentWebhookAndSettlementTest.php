@@ -8,12 +8,14 @@ use App\Models\PaymentTransaction;
 use App\Models\Shipment;
 use App\Models\User;
 use App\Services\FreightQuotationService;
+use App\Services\InvoiceService;
 use App\Services\PaymentGatewayService;
 use App\Support\Awb;
 use App\Support\Iso6346;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Validation\ValidationException;
 
 uses(RefreshDatabase::class);
 
@@ -21,7 +23,41 @@ beforeEach(function () {
     $this->seed();
 });
 
-test('stripe checkout and signed webhook settle quote invoice idempotently and provision BOOKED SEA shipment', function () {
+function createWebhookTestShipment(User $customer, string $mode): Shipment
+{
+    $origin = $mode === 'AIR'
+        ? Location::where('iata_code', 'KNO')->firstOrFail()
+        : Location::where('unlocode', 'IDBLW')->firstOrFail();
+    $destination = $mode === 'AIR'
+        ? Location::where('iata_code', 'JFK')->firstOrFail()
+        : Location::where('unlocode', 'SGSIN')->firstOrFail();
+    $carrier = Carrier::where('mode', $mode)->firstOrFail();
+    $trackingNumber = 'CTG-'.$mode.'-2026-99880';
+
+    return Shipment::create([
+        'tracking_number' => $trackingNumber,
+        'transport_mode' => $mode,
+        'customer_id' => $customer->id,
+        'carrier_id' => $carrier->id,
+        'origin_location_id' => $origin->id,
+        'destination_location_id' => $destination->id,
+        'current_location_id' => $origin->id,
+        'cargo_type' => $mode === 'AIR' ? 'AIR_FREIGHT' : 'FCL',
+        'container_number' => $mode === 'SEA' ? Iso6346::generate('MSK', 998800) : null,
+        'awb_number' => $mode === 'AIR' ? Awb::generate('126', 9988001) : null,
+        'total_weight_kg' => 1200,
+        'total_volume_cbm' => 4,
+        'declared_value' => 50000,
+        'currency_code' => $mode === 'AIR' ? 'IDR' : 'USD',
+        'shipping_cost' => $mode === 'AIR' ? 4200000 : 1850,
+        'status' => 'CREATED',
+        'expected_departure_at' => now()->addDays(2),
+        'expected_arrival_at' => now()->addDays(7),
+        'estimated_arrival_at' => now()->addDays(7),
+    ]);
+}
+
+test('approving a quote through the API does not issue an invoice or create a shipment', function () {
     $customer = User::where('email', 'customer4@cargotrace.test')->first();
     $operator = User::where('role', 'operator')->first();
     $belawan = Location::where('unlocode', 'IDBLW')->first();
@@ -53,9 +89,23 @@ test('stripe checkout and signed webhook settle quote invoice idempotently and p
         'incoterms' => 'CIF',
     ]);
     $approveRes->assertOk();
-    $invoiceId = $approveRes->json('invoice.id');
 
-    // Test LIVE_SANDBOX_API Stripe Checkout session initiation via Http::fake()
+    $approvedQuote = FreightQuote::find($quoteId);
+    expect($approvedQuote->status)->toBe(FreightQuote::STATUS_APPROVED)
+        ->and($approvedQuote->invoice)->toBeNull()
+        ->and(Invoice::where('freight_quote_id', $quoteId)->exists())->toBeFalse()
+        ->and(Shipment::where('reference_number', $approvedQuote->quote_number)->exists())->toBeFalse();
+
+    $approveRes->assertJsonPath('quote.status', FreightQuote::STATUS_APPROVED)
+        ->assertJsonPath('invoice', null);
+});
+
+test('stripe checkout and signed webhook settle a shipment invoice idempotently', function () {
+    $customer = User::where('email', 'customer4@cargotrace.test')->firstOrFail();
+    $operator = User::where('role', 'operator')->firstOrFail();
+    $shipment = createWebhookTestShipment($customer, 'SEA');
+    $invoice = app(InvoiceService::class)->issueForShipment($shipment, $operator, ['currency_code' => 'USD']);
+
     Config::set('services.stripe.secret_key', 'sk_test_fake_12345');
     Config::set('services.stripe.webhook_secret', 'whsec_test_secret_12345');
     Http::fake([
@@ -65,69 +115,87 @@ test('stripe checkout and signed webhook settle quote invoice idempotently and p
         ], 200),
     ]);
 
-    $checkoutRes = $this->actingAs($customer, 'sanctum')->postJson("/api/invoices/{$invoiceId}/checkout", [
+    $checkout = $this->actingAs($customer, 'sanctum')->postJson("/api/invoices/{$invoice->id}/checkout", [
         'gateway' => 'STRIPE',
     ]);
-    $checkoutRes->assertCreated()
+    $checkout->assertCreated()
         ->assertJsonPath('data.gateway_mode', PaymentTransaction::MODE_LIVE_SANDBOX_API)
         ->assertJsonPath('data.settlement_currency', 'USD');
-
-    $txRef = $checkoutRes->json('data.transaction_reference');
-    $shipmentCountBefore = Shipment::count();
+    $txRef = $checkout->json('data.transaction_reference');
+    $shipmentCount = Shipment::count();
 
     $webhookBody = json_encode([
         'id' => 'evt_stripe_1001',
         'type' => 'checkout.session.completed',
-        'data' => [
-            'object' => [
-                'id' => 'cs_test_live_98765',
-                'payment_intent' => 'pi_test_990011',
-                'payment_status' => 'paid',
-                'metadata' => [
-                    'transaction_reference' => $txRef,
-                ],
-            ],
-        ],
+        'data' => ['object' => [
+            'id' => 'cs_test_live_98765',
+            'payment_intent' => 'pi_test_990011',
+            'payment_status' => 'paid',
+            'metadata' => ['transaction_reference' => $txRef],
+        ]],
     ]);
 
-    // Invalid signature must be rejected with 401
     $this->postJson('/api/webhooks/stripe', json_decode($webhookBody, true), [
         'Stripe-Signature' => 't='.time().',v1=invalid_signature_hex',
-    ])->assertStatus(401);
+    ])->assertUnauthorized();
 
-    $ts = time();
-    $validSig = "t={$ts},v1=".hash_hmac('sha256', "{$ts}.{$webhookBody}", 'whsec_test_secret_12345');
-
-    // Valid signature settles invoice & creates 1 BOOKED SEA shipment
-    $this->call('POST', '/api/webhooks/stripe', [], [], [], [
+    $timestamp = time();
+    $signature = "t={$timestamp},v1=".hash_hmac('sha256', "{$timestamp}.{$webhookBody}", 'whsec_test_secret_12345');
+    $payload = fn () => $this->call('POST', '/api/webhooks/stripe', [], [], [], [
         'CONTENT_TYPE' => 'application/json',
-        'HTTP_STRIPE_SIGNATURE' => $validSig,
-    ], $webhookBody)->assertOk()
-        ->assertJsonPath('invoice_status', Invoice::STATUS_PAID);
+        'HTTP_STRIPE_SIGNATURE' => $signature,
+    ], $webhookBody)->assertOk()->assertJsonPath('invoice_status', Invoice::STATUS_PAID);
 
-    $invoice = Invoice::find($invoiceId);
-    $quote = FreightQuote::find($quoteId);
-    $shipment = Shipment::find($invoice->shipment_id);
+    $payload();
+    $invoice->refresh();
+    expect($invoice->receipt_number)->not->toBeNull()
+        ->and($invoice->shipment_id)->toBe($shipment->id)
+        ->and($shipment->fresh()->status)->toBe('BOOKED')
+        ->and(Iso6346::isValid($shipment->fresh()->container_number))->toBeTrue();
 
-    expect(Shipment::count())->toBe($shipmentCountBefore + 1)
-        ->and($invoice->status)->toBe(Invoice::STATUS_PAID)
-        ->and($invoice->receipt_number)->not->toBeNull()
-        ->and($quote->status)->toBe(FreightQuote::STATUS_CONVERTED)
-        ->and($shipment)->not->toBeNull()
-        ->and($shipment->status)->toBe('BOOKED')
-        ->and(Iso6346::isValid((string) $shipment->container_number))->toBeTrue();
-
-    // Replaying identical webhook is idempotent (no duplicate shipment)
-    $this->call('POST', '/api/webhooks/stripe', [], [], [], [
-        'CONTENT_TYPE' => 'application/json',
-        'HTTP_STRIPE_SIGNATURE' => $validSig,
-    ], $webhookBody)->assertOk()
-        ->assertJsonPath('invoice_status', Invoice::STATUS_PAID);
-
-    expect(Shipment::count())->toBe($shipmentCountBefore + 1);
+    $payload();
+    expect(Shipment::count())->toBe($shipmentCount);
 });
 
-test('midtrans checkout and SHA-512 signed webhook settle IDR invoice and provision BOOKED AIR shipment with mod-7 AWB', function () {
+test('midtrans signed webhook settles an existing AIR shipment invoice', function () {
+    $customer = User::where('email', 'customer@cargotrace.test')->firstOrFail();
+    $operator = User::where('role', 'operator')->firstOrFail();
+    $shipment = createWebhookTestShipment($customer, 'AIR');
+    $invoice = app(InvoiceService::class)->issueForShipment($shipment, $operator, ['currency_code' => 'IDR']);
+
+    Config::set('services.midtrans.server_key', 'SB-Mid-server-TESTKEY123');
+    Http::fake([
+        'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+            'token' => 'snap_token_live_456',
+            'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap_token_live_456',
+        ], 201),
+    ]);
+    $tx = app(PaymentGatewayService::class)->initiateCheckout($invoice, $customer, PaymentTransaction::GATEWAY_MIDTRANS);
+    expect($tx->gateway_mode)->toBe(PaymentTransaction::MODE_LIVE_SANDBOX_API)
+        ->and($tx->settlement_currency)->toBe('IDR');
+
+    $gross = (string) ((int) round((float) $tx->settlement_amount));
+    $payload = [
+        'order_id' => $tx->transaction_reference,
+        'status_code' => '200',
+        'gross_amount' => $gross,
+        'transaction_status' => 'settlement',
+        'transaction_id' => 'mid-tx-778899',
+        'payment_type' => 'qris',
+        'signature_key' => hash('sha512', $tx->transaction_reference.'200'.$gross.'SB-Mid-server-TESTKEY123'),
+    ];
+
+    $this->postJson('/api/webhooks/midtrans', [...$payload, 'signature_key' => 'tampered-hash'])->assertUnauthorized();
+    $this->postJson('/api/webhooks/midtrans', $payload)->assertOk()
+        ->assertJsonPath('invoice_status', Invoice::STATUS_PAID);
+
+    expect($invoice->fresh()->paid_gateway)->toBe(PaymentTransaction::GATEWAY_MIDTRANS)
+        ->and($invoice->fresh()->shipment_id)->toBe($shipment->id)
+        ->and($shipment->fresh()->status)->toBe('BOOKED')
+        ->and(Awb::isValid($shipment->fresh()->awb_number))->toBeTrue();
+});
+
+test('settling a legacy quote-linked invoice does not create a shipment', function () {
     $customer = User::where('email', 'customer@cargotrace.test')->first();
     $operator = User::where('role', 'operator')->first();
     $kno = Location::where('iata_code', 'KNO')->first();
@@ -153,57 +221,24 @@ test('midtrans checkout and SHA-512 signed webhook settle IDR invoice and provis
         'desired_departure_date' => now()->addDays(4)->toDateString(),
     ]);
 
-    $invoice = app(FreightQuotationService::class)->approveQuote($quote, $operator, [
+    $approvedQuote = app(FreightQuotationService::class)->approveQuote($quote, $operator, [
         'carrier_id' => $airCarrier->id,
         'incoterms' => 'CIP',
     ]);
+    $invoice = app(InvoiceService::class)->issueFromQuote($approvedQuote, $operator);
 
-    Config::set('services.midtrans.server_key', 'SB-Mid-server-TESTKEY123');
-    Http::fake([
-        'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
-            'token' => 'snap_token_live_456',
-            'redirect_url' => 'https://app.sandbox.midtrans.com/snap/v2/vtweb/snap_token_live_456',
-        ], 201),
-    ]);
+    expect(fn () => app(PaymentGatewayService::class)->initiateCheckout(
+        $invoice,
+        $customer,
+        PaymentTransaction::GATEWAY_MIDTRANS
+    ))->toThrow(ValidationException::class);
 
-    $tx = app(PaymentGatewayService::class)->initiateCheckout($invoice, $customer, PaymentTransaction::GATEWAY_MIDTRANS);
-    expect($tx->gateway_mode)->toBe(PaymentTransaction::MODE_LIVE_SANDBOX_API)
-        ->and($tx->settlement_currency)->toBe('IDR');
+    $this->actingAs($customer)->post(route('invoices.checkout', $invoice), [
+        'gateway' => 'MIDTRANS',
+    ])->assertSessionHasErrors('invoice');
 
-    $gross = (string) ((int) round((float) $tx->settlement_amount));
-    $shipmentCountBefore = Shipment::count();
-
-    // Invalid Midtrans signature rejected with 401
-    $this->postJson('/api/webhooks/midtrans', [
-        'order_id' => $tx->transaction_reference,
-        'status_code' => '200',
-        'gross_amount' => $gross,
-        'transaction_status' => 'settlement',
-        'signature_key' => 'tampered-hash',
-    ])->assertStatus(401);
-
-    $validSig = hash('sha512', $tx->transaction_reference.'200'.$gross.'SB-Mid-server-TESTKEY123');
-
-    $this->postJson('/api/webhooks/midtrans', [
-        'order_id' => $tx->transaction_reference,
-        'status_code' => '200',
-        'gross_amount' => $gross,
-        'transaction_status' => 'settlement',
-        'transaction_id' => 'mid-tx-778899',
-        'payment_type' => 'qris',
-        'signature_key' => $validSig,
-    ])->assertOk()
-        ->assertJsonPath('invoice_status', Invoice::STATUS_PAID);
-
-    $invoice->refresh();
-    $shipment = Shipment::find($invoice->shipment_id);
-
-    expect(Shipment::count())->toBe($shipmentCountBefore + 1)
-        ->and($invoice->paid_gateway)->toBe(PaymentTransaction::GATEWAY_MIDTRANS)
-        ->and($shipment)->not->toBeNull()
-        ->and($shipment->status)->toBe('BOOKED')
-        ->and($shipment->transport_mode)->toBe('AIR')
-        ->and(Awb::isValid($shipment->awb_number))->toBeTrue();
+    expect(Shipment::where('reference_number', $quote->quote_number)->exists())->toBeFalse()
+        ->and($quote->fresh()->status)->toBe(FreightQuote::STATUS_APPROVED);
 });
 
 test('local sandbox checkout completes payment and settles seeded ISSUED invoice', function () {

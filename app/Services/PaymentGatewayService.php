@@ -2,16 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\Carrier;
-use App\Models\FreightQuote;
 use App\Models\Invoice;
 use App\Models\Notification;
 use App\Models\PaymentTransaction;
 use App\Models\Shipment;
 use App\Models\User;
-use App\Support\Awb;
-use App\Support\Iso6346;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -34,6 +29,12 @@ class PaymentGatewayService
     public function initiateCheckout(Invoice $invoice, User $payer, string $gateway, ?string $paymentMethod = null): PaymentTransaction
     {
         $gateway = strtoupper(trim($gateway));
+        if ($invoice->freight_quote_id !== null && $invoice->shipment_id === null) {
+            throw ValidationException::withMessages([
+                'invoice' => 'A quote estimate cannot be paid before operations creates a shipment.',
+            ]);
+        }
+
         if (! in_array($gateway, [PaymentTransaction::GATEWAY_STRIPE, PaymentTransaction::GATEWAY_MIDTRANS], true)) {
             throw ValidationException::withMessages([
                 'gateway' => 'Unsupported payment gateway. Choose STRIPE or MIDTRANS.',
@@ -219,7 +220,7 @@ class PaymentGatewayService
 
     /**
      * Idempotently settle a successful payment transaction, mark invoice PAID,
-     * and auto-provision or advance the linked Shipment to BOOKED.
+     * and advance the linked shipment to BOOKED when operations has created one.
      *
      * @param  array<string, mixed>  $gatewayPayload
      */
@@ -264,16 +265,8 @@ class PaymentGatewayService
                 'paid_reference' => $gatewayTransactionId,
             ]);
 
-            // Auto-provision Shipment from approved Quote or advance existing CREATED Shipment to BOOKED
-            $quote = $lockedInvoice->freightQuote;
-            if ($quote && $lockedInvoice->shipment_id === null) {
-                $shipment = $this->provisionShipmentFromQuote($quote, $lockedInvoice, $lockedTx);
-                $lockedInvoice->update(['shipment_id' => $shipment->id]);
-                $quote->update([
-                    'shipment_id' => $shipment->id,
-                    'status' => FreightQuote::STATUS_CONVERTED,
-                ]);
-            } elseif ($lockedInvoice->shipment_id !== null) {
+            // Quote payments never create shipments. Payments can only advance a shipment already created by operations.
+            if ($lockedInvoice->shipment_id !== null) {
                 $shipment = Shipment::find($lockedInvoice->shipment_id);
                 if ($shipment && $shipment->status === 'CREATED') {
                     $this->trackingService->addTrackingEvent($shipment, [
@@ -490,86 +483,6 @@ class PaymentGatewayService
             'gateway_session_id' => 'snap_sandbox_'.Str::random(16),
             'checkout_url' => route('payments.sandbox', $transaction),
         ];
-    }
-
-    protected function provisionShipmentFromQuote(FreightQuote $quote, Invoice $invoice, PaymentTransaction $tx): Shipment
-    {
-        $mode = strtoupper($quote->transport_mode);
-        $carrier = $quote->carrier
-            ?? Carrier::where('mode', $mode)->where('is_active', true)->firstOrFail();
-
-        $containerNumber = null;
-        $blNumber = null;
-        $awbNumber = null;
-        $vehiclePlate = null;
-        $cmrNumber = null;
-
-        if ($mode === 'SEA') {
-            $owner = preg_replace('/[^A-Za-z]/', '', (string) $carrier->code) ?: 'MSK';
-            $containerNumber = Iso6346::generate($owner, random_int(100000, 999999));
-            $blNumber = 'BL-NUSA-'.date('Y').'-'.random_int(10000, 99999);
-        } elseif ($mode === 'AIR') {
-            $awbNumber = Awb::generate('126', random_int(1000000, 9999999));
-        } else {
-            $vehiclePlate = 'BK '.random_int(1000, 9999).' NS';
-            $cmrNumber = 'CMR-'.date('Y').'-'.sprintf('%05d', random_int(10000, 99999));
-        }
-
-        $departureAt = Carbon::parse($quote->desired_departure_date)->setTime(9, 0);
-        $arrivalAt = $departureAt->copy()->addDays(max(1, (int) $quote->estimated_transit_days));
-
-        $unitVal = $quote->quantity > 0 ? round(((float) $quote->declared_value) / $quote->quantity, 2) : (float) $quote->declared_value;
-
-        $shipment = $this->shipmentService->createShipment([
-            'transport_mode' => $mode,
-            'reference_number' => $quote->quote_number,
-            'container_number' => $containerNumber,
-            'bill_of_lading_number' => $blNumber,
-            'awb_number' => $awbNumber,
-            'vehicle_plate' => $vehiclePlate,
-            'cmr_number' => $cmrNumber,
-            'customer_id' => $quote->customer_id,
-            'carrier_id' => $carrier->id,
-            'origin_location_id' => $quote->origin_location_id,
-            'destination_location_id' => $quote->destination_location_id,
-            'cargo_type' => $quote->cargo_type,
-            'total_weight_kg' => (float) $quote->total_weight_kg,
-            'total_volume_cbm' => (float) $quote->total_volume_cbm,
-            'declared_value' => (float) $quote->declared_value,
-            'currency_code' => $quote->currency_code,
-            'shipping_cost' => (float) $invoice->total_amount,
-            'expected_departure_at' => $departureAt,
-            'expected_arrival_at' => $arrivalAt,
-            'estimated_arrival_at' => $arrivalAt,
-            'notes' => "Provisioned automatically from Commercial Invoice {$invoice->invoice_number} (Incoterms: {$invoice->incoterms}).",
-            'created_by' => $invoice->issued_by ?? $quote->customer_id,
-        ], [
-            [
-                'container_number' => $containerNumber,
-                'sku' => $containerNumber ?? ($awbNumber ?? ($cmrNumber ?? 'SKU-SPICE-01')),
-                'hs_code' => $quote->hs_code,
-                'packaging' => $quote->packaging ?? 'Export Cartons / Drums',
-                'description' => $quote->commodity_description,
-                'quantity' => (int) $quote->quantity,
-                'unit_value' => $unitVal,
-                'currency_code' => $quote->currency_code,
-                'weight_kg' => (float) $quote->total_weight_kg,
-                'volume_cbm' => (float) $quote->total_volume_cbm,
-                'is_hazardous' => (bool) $quote->is_hazardous,
-            ],
-        ]);
-
-        // Advance CREATED -> BOOKED and append BOOKED tracking event
-        $this->trackingService->addTrackingEvent($shipment, [
-            'status' => 'BOOKED',
-            'location_id' => $quote->origin_location_id,
-            'title' => 'Carrier Space Booked Upon Payment Settlement',
-            'description' => "Invoice {$invoice->invoice_number} settled via {$tx->gateway} ({$tx->transaction_reference}). Carrier: {$carrier->name}.",
-            'occurred_at' => now()->addSecond(),
-            'created_by' => $invoice->issued_by ?? $quote->customer_id,
-        ]);
-
-        return $shipment->fresh();
     }
 
     protected function convertAmount(float $amount, string $from, string $to): array

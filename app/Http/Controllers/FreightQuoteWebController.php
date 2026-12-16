@@ -152,14 +152,13 @@ class FreightQuoteWebController extends Controller
             'carrier_id' => ['required', 'exists:carriers,id'],
             'incoterms' => ['required', Rule::in(['FOB', 'CIF', 'EXW', 'DDP', 'CFR'])],
             'discount_amount' => ['nullable', 'numeric', 'min:0'],
-            'due_date' => ['nullable', 'date', 'after_or_equal:today'],
             'operator_notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $invoice = $this->quotationService->approveQuote($quote, Auth::user(), $validated);
+        $this->quotationService->approveQuote($quote, Auth::user(), $validated);
 
-        return redirect()->route('invoices.show', $invoice)
-            ->with('success', __('Quote approved and Commercial Invoice :number issued.', ['number' => $invoice->invoice_number]));
+        return redirect()->route('quotes.show', $quote)
+            ->with('success', __('Quote estimate :number approved.', ['number' => $quote->quote_number]));
     }
 
     public function reject(Request $request, FreightQuote $quote): RedirectResponse

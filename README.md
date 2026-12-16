@@ -34,7 +34,7 @@ International freight operations span ocean container lines, air cargo freighter
 **CargoTrace (Nusa Freight)** solves these problems with a global multimodal freight visibility and logistics operations platform featuring:
 - **Multimodal Sea, Air & Road Freight Domain:** Tracks sea containers (ISO 6346 & B/L across UN/LOCODE seaports), air cargo (11-digit mod-7 AWB across IATA airports), and road haulage (vehicle plate & CMR across depots and borders) for general containerized cargo, industrial equipment, electronics, cold-chain goods, and bulk commodities.
 - **Per-Mode Deterministic Delay & ETA Engine:** Rigorous, reproducible schedule variance calculation (AIR 3h/12h, ROAD 6h/24h, SEA 12h/48h) with automated customer alerts.
-- **B2B KYB Onboarding, Freight Quotations & Invoicing:** Verified shipper trade profile onboarding, distance-and-mode freight rate estimation, operator quote approval, commercial PDF invoicing, and Stripe/Midtrans sandbox webhook settlement.
+- **B2B KYB Onboarding, Freight Estimates & Invoicing:** Verified shipper trade profile onboarding, distance-and-mode freight rate estimation, operator-reviewed estimates, and Stripe/Midtrans sandbox settlement for invoices issued against shipments created by operations.
 - **Curated Warm Stone & Deep Obsidian Editorial UI:** Single curated design system (`#F3F1EC` workspace, `#141413` sidebar and stage, `#9A4E1C`/`#D4914A` accent) paired with an illuminated NASA Blue Marble 3D Globe, Dark Wireframe Vector 2D world maps (`world-atlas` + `topojson-client`), and Warm Daylight OpenStreetMap detail route maps.
 - **Responsive Grouped Sidebar:** Grouped operations, intelligence (Location Weather, Currency FX, Freight News), master data, and administration navigation with an icon rail collapse mode (`w-20` / `w-64`).
 - **Multi-Tenant Role-Based Access Control (RBAC):** Distinct permission boundaries and automated query scoping for `admin`, `operator`, and `customer` personas.
@@ -112,9 +112,9 @@ erDiagram
     shipments ||--o{ tracking_events : "chronicles"
     shipments ||--o{ shipment_exceptions : "encounters"
     shipments ||--o{ notifications : "generates"
-    shipments ||--o{ freight_quotes : "converted from"
+    shipments ||--o{ freight_quotes : "legacy association"
     shipments ||--o{ invoices : "billed on"
-    freight_quotes ||--o| invoices : "generates"
+    freight_quotes ||--o| invoices : "legacy reference"
     invoices ||--o{ payment_transactions : "settled via"
     settings ||--o{ shipments : "configures thresholds"
 ```
@@ -191,7 +191,7 @@ All live third-party services in CargoTrace operate keyless without requiring AP
 | `POST` | `/api/quotes/estimate` | Sanctum | Calculate deterministic freight tariff | Body: transport_mode, cargo_type, origin_location_id, destination_location_id, weight, volume |
 | `GET/POST` | `/api/quotes` | Sanctum | List or submit freight quotation | Role-scoped; customers create quotes for own account |
 | `GET` | `/api/quotes/{quote}` | Sanctum | Show freight quote breakdown | Policy-scoped (`FreightQuotePolicy`) |
-| `POST` | `/api/quotes/{quote}/approve` | Admin, Operator | Approve quote & issue commercial invoice | Transitions SUBMITTED &rarr; APPROVED and creates Invoice |
+| `POST` | `/api/quotes/{quote}/approve` | Admin, Operator | Approve freight estimate | Transitions SUBMITTED &rarr; APPROVED; does not create an invoice or shipment |
 | `POST` | `/api/quotes/{quote}/reject` | Admin, Operator | Reject freight quotation | Requires rejection_reason |
 | `GET` | `/api/invoices` | Sanctum | List commercial invoices | Role-scoped (`InvoicePolicy`) |
 | `GET` | `/api/invoices/{invoice}` | Sanctum | Show invoice & settlement transactions | Policy-scoped |
@@ -311,8 +311,8 @@ php artisan test --filter=DeploymentAndSecurityTest
 ```
 
 **Verification Results:**
-- **258 passed tests** (100% green)
-- **11,606 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, freight quotations, Stripe/Midtrans webhook settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **260 passed tests** (100% green)
+- **11,622 assertions** validating authorization policies, customer query scoping, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 

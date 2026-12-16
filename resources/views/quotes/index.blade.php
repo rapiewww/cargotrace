@@ -13,7 +13,7 @@
                 </span>
             </div>
             <p class="text-xs sm:text-sm theme-text-secondary mt-1">
-                {{ __('Request multimodal freight rate estimates, review operator approvals, and convert confirmed bookings.') }}
+                {{ __('Request multimodal freight rate estimates and review estimate decisions from operations.') }}
             </p>
         </div>
 
@@ -34,7 +34,7 @@
             <span class="font-display text-2xl text-[#9A4E1C] tabular-nums block">{{ $stats['submitted'] }}</span>
         </x-card>
         <x-card class="space-y-1">
-            <span class="text-[11px] theme-text-muted font-medium block">{{ __('Approved & Converted') }}</span>
+            <span class="text-[11px] theme-text-muted font-medium block">{{ __('Reviewed Quotes') }}</span>
             <span class="font-display text-2xl text-[#3D6B52] tabular-nums block">{{ $stats['approved'] }}</span>
         </x-card>
     </div>

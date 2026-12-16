@@ -55,7 +55,7 @@
 
             <div class="p-3.5 rounded-lg theme-card-elevated border theme-border text-[11px] theme-text-secondary space-y-1 font-mono">
                 <div>{{ __('Verification:') }} {{ $isMidtrans ? 'SHA-512 (order_id + status_code + gross_amount + server_key)' : 'HMAC-SHA256 Stripe-Signature' }}</div>
-                <div>{{ __('Post-Settlement Action:') }} {{ $invoice->freight_quote_id ? __('Mark invoice PAID and provision BOOKED shipment automatically.') : __('Mark invoice PAID and confirm shipment booking.') }}</div>
+                <div>{{ __('Post-Settlement Action:') }} {{ $invoice->shipment_id ? __('Mark invoice PAID and confirm shipment booking.') : __('Mark invoice PAID. Shipment creation remains an operations task.') }}</div>
             </div>
 
             <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

@@ -159,7 +159,7 @@
             </x-card>
 
             @if($quote->status === 'SUBMITTED' && in_array(auth()->user()->role, ['admin', 'operator']))
-                <x-card :title="__('Approve & Issue Commercial Invoice')" class="space-y-4">
+                <x-card :title="__('Review Freight Estimate')" class="space-y-4">
                     <form action="{{ route('quotes.approve', $quote) }}" method="POST" class="space-y-4 text-xs">
                         @csrf
                         <div class="space-y-1.5">
@@ -187,12 +187,12 @@
                         </div>
 
                         <div class="space-y-1.5">
-                            <label for="approve-notes" class="text-xs theme-text-secondary font-medium block">{{ __('Operator Commercial Notes') }}</label>
+                            <label for="approve-notes" class="text-xs theme-text-secondary font-medium block">{{ __('Operator Estimate Notes') }}</label>
                             <textarea id="approve-notes" name="operator_notes" rows="2" placeholder="{{ __('Vessel / flight allocation notes...') }}" class="w-full px-3.5 py-2.5 rounded-lg theme-input border theme-border focus:border-[#9A4E1C] focus:outline-none"></textarea>
                         </div>
 
                         <button type="submit" class="w-full min-h-[44px] py-2.5 rounded-full bg-[#141413] hover:bg-[#3D6B52] text-[#F3F1EC] font-medium text-xs transition-colors cursor-pointer">
-                            {{ __('Approve Quote & Issue Invoice') }}
+                            {{ __('Approve Quote Estimate') }}
                         </button>
                     </form>
 
@@ -211,7 +211,7 @@
 
             @if($quote->status === 'SUBMITTED' && auth()->user()->isCustomer() && (int) $quote->customer_id === (int) auth()->id())
                 <x-card class="space-y-3 text-xs">
-                    <p class="theme-text-secondary">{{ __('Your quote is awaiting operator review. Once approved, a Commercial Invoice will be issued for Stripe or Midtrans payment.') }}</p>
+                    <p class="theme-text-secondary">{{ __('Your estimate request is awaiting operator review. Approval confirms the estimate only. It does not create an invoice or book a shipment.') }}</p>
                     <form action="{{ route('quotes.cancel', $quote) }}" method="POST">
                         @csrf
                         <button type="submit" class="w-full min-h-[44px] py-2 rounded-lg theme-card-elevated hover:bg-[#FAF0F0] text-[#9E3B3B] border border-[#9E3B3B]/25 font-medium text-xs transition-colors cursor-pointer">

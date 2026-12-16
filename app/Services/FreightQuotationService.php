@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\Carrier;
 use App\Models\FreightQuote;
-use App\Models\Invoice;
 use App\Models\Location;
 use App\Models\Notification;
 use App\Models\User;
@@ -16,8 +15,7 @@ class FreightQuotationService
 {
     public function __construct(
         protected CurrencyService $currencyService,
-        protected AuditService $auditService,
-        protected InvoiceService $invoiceService
+        protected AuditService $auditService
     ) {}
 
     /**
@@ -201,7 +199,7 @@ class FreightQuotationService
                     'shipment_id' => null,
                     'type' => 'QUOTE_SUBMITTED',
                     'title' => "New Freight Quote {$quote->quote_number}",
-                    'message' => "{$quote->commodity_description} ({$quote->transport_mode}) awaiting review and commercial invoice issuance.",
+                    'message' => "{$quote->commodity_description} ({$quote->transport_mode}) awaiting estimate review.",
                 ]);
             }
 
@@ -210,11 +208,11 @@ class FreightQuotationService
     }
 
     /**
-     * Approve a submitted quote, assign mode-valid carrier, and issue commercial invoice.
+     * Approve a submitted quote as an estimate without creating an invoice or shipment.
      *
      * @param  array<string, mixed>  $reviewData
      */
-    public function approveQuote(FreightQuote $quote, User $reviewer, array $reviewData): Invoice
+    public function approveQuote(FreightQuote $quote, User $reviewer, array $reviewData): FreightQuote
     {
         return DB::transaction(function () use ($quote, $reviewer, $reviewData) {
             if ($quote->status !== FreightQuote::STATUS_SUBMITTED) {
@@ -260,20 +258,15 @@ class FreightQuotationService
                 'total_amount' => $finalTotal,
             ]);
 
-            $invoice = $this->invoiceService->issueFromQuote($quote->fresh(), $reviewer, [
-                'due_date' => $reviewData['due_date'] ?? now()->addDays(5)->toDateString(),
-                'notes' => $reviewData['operator_notes'] ?? null,
-            ]);
-
             Notification::create([
                 'user_id' => $quote->customer_id,
                 'shipment_id' => null,
                 'type' => 'QUOTE_APPROVED',
-                'title' => "Quote {$quote->quote_number} Approved: Invoice {$invoice->invoice_number} Issued",
-                'message' => "Carrier {$carrier->name} assigned. Complete payment via Stripe or Midtrans to book shipment.",
+                'title' => "Quote {$quote->quote_number} Estimate Approved",
+                'message' => "Carrier {$carrier->name} assigned. This estimate does not create an invoice or book a shipment.",
             ]);
 
-            return $invoice;
+            return $quote->fresh();
         });
     }
 

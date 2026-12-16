@@ -1,13 +1,13 @@
 # CargoTrace (Nusa Freight) Test Execution & Quality Assurance Report
 
-**Execution Timestamp:** 2026-12-08 15:21 UTC+7  
+**Execution Timestamp:** 2026-12-16 (Asia/Jakarta)
 **Test Framework:** Pest PHP 4.x (PHPUnit 12.x)  
 **PHP Runtime:** PHP 8.5 (CLI)  
 **Database Driver:** SQLite (`:memory:`) with `RefreshDatabase`  
 **Overall Result:** **PASSED (100% Green)**  
-**Total Tests:** **258 Passed** (0 Failed, 0 Skipped, 0 Incomplete)  
-**Total Assertions:** **11,606 Verified Assertions**  
-**Total Suite Duration:** ~349 seconds  
+**Total Tests:** **260 Passed** (0 Failed, 0 Skipped, 0 Incomplete)
+**Total Assertions:** **11,622 Verified Assertions**
+**Total Suite Duration:** 43.431 seconds
 
 ---
 
@@ -30,7 +30,7 @@
 | `tests/Feature/DelayThresholdSettingsTest.php` | Per-mode admin settings mutation, audit logging & delay recalculation |
 | `tests/Feature/DeploymentAndSecurityTest.php` | Security headers, sensitive path protection, `/up` healthcheck & rate limits |
 | `tests/Feature/ExternalIntegrationCachingTest.php` | HTTP caching resilience, timeout fallbacks & rate preservation |
-| `tests/Feature/FreightQuotationAndBillingTest.php` | Tariff estimation, customer quote lifecycle, operator approval & invoices |
+| `tests/Feature/FreightQuotationAndBillingTest.php` | Tariff estimation, customer quote lifecycle, estimate-only operator approval & shipment invoices |
 | `tests/Feature/LandingAndManifestPolishTest.php` | Editorial landing page, 3-photo corridors, closing CTA & EN/ID copy |
 | `tests/Feature/LightModeThemeConsistencyTest.php` | Curated light/editorial surface classes across all portal & auth pages |
 | `tests/Feature/LocaleSwitchTest.php` | EN/ID locale switching, key-order parity & complete translation coverage |
@@ -39,7 +39,7 @@
 | `tests/Feature/MultimodalContextTest.php` | Mode-filtered news/weather context & README tagline consistency |
 | `tests/Feature/MultimodalUiTest.php` | Mode badges, icons & modal/form UI behavior across SEA, AIR, ROAD |
 | `tests/Feature/NotificationsPageTest.php` | Notification list, mark-as-read & unread badge counters |
-| `tests/Feature/PaymentWebhookAndSettlementTest.php` | Stripe & Midtrans cryptographic webhook verification & auto-booking |
+| `tests/Feature/PaymentWebhookAndSettlementTest.php` | Stripe & Midtrans signed settlement, quote checkout guard & existing shipment booking |
 | `tests/Feature/SeedInvariantsTest.php` | 48-shipment synthetic dataset consistency, chronological events & codes |
 | `tests/Feature/ServiceLayerTest.php` | Service layer business logic, state transitions & milestone progression |
 | `tests/Feature/ShipmentContainerSearchTest.php` | Global search by ISO 6346 container number, AWB, CMR & tracking number |
@@ -60,7 +60,7 @@
 ## 2. Raw Pest Test Execution Output
 
 ```json
-{"tool":"pest","result":"passed","tests":258,"passed":258,"assertions":11606,"duration_ms":344108}
+{"tool":"pest","result":"passed","tests":260,"passed":260,"assertions":11622,"duration_ms":43431}
 ```
 
 ---
@@ -74,8 +74,8 @@
    - `FreeTimeServiceTest` validates exact boundary behavior for port container dwell time.
 3. **Identifier Integrity (ISO 6346 & Mod-7 AWB):**
    - `Iso6346RuleTest` and `AwbRuleTest` validate container check-digit weighting and 11-digit Air Waybill serial modulo-7 check digits.
-4. **Commercial Quotations, Invoicing & Signed Webhooks:**
-   - `FreightQuotationAndBillingTest` and `PaymentWebhookAndSettlementTest` verify tariff calculation, operator quote approval, commercial PDF generation, and Stripe/Midtrans webhook signature verification.
+4. **Commercial Estimates, Invoicing & Signed Webhooks:**
+   - `FreightQuotationAndBillingTest` verifies tariff calculation and estimate-only approval without invoice or shipment creation. `PaymentWebhookAndSettlementTest` verifies Stripe/Midtrans signatures, blocks checkout for legacy quote-only invoices, and keeps settlement booking tied to existing shipments.
 5. **Localization & Editorial UI Parity:**
    - `LocaleSwitchTest` guarantees identical key ordering between `lang/en.json` and `lang/id.json` across every `__()` string in `resources/views/` and `app/`.
 6. **Security Hardening:**

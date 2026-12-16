@@ -95,7 +95,7 @@ test('customer submits quote, operator approves and issues invoice, and customer
         'incoterms' => 'FOB',
     ])->assertForbidden();
 
-    // Operator approves quote and issues Commercial Invoice
+    // Operator approves the estimate without issuing an invoice or creating a shipment
     $approveResponse = $this->actingAs($operator)->post(route('quotes.approve', $quote), [
         'carrier_id' => $seaCarrier->id,
         'incoterms' => 'CIF',
@@ -108,25 +108,14 @@ test('customer submits quote, operator approves and issues invoice, and customer
 
     expect($quote->status)->toBe(FreightQuote::STATUS_APPROVED)
         ->and($quote->carrier_id)->toBe($seaCarrier->id)
-        ->and($invoice)->not->toBeNull()
-        ->and($invoice->status)->toBe(Invoice::STATUS_ISSUED)
-        ->and($invoice->currency_code)->toBe('IDR');
+        ->and($invoice)->toBeNull()
+        ->and(Invoice::where('freight_quote_id', $quote->id)->exists())->toBeFalse()
+        ->and(Shipment::where('reference_number', $quote->quote_number)->exists())->toBeFalse();
 
-    $approveResponse->assertRedirect(route('invoices.show', $invoice));
-
-    // Customer B cannot view or pay Customer A's invoice
-    $this->actingAs($customerB)->get(route('invoices.show', $invoice))->assertForbidden();
-    $this->actingAs($customerB)->post(route('invoices.checkout', $invoice), [
-        'gateway' => 'MIDTRANS',
-    ])->assertForbidden();
-
-    // Customer A can download Invoice PDF (Receipt PDF is 404 until paid)
-    $pdfResponse = $this->actingAs($customerA)->get(route('invoices.pdf', $invoice));
-    $pdfResponse->assertOk()
-        ->assertHeader('Content-Type', 'application/pdf');
-    expect($pdfResponse->getContent())->toStartWith('%PDF-1.4');
-
-    $this->actingAs($customerA)->get(route('invoices.receipt-pdf', $invoice))->assertNotFound();
+    $approveResponse->assertRedirect(route('quotes.show', $quote));
+    $this->actingAs($customerA)->get(route('quotes.show', $quote))
+        ->assertOk()
+        ->assertSee('does not create an invoice or book a shipment');
 });
 
 test('operator can generate commercial invoice directly from existing shipment and download receipt PDF when paid', function () {

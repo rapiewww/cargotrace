@@ -121,17 +121,16 @@ class FreightQuoteApiController extends Controller
             'carrier_id' => ['required', 'exists:carriers,id'],
             'incoterms' => ['required', Rule::in(['FOB', 'CIF', 'EXW', 'DDP', 'CFR'])],
             'discount_amount' => ['nullable', 'numeric', 'min:0'],
-            'due_date' => ['nullable', 'date', 'after_or_equal:today'],
             'operator_notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
-        $invoice = $this->quotationService->approveQuote($quote, $request->user(), $validated);
+        $approvedQuote = $this->quotationService->approveQuote($quote, $request->user(), $validated);
 
         return response()->json([
             'status' => 'success',
-            'message' => 'Freight quote approved and commercial invoice issued.',
-            'quote' => $quote->fresh(),
-            'invoice' => $invoice,
+            'message' => 'Freight quote estimate approved. No invoice or shipment was created.',
+            'quote' => $approvedQuote->load(['customer', 'originLocation', 'destinationLocation', 'carrier']),
+            'invoice' => null,
         ]);
     }
 
