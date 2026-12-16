@@ -290,7 +290,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (258 tests, 11,616 assertions)
+# Run complete test suite (261 tests, 11,636 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -312,7 +312,7 @@ php artisan test --filter=DeploymentAndSecurityTest
 
 **Verification Results:**
 - **261 passed tests** (100% green)
-- **11,628 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **11,636 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, truthful recorded-checkpoint copy, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 
@@ -328,7 +328,7 @@ This project strictly adheres to the Anti-Slop design guidelines (`.claude/skill
 
 ## 9. Known Limitations
 
-1. **No Live Satellite AIS or Flight Radar Feeds:** CargoTrace chronicles shipment positions and transit progress through registered port, airport, and depot milestones, operator-verified checkpoints, and mathematical great-circle spherical calculations.
+1. **No Live Satellite AIS or Flight Radar Feeds:** CargoTrace chronicles shipment positions and transit progress through recorded port, airport, and depot milestones and mathematical great-circle spherical calculations. The included demonstration records are synthetic.
 2. **Marine Wave Data Coverage:** Open-Meteo Marine API is queried for seaports only and provides wave and swell observations for oceanic and coastal coordinates; airports and inland depots display temperature, wind, rainfall, and visibility only.
 3. **Historical FX Time-Series Coverage:** 30-day historical currency charts rely on European Central Bank (Frankfurter) reference currencies. Rare non-ECB sovereign pairs preserve real-time spot conversions while gracefully omitting the historical trendline.
 4. **Nominatim Geocoding Rate Limits:** Reverse geocoding via OpenStreetMap Nominatim is strictly rate-limited to 1 request/second and cached persistently in the database.

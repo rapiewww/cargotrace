@@ -48,5 +48,7 @@ test('dashboard view shows computed exception rate and truthful metrics without 
     $response->assertDontSee('Risk of Cargo Loss');
     $response->assertDontSee('28,450 TEU');
     $response->assertSee('Operator-recorded checkpoints');
+    $response->assertSee('Recorded milestones');
+    $response->assertDontSee('Verified milestones');
     $response->assertSee('Exception Rate');
 });

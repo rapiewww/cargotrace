@@ -129,7 +129,7 @@
                         {{ __('Multimodal cargo logistics, tracked from origin to delivery') }}
                     </h1>
                     <p class="text-sm sm:text-base text-[#4A4843] max-w-xl mx-auto leading-relaxed">
-                        {{ __('Monitor ocean containers, air waybills, and road haulage across every handover with rule-based ETA and live corridor telemetry.') }}
+                        {{ __('Monitor ocean containers, air waybills, and road haulage across every handover with rule-based ETA and recorded shipment updates.') }}
                     </p>
                 </div>
 
@@ -370,7 +370,7 @@
                     <div class="lg:col-span-5 space-y-10">
                         <div class="space-y-4">
                             <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.02em] leading-[1.12] text-[#141413]">
-                                {{ __('Verified checkpoints, rule-based ETA and buyer visibility') }}
+                                {{ __('Recorded checkpoints, rule-based ETA and buyer visibility') }}
                             </h2>
                             <p class="text-sm text-[#4A4843] leading-relaxed">
                                 {{ __('Each consignment follows a strict status lifecycle from booking to delivery, with free-time detention windows and exception logging built in.') }}
@@ -488,7 +488,7 @@
 
                                 <!-- Checkpoint Log -->
                                 <div class="space-y-4">
-                                    <h3 class="text-xs font-medium text-[#6B6760]">{{ __('Recent verified checkpoints') }}</h3>
+                                    <h3 class="text-xs font-medium text-[#6B6760]">{{ __('Recent recorded checkpoints') }}</h3>
                                     @if($featEvents->isNotEmpty())
                                         <ol class="divide-y divide-[#141413]/8">
                                             @foreach($featEvents as $index => $event)

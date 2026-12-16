@@ -33,6 +33,11 @@ test('landing page renders curated editorial hero, multimodal corridors, and no 
         ->assertSee('Air Freight')
         ->assertSee('Road Freight')
         ->assertSee('Multimodal cargo logistics, tracked from origin to delivery')
+        ->assertSee('rule-based ETA and recorded shipment updates')
+        ->assertSee('Recorded checkpoints, rule-based ETA and buyer visibility')
+        ->assertSee('Recent recorded checkpoints')
+        ->assertDontSee('live corridor telemetry')
+        ->assertDontSee('Recent verified checkpoints')
         ->assertDontSee('🚢')
         ->assertDontSee('✈️')
         ->assertDontSee('🚚');
@@ -85,6 +90,7 @@ test('landing page renders editorial capabilities, featured record, standards fo
     $idResponse = $this->get('/');
     $idResponse->assertStatus(200)
         ->assertSee('Logistik kargo multimoda, terlacak dari asal hingga tujuan')
+        ->assertSee('ETA berbasis aturan dan pembaruan pengiriman yang tercatat')
         ->assertSee('Kargo peti kemas')
         ->assertSee('Peralatan industri')
         ->assertSee('Kelola setiap pengiriman dengan konteks operasional yang jelas')

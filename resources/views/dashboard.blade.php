@@ -166,7 +166,7 @@
                             <div class="flex items-center gap-1.5">
                                 <span class="inline-flex rounded-full h-2 w-2 bg-[#73A588]"></span>
                                 <span class="text-xs font-medium text-[#73A588] font-sans">
-                                    {{ __('Verified milestones') }}
+                                    {{ __('Recorded milestones') }}
                                 </span>
                             </div>
 

@@ -6,8 +6,8 @@
 **Database Driver:** SQLite (`:memory:`) with `RefreshDatabase`  
 **Overall Result:** **PASSED (100% Green)**  
 **Total Tests:** **261 Passed** (0 Failed, 0 Skipped, 0 Incomplete)
-**Total Assertions:** **11,628 Verified Assertions**
-**Total Suite Duration:** 43.792 seconds
+**Total Assertions:** **11,636 Verified Assertions**
+**Total Suite Duration:** 45.151 seconds
 
 ---
 
@@ -60,7 +60,7 @@
 ## 2. Raw Pest Test Execution Output
 
 ```json
-{"tool":"pest","result":"passed","tests":261,"passed":261,"assertions":11628,"duration_ms":43792}
+{"tool":"pest","result":"passed","tests":261,"passed":261,"assertions":11636,"duration_ms":45151}
 ```
 
 ---
