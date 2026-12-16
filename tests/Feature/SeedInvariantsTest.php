@@ -216,6 +216,23 @@ test('tracking events maintain chronological order, no events before departure, 
     }
 });
 
+test('current shipment location matches the latest tracking event location', function () {
+    $shipments = Shipment::with(['currentLocation', 'latestTrackingEvent.location'])->get();
+
+    foreach ($shipments as $shipment) {
+        $latestEvent = $shipment->latestTrackingEvent;
+
+        expect($latestEvent)->not->toBeNull();
+
+        if ($latestEvent->location_id !== null) {
+            expect($latestEvent->location_id)->toBe(
+                $shipment->current_location_id,
+                "Shipment {$shipment->tracking_number} current location must match its latest tracking event"
+            );
+        }
+    }
+});
+
 test('all SEA container numbers comply with ISO 6346, all AIR AWBs pass mod-7, and all ROAD refs are populated', function () {
     $seaShipments = Shipment::where('transport_mode', 'SEA')->get();
     foreach ($seaShipments as $shipment) {
