@@ -58,7 +58,15 @@ class WeatherService
                 'timezone' => 'auto',
             ]);
 
-            if ($response->successful()) {
+            $currentPayload = $response->json('current');
+
+            if (
+                $response->successful()
+                && is_array($currentPayload)
+                && isset($currentPayload['temperature_2m'], $currentPayload['weather_code'])
+                && is_numeric($currentPayload['temperature_2m'])
+                && is_numeric($currentPayload['weather_code'])
+            ) {
                 $json = $response->json();
                 $current = $json['current'] ?? [];
 

@@ -290,7 +290,7 @@ The database seeder provisions pre-configured personas with default password: `p
 The entire application is verified using **Pest PHP** against an isolated in-memory SQLite database, guaranteeing zero side-effects on local MySQL development data.
 
 ```bash
-# Run complete test suite (262 tests, 11,735 assertions)
+# Run complete test suite (262 tests, 11,737 assertions)
 php artisan test
 
 # Run feature-specific test suites
@@ -312,7 +312,7 @@ php artisan test --filter=DeploymentAndSecurityTest
 
 **Verification Results:**
 - **262 passed tests** (100% green)
-- **11,735 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, seeded current-location consistency, Open-Meteo weather snapshots on shipment creation and checkpoints, truthful recorded-checkpoint copy, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
+- **11,737 assertions** validating authorization policies, customer query scoping, atomic tracking event and status updates, seeded current-location consistency, Open-Meteo weather snapshots on shipment creation and checkpoints, malformed weather payload fallback labeling, truthful recorded-checkpoint copy, status transitions, Open-Meteo marine wave height, currency combobox validation, RSS pool parsing, container number ISO 6346 & mod-7 AWB validation, B2B KYB onboarding, estimate-only freight quote approval, shipment invoice settlement, and delay recalculations. Full report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)**.
 
 ---
 

@@ -132,6 +132,8 @@ test('getPortWeather and getMarineWeather handle empty responses gracefully', fu
 
     expect($weather)->toBeArray()
         ->and(isset($weather['temperature_c']))->toBeTrue()
+        ->and($weather['data_source'])->toBe('simulated')
+        ->and($weather['source'])->toBe('Open-Meteo Weather API (Deterministic fallback)')
         ->and($marine['has_marine_data'])->toBeFalse()
         ->and($marine['message'])->toBe('No marine data for this location');
 });
