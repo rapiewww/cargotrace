@@ -890,26 +890,11 @@
     <!-- Secondary Utility Strip: Location Weather, Currency Converter, Freight News -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start font-sans">
         <!-- 1. Location Weather Widget -->
-        @php
-            $selectedPort = $weatherPorts[0] ?? [
-                'city' => 'Singapore',
-                'facility_title' => 'Port',
-                'code' => 'SGSIN',
-                'code_type' => 'UN/LOCODE',
-                'unlocode' => 'SGSIN',
-                'weather' => [
-                    'temperature_c' => 31.5,
-                    'condition' => 'Clear & Sunny',
-                    'wind_kph' => 14.5,
-                    'humidity' => 68,
-                ],
-            ];
-        @endphp
         <div class="p-5 rounded-xl bg-white border border-[#141413]/12 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-[#141413]/10">
                 <span class="text-xs font-medium text-[#141413]">{{ __('Location weather') }}</span>
                 <div class="flex items-center gap-1.5">
-                    <x-data-source-badge :source="$selectedPort['data_source'] ?? 'live'" />
+                    <x-data-source-badge :source="$selectedPort['data_source']" />
                     @if(isset($selectedPort['weather']['recorded_at']) && $selectedPort['weather']['recorded_at'])
                         <span class="text-[10px] text-[#6B6760]">
                             {{ __('Updated :time', ['time' => \Carbon\Carbon::parse($selectedPort['weather']['recorded_at'])->format('H:i')]) }}
@@ -925,22 +910,22 @@
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base font-medium text-[#141413]">{{ $selectedPort['city'] ?? 'Singapore' }}</h3>
-                        <span class="text-[11px] text-[#6B6760] font-mono" title="{{ $selectedPort['code_type'] ?? 'UN/LOCODE' }}: {{ $selectedPort['code'] ?? $selectedPort['unlocode'] ?? 'SGSIN' }}">{{ __($selectedPort['facility_title'] ?? 'Port') }} &bull; {{ $selectedPort['code'] ?? $selectedPort['unlocode'] ?? 'SGSIN' }}</span>
+                        <h3 class="text-base font-medium text-[#141413]">{{ $selectedPort['city'] }}</h3>
+                        <span class="text-[11px] text-[#6B6760] font-mono" title="{{ $selectedPort['code_type'] ?? 'UN/LOCODE' }}: {{ $selectedPort['code'] }}">{{ __($selectedPort['facility_title'] ?? 'Port') }} &bull; {{ $selectedPort['code'] }}</span>
                     </div>
                     <div class="text-right">
                         <span class="font-display text-3xl font-normal text-[#141413] tabular-nums">
-                            {{ $selectedPort['weather']['temperature_c'] ?? '31.5' }}°C
+                            {{ isset($selectedPort['weather']['temperature_c']) ? $selectedPort['weather']['temperature_c'] . '°C' : 'N/A' }}
                         </span>
                         <span class="text-xs text-[#4A4843] block">
-                            {{ $selectedPort['weather']['condition'] ?? 'Clear & Sunny' }}
+                            {{ $selectedPort['weather']['condition'] ?? 'N/A' }}
                         </span>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs text-[#4A4843] pt-3 border-t border-[#141413]/10">
-                    <div>{{ __('Wind speed:') }} <span class="font-medium text-[#141413] font-mono">{{ $selectedPort['weather']['wind_kph'] ?? '14.5' }} km/h</span></div>
-                    <div>{{ __('Relative humidity:') }} <span class="font-medium text-[#141413] font-mono">{{ $selectedPort['weather']['humidity'] ?? '68' }}%</span></div>
+                    <div>{{ __('Wind speed:') }} <span class="font-medium text-[#141413] font-mono">{{ isset($selectedPort['weather']['wind_kph']) ? $selectedPort['weather']['wind_kph'] . ' km/h' : 'N/A' }}</span></div>
+                    <div>{{ __('Relative humidity:') }} <span class="font-medium text-[#141413] font-mono">{{ isset($selectedPort['weather']['humidity']) ? $selectedPort['weather']['humidity'] . '%' : 'N/A' }}</span></div>
                 </div>
                 <p class="text-[10px] text-[#6B6760]">{{ __('Context only, not a delay prediction.') }}</p>
             </div>
@@ -1024,7 +1009,9 @@
             <div class="flex items-center justify-between pb-3 border-b border-[#141413]/10">
                 <span class="text-xs font-medium text-[#141413]">{{ __('Freight news') }}</span>
                 <div class="flex items-center gap-1.5">
-                    <x-data-source-badge :source="$news[0]['data_source'] ?? 'live'" />
+                    @if(isset($news[0]))
+                        <x-data-source-badge :source="$news[0]['data_source']" />
+                    @endif
                     @if(isset($news[0]['published_at']) && $news[0]['published_at'])
                         <span class="text-[10px] text-[#6B6760]">
                             {{ __('Updated :time', ['time' => \Carbon\Carbon::parse($news[0]['published_at'])->format('H:i')]) }}

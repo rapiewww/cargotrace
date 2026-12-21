@@ -1,0 +1,124 @@
+================================================================================
+CARGOTRACE (NUSA FREIGHT) - INSTALLATION & SETUP MANUAL
+Global Multimodal Shipment Visibility & Logistics Operations Platform
+================================================================================
+
+Live Demo URL    : https://cargotrace-production-d7bac72f.up.railway.app
+GitHub Repository: https://github.com/rapiewww/cargotrace
+Author           : Muhammad Raffi Albalawi (250180036) - Kelas A1
+
+--------------------------------------------------------------------------------
+1. SYSTEM PREREQUISITES
+--------------------------------------------------------------------------------
+Ensure the following tools are installed on your machine before installation:
+- PHP >= 8.3 (tested on PHP 8.5) with extensions:
+  pdo, pdo_mysql, curl, mbstring, openssl, bcmath, intl, zip, gd
+- Composer >= 2.x
+- Node.js >= 22.12 and npm
+- MySQL >= 8.0 (or MariaDB >= 10.6) running on 127.0.0.1:3306
+- Git
+
+(Alternative: Docker & Docker Compose if running via container.)
+
+--------------------------------------------------------------------------------
+2. LOCAL INSTALLATION STEPS (LARAVEL CLI / HERD)
+--------------------------------------------------------------------------------
+Step 1: Extract cargotrace-project.zip and open a terminal beside artisan.
+  Alternatively, clone the repository for the version published on GitHub.
+  git clone https://github.com/rapiewww/cargotrace.git
+  cd cargotrace
+
+Step 2: Install PHP dependencies via Composer
+  composer install
+
+Step 3: Create and configure environment file
+  cp .env.example .env
+  php artisan key:generate
+
+Step 4: Choose ONE database in .env. Use a fresh database for the demo.
+
+  SQLite (no MySQL or Herd required, PHP pdo_sqlite extension required)
+    APP_URL=http://127.0.0.1:8000
+    DB_CONNECTION=sqlite
+    Remove the DB_DATABASE line so Laravel uses database/database.sqlite.
+    Create the file if needed, then go to Step 5.
+      php -r "if (!file_exists('database/database.sqlite')) touch('database/database.sqlite');"
+
+  MySQL
+  Open .env and adjust MySQL settings to match your local database server:
+    APP_NAME="Nusa Freight"
+    APP_URL=http://localhost:8000
+
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=cargotrace
+    DB_USERNAME=root
+    DB_PASSWORD=
+
+  Make sure the empty database "cargotrace" exists in MySQL before migrating:
+    mysql -u root -e "CREATE DATABASE IF NOT EXISTS cargotrace;"
+
+Step 5: Run database migrations and seeders (creates tables and demo data)
+  php artisan migrate --seed
+
+Step 6: Build frontend assets (skip if using the included public/build from the ZIP)
+  npm ci
+  npm run build
+
+Step 7: Start the local development server
+  php artisan serve
+
+  Open in browser:
+    http://127.0.0.1:8000
+  (If using Laravel Herd, open http://cargotrace.test directly without artisan serve.)
+
+--------------------------------------------------------------------------------
+3. ALTERNATIVE INSTALLATION VIA DOCKER
+--------------------------------------------------------------------------------
+Step 1: Complete local Steps 2 and 3 to generate a valid APP_KEY.
+  Build and start the application and MySQL 8.4 containers
+  docker compose up -d --build
+
+Step 2: Run migrations and demo seeders inside the container
+  docker compose exec app php artisan migrate --seed
+
+Step 3: Open in browser
+  Web App : http://localhost:8000
+  Database: 127.0.0.1:3306 (user: cargotrace / password: secret_password)
+
+--------------------------------------------------------------------------------
+4. DEMO ACCOUNTS & SAMPLE TRACKING NUMBERS
+--------------------------------------------------------------------------------
+All seeded accounts use the same password: password
+
+  Role      | Email                        | Scope
+  ----------|------------------------------|----------------------------------------
+  Admin     | admin@cargotrace.test        | Full access, users, thresholds, audits
+  Operator  | operator@cargotrace.test     | Shipments, tracking, exceptions, quotes
+  Customer  | customer@cargotrace.test     | Own shipments, quotes, invoices only
+  Customer2 | customer2@cargotrace.test    | Own shipments, quotes, invoices only
+
+Sample public tracking numbers (can be tested on "/" without logging in):
+  - CTG-SEA-2026-00189 (SEA, IDJKT -> NLRTM)
+  - CTG-SEA-2026-00244 (SEA, IDBLW -> USNYC)
+  - CTG-AIR-2026-00678 (AIR, IDKNO -> FRCDG)
+
+--------------------------------------------------------------------------------
+5. RUNNING AUTOMATED TESTS & CODE QUALITY CHECKS
+--------------------------------------------------------------------------------
+Run the complete Pest PHP test suite (264 tests, 11,744 assertions, SQLite :memory:):
+  php artisan test
+
+Run Laravel Pint code style check:
+  vendor/bin/pint --dirty
+
+--------------------------------------------------------------------------------
+6. REST API & POSTMAN COLLECTION
+--------------------------------------------------------------------------------
+Import the Postman v2.1 collection included in the repository:
+  docs/CargoTrace.postman_collection.json
+
+Set base_url to http://127.0.0.1:8000 for artisan serve or http://cargotrace.test for Herd.
+Authentication uses Laravel Sanctum Bearer tokens via POST /api/login.
+================================================================================

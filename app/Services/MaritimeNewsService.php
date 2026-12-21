@@ -19,6 +19,21 @@ class MaritimeNewsService
 
     public const CACHE_TTL = 3600; // 1 hour
 
+    public function getDashboardHeadlines(): array
+    {
+        // Cache only public articles. Shipment relevance is specific to each user.
+        $key = 'dashboard.freight.headlines';
+        $articles = Cache::get($key);
+        if (is_array($articles)) {
+            return array_map(fn (array $article) => [...$article, 'data_source' => 'cached'], $articles);
+        }
+
+        $articles = $this->getMaritimeNews(4, enrichThumbnails: false);
+        Cache::put($key, $articles, now()->addMinutes(5));
+
+        return $articles;
+    }
+
     /**
      * Get parsed freight news articles across sea, air, and road sources.
      *
@@ -56,7 +71,7 @@ class MaritimeNewsService
      *
      * @return array<int, array<string, mixed>>
      */
-    public function getMaritimeNews(int $limit = 96): array
+    public function getMaritimeNews(int $limit = 96, bool $enrichThumbnails = true): array
     {
         $feedsConfig = config('cargotrace.news.feeds', [
             'gCaptain' => 'https://gcaptain.com/feed/',
@@ -162,6 +177,10 @@ class MaritimeNewsService
 
             return $tb <=> $ta;
         });
+
+        if (! $enrichThumbnails) {
+            return array_slice($deduped, 0, $limit);
+        }
 
         // Enrich thumbnails with og:image server-side (max 12 per refresh)
         $enriched = $this->enrichThumbnailsWithOg(array_values($deduped), 12);

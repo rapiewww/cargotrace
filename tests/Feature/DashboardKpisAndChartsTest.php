@@ -5,8 +5,11 @@ use App\Models\Location;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
 use App\Models\User;
+use App\Services\MaritimeNewsService;
+use App\Services\WeatherService;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 
 uses(RefreshDatabase::class);
 
@@ -255,4 +258,24 @@ test('dashboard layout keeps globe as primary focus above charts and lower-prior
         ->and($posDwell)->toBeGreaterThan($posActivities)
         ->and($posWeather)->toBeGreaterThan($posActivities)
         ->and($posCurrency)->toBeGreaterThan($posWeather);
+});
+
+test('dashboard fetches only the displayed weather and labels fallback data', function () {
+    $this->seed(DatabaseSeeder::class);
+    $this->mock(WeatherService::class)
+        ->shouldReceive('getPortWeather')->once()->andReturn(['data_source' => 'simulated', 'temperature_c' => 23]);
+
+    $this->actingAs(User::where('role', 'admin')->firstOrFail())->get(route('dashboard'))
+        ->assertOk()->assertSee('SIMULATED')->assertSee('23°C');
+});
+
+test('dashboard caches public headlines without fetching article pages', function () {
+    config(['cargotrace.news.feeds' => ['Test' => 'https://example.test/feed'], 'services.gnews.key' => null]);
+    Http::fake([
+        'https://example.test/feed' => Http::response('<rss version="2.0"><channel><item><title>Freight update</title><link>https://example.test/article</link></item></channel></rss>'),
+    ]);
+    $service = app(MaritimeNewsService::class);
+    expect($service->getDashboardHeadlines()[0]['data_source'])->toBe('live')
+        ->and($service->getDashboardHeadlines()[0]['data_source'])->toBe('cached');
+    Http::assertSentCount(1);
 });

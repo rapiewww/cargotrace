@@ -225,7 +225,7 @@ class DashboardController extends Controller
         $unreadCount = Notification::where('user_id', $user->id)->whereNull('read_at')->count();
 
         // 1. Live Maritime News Feed (RSS with 1-hr Cache & Shipment Relevance)
-        $rawNews = $this->newsService->getMaritimeNews(6);
+        $rawNews = $this->newsService->getDashboardHeadlines();
         $news = $this->newsService->tagShipmentRelevance($rawNews, $activeShipments);
 
         // 2. Live Maritime FX Currency Conversion (Open ER with 1-hr Cache)
@@ -248,40 +248,19 @@ class DashboardController extends Controller
         $rates = $currencyData['rates_snapshot'] ?? [];
 
         // 3. Live Location Atmospheric Weather (Open-Meteo with 30-min Cache)
-        $weatherPorts = [];
-        foreach ($locations->take(4) as $loc) {
-            $weather = $this->weatherService->getPortWeather(
-                (float) $loc->latitude,
-                (float) $loc->longitude,
-                $loc->name
-            );
-
-            $weatherPorts[] = [
-                'name' => $loc->name,
-                'city' => $loc->city,
-                'type' => strtoupper((string) $loc->type),
-                'facility_kind' => $loc->facility_kind_label,
-                'facility_title' => $loc->facility_kind_title,
-                'code' => $loc->display_code,
-                'code_type' => $loc->code_type_label,
-                'unlocode' => $loc->display_code,
-                'weather' => $weather,
-                'data_source' => $weather['data_source'] ?? 'live',
-            ];
-        }
-
-        // Dedicated selected location for Dashboard Weather Widget
-        $selectedPort = $weatherPorts[0] ?? [
-            'name' => 'Port of Tanjung Priok',
-            'city' => 'Jakarta',
-            'type' => 'PORT',
-            'facility_kind' => 'port',
-            'facility_title' => 'Port',
-            'code' => 'IDJKT',
-            'code_type' => 'UN/LOCODE',
-            'unlocode' => 'IDJKT',
-            'weather' => $this->weatherService->getPortWeather(WeatherService::DEFAULT_LATITUDE, WeatherService::DEFAULT_LONGITUDE, WeatherService::DEFAULT_PORT_NAME),
-            'data_source' => 'live',
+        $location = $locations->first();
+        $weather = $this->weatherService->getPortWeather(
+            $location?->latitude ?? WeatherService::DEFAULT_LATITUDE,
+            $location?->longitude ?? WeatherService::DEFAULT_LONGITUDE,
+            $location?->name ?? WeatherService::DEFAULT_PORT_NAME,
+        );
+        $selectedPort = [
+            'city' => $location?->city ?? 'Jakarta',
+            'facility_title' => $location?->facility_kind_title ?? 'Port',
+            'code' => $location?->display_code ?? 'IDJKT',
+            'code_type' => $location?->code_type_label ?? 'UN/LOCODE',
+            'weather' => $weather,
+            'data_source' => $weather['data_source'],
         ];
 
         // Active shipments per mode for dashboard cards / segmented bar
@@ -339,7 +318,6 @@ class DashboardController extends Controller
             'news',
             'currencyData',
             'rates',
-            'weatherPorts',
             'selectedPort',
             'mapData',
             'mapShipments',
