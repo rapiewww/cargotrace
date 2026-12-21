@@ -1,7 +1,7 @@
 # CargoTrace / Nusa Freight: Global multimodal freight by sea, air and road
 
 [![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat&logo=laravel&logoColor=white)](https://laravel.com)
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat&logo=php&logoColor=white)](https://php.net)
+[![PHP 8.4.1+](https://img.shields.io/badge/PHP-8.4.1%2B-777BB4?style=flat&logo=php&logoColor=white)](https://php.net)
 [![Tailwind CSS v4](https://img.shields.io/badge/TailwindCSS-v4.0-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Leaflet.js](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=flat&logo=leaflet&logoColor=white)](https://leafletjs.com)
 [![Chart.js](https://img.shields.io/badge/Chart.js-4.4-FF6384?style=flat&logo=chartdotjs&logoColor=white)](https://www.chartjs.org)
@@ -126,7 +126,7 @@ erDiagram
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Backend Framework** | Laravel 13.x (PHP 8.3+) | Full-stack MVC architecture, Service layer, Sanctum API auth, Pest tests |
+| **Backend Framework** | Laravel 13.x (PHP 8.4.1+) | Full-stack MVC architecture, Service layer, Sanctum API auth, Pest tests |
 | **Database** | MySQL 8.4 (InnoDB) / SQLite (in-memory tests) | Relational persistence, transactional data integrity |
 | **Frontend Styling** | Tailwind CSS v4 via `@tailwindcss/vite` | Curated Warm Stone (`#F3F1EC`) & Deep Obsidian (`#141413`) editorial tokens |
 | **Geospatial Mapping** | Leaflet.js v1.9.4 | Warm daylight OpenStreetMap tiles (`tile.openstreetmap.org`) with high-contrast multimodal polylines |
@@ -207,7 +207,7 @@ All live third-party services in CargoTrace operate keyless without requiring AP
 ### Option A: Local Development (Laravel Herd / CLI)
 
 #### Prerequisites
-- PHP 8.3 or higher with extensions: `pdo`, `pdo_mysql`, `curl`, `mbstring`, `openssl`, `bcmath`, `intl`
+- PHP 8.4.1 or higher with extensions: `pdo`, `pdo_mysql`, `curl`, `mbstring`, `openssl`, `bcmath`, `intl`
 - Composer 2.x
 - Node.js 22.12+ & npm
 - MySQL 8.0+ running on `127.0.0.1:3306`

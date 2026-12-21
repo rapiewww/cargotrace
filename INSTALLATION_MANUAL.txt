@@ -11,7 +11,7 @@ Author           : Muhammad Raffi Albalawi (250180036) - Kelas A1
 1. SYSTEM PREREQUISITES
 --------------------------------------------------------------------------------
 Ensure the following tools are installed on your machine before installation:
-- PHP >= 8.3 (tested on PHP 8.5) with extensions:
+- PHP >= 8.4.1 (tested on PHP 8.5) with extensions:
   pdo, pdo_mysql, curl, mbstring, openssl, bcmath, intl, zip, gd
 - Composer >= 2.x
 - Node.js >= 22.12 and npm
